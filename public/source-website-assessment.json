@@ -6,10 +6,10 @@
   "alternateName": "Northvalley Intelligence",
   "url": "https://northvalleyintel.com",
   "email": "hello@northvalleyintel.com",
-  "description": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science, machine learning and data cleansing. We design, build and integrate software for organizations that need it to work with the systems they already run.",
+  "description": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run.",
   "positioning": "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible. The public website speaks in customer language because business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.",
   "capabilities": {
-    "summary": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science, machine learning and data cleansing. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.",
+    "summary": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.",
     "rows": [
       {
         "label": "Core — software development",
@@ -32,11 +32,11 @@
         ]
       },
       {
-        "label": "Data science and cleansing — led by the founder",
+        "label": "Data science and machine learning — led by the founder",
         "capabilities": [
           {
-            "name": "Data science, machine learning and data cleansing",
-            "description": "Data cleansing, entity normalization and matching, ontology, ranking and search relevance, and machine learning models, on messy real-world data.",
+            "name": "Data science and machine learning",
+            "description": "Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data.",
             "proof": "Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter \"Data Science and Big Data Analytics at CareerBuilder\"."
           },
           {
@@ -77,8 +77,8 @@
       "plainLanguageDescription": "Software agents that take actions inside a business's own systems, with voice and chat front ends and agent-callable backends."
     },
     {
-      "name": "Data science, machine learning and data cleansing",
-      "plainLanguageDescription": "Data cleansing, entity normalization and matching, ontology, ranking and search relevance, and machine learning models, on messy real-world data."
+      "name": "Data science and machine learning",
+      "plainLanguageDescription": "Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data."
     },
     {
       "name": "Website Growth Assessment",
@@ -109,7 +109,7 @@
   "answerEngineFacts": [
     {
       "question": "What does Northvalley Intelligence do?",
-      "answer": "Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science, machine learning and data cleansing. For local service businesses it also improves the path from being found, to converting leads, to running the work."
+      "answer": "Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning. For local service businesses it also improves the path from being found, to converting leads, to running the work."
     },
     {
       "question": "Who does Northvalley Intelligence help?",

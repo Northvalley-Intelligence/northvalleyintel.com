@@ -77,7 +77,7 @@ export default function AboutPage() {
               <p className="mt-4 text-lg leading-8 text-[#42505d]">
                 Northvalley Intelligence is a software consultancy: custom
                 software, web and mobile, integrations, agentic applications,
-                and data science and data cleansing, for organizations anywhere
+                and data science and machine learning, for organizations anywhere
                 in the United States. For local service businesses in Cobb,
                 Paulding and Douglas counties it also does the lead-path work
                 shown on the home page. The published client work sits on the{" "}

@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Northvalley Intelligence | Software Consultant & AI Consultant — Marietta, GA",
   },
   description:
-    "Northvalley Intelligence is a software consultant in Marietta, Georgia: web applications, mobile apps, system integrations, and agentic applications, with specialist depth in data science, machine learning, data cleansing and search, and hands-on LLM fine-tuning. Also an AI consultant for local service businesses, with local work focused on Cobb, Paulding, and Douglas counties.",
+    "Northvalley Intelligence is a software consultant in Marietta, Georgia: web applications, mobile apps, system integrations, and agentic applications, with specialist depth in data science, machine learning and search, and hands-on LLM fine-tuning. Also an AI consultant for local service businesses, with local work focused on Cobb, Paulding, and Douglas counties.",
 };
 
 const capabilityIcons = {
@@ -105,7 +105,7 @@ const jsonLd = {
     "Systems integration",
     "Agentic applications",
     "Data science and machine learning",
-    "Data cleansing and entity normalization",
+    "Entity resolution and data engineering",
     "Search relevance",
     "LLM fine-tuning",
     "Local business lead generation",
@@ -120,7 +120,7 @@ const jsonLd = {
   serviceType: [
     "Software development (web and mobile, custom integrations)",
     "Agentic applications",
-    "Data science, machine learning and data cleansing",
+    "Data science and machine learning",
     "Local business: Website Growth Assessment",
     "Local business: Google Ads management",
     "Local business: agent-native service surface",
@@ -216,7 +216,7 @@ export default function Home() {
               <p className="mt-5 max-w-2xl text-lg leading-8 text-[#42505d] md:text-xl">
                 Northvalley Intelligence is a software consultancy in Marietta,
                 Georgia: web and mobile applications, custom integrations,
-                agentic applications, and data science and data cleansing, for
+                agentic applications, and data science and machine learning, for
                 organizations anywhere in the United States. For local service
                 businesses we also do the lead-path work: getting found,
                 converting interest, and cleaning up the work after someone
