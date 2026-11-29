@@ -27,7 +27,7 @@ export const siteConfig = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61590572221356",
   tagline: "Software for everyone.",
   description:
-    "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science, machine learning and data cleansing. We design, build and integrate software for organizations that need it to work with the systems they already run.",
+    "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run.",
   positioning:
     "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible. The website speaks in customer language because owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.",
   location: "Marietta / Atlanta",
@@ -96,7 +96,7 @@ export const coreServices = [
 export const capabilitiesIntro = {
   eyebrow: "Capabilities",
   title: "What we build.",
-  lead: "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science, machine learning and data cleansing. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.",
+  lead: "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.",
 };
 
 export const capabilities = [
@@ -144,12 +144,12 @@ export const capabilities = [
     ],
   },
   {
-    label: "Data science and cleansing — led by the founder",
+    label: "Data science and machine learning — led by the founder",
     tiles: [
       {
-        title: "Data science, machine learning and data cleansing",
+        title: "Data science and machine learning",
         description:
-          "Data cleansing, entity normalization and matching, ontology, ranking and search relevance, and machine learning models, on messy real-world data.",
+          "Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data.",
         proof:
           'Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".',
         proofHref: "/about#credentials",
@@ -185,9 +185,9 @@ export const governmentPage = {
   path: "/government",
   title: "Northvalley Intelligence for Government Buyers",
   description:
-    "Custom software, agentic applications, and data science and data cleansing for federal, state and local buyers. NAICS 541511, PSC DA01, DH01 and DD01. Marietta, Georgia.",
+    "Custom software, agentic applications, and data science and machine learning for federal, state and local buyers. NAICS 541511, PSC DA01, DH01 and DD01. Marietta, Georgia.",
   summary:
-    "Northvalley Intelligence builds software for organizations that need it to work with the systems they already run: web and mobile applications with custom integrations, agentic applications, and data science, machine learning and data cleansing.",
+    "Northvalley Intelligence builds software for organizations that need it to work with the systems they already run: web and mobile applications with custom integrations, agentic applications, and data science and machine learning.",
   competencies: [
     {
       title: "Software development",
@@ -200,16 +200,16 @@ export const governmentPage = {
         "Software agents that take actions inside a business's own systems, with voice and chat front ends and agent-callable backends (MCP).",
     },
     {
-      title: "Data science, machine learning and data cleansing",
+      title: "Data science and machine learning",
       description:
-        "Data cleansing, entity normalization and matching, ontology, ranking and search relevance, and machine learning models, on messy real-world data.",
+        "Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data.",
     },
   ],
   differentiators: [
     "Entity recognition and natural-language processing on messy real-world data: normalization and matching systems at CareerBuilder, a product ontology and machine learning ranking at The Home Depot, and catalog search and discovery with generative AI at Genuine Parts Company.",
-    "Data cleansing as a repeatable method: profile, normalize, match and measure, with an evaluation set agreed before the cleanup starts.",
+    "Data quality as a repeatable method: profile, normalize, match and measure, with an evaluation set agreed before the work starts.",
     "Agent-callable delivery: systems built so a customer can reach them from the assistants they already use. See the live demo under Capabilities.",
-    "Enterprise release discipline at small-business scale: a staging environment, scenario tests and CI-gated deploys on every engagement, with the founder (Ph.D., 22 years in software) doing the hands-on work.",
+    "Discipline across every phase of software development: behaviour-driven requirements, architecture before code, test-driven coding, code review, continuous integration and deployment across environments, and documented handover. It comes from a Ph.D. in computer science and 22 years of enterprise software with Fortune 500 teams, and the founder does the hands-on work.",
     "Models can be trained and run on local hardware, so data stays in-house where a client needs it.",
   ],
 
@@ -519,7 +519,7 @@ export const aeoAnswers = [
   {
     question: "What does Northvalley Intelligence do?",
     answer:
-      "Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science, machine learning and data cleansing. For local service businesses it also improves the path from being found, to converting leads, to running the work.",
+      "Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning. For local service businesses it also improves the path from being found, to converting leads, to running the work.",
   },
   {
     question: "Who is Northvalley Intelligence for?",
@@ -559,7 +559,7 @@ export const primaryPages = [
     url: siteConfig.url,
     label: "Home",
     description:
-      "Northvalley Intelligence is a software consultancy: software development, agentic applications, and data science and data cleansing, with a labelled local-business line.",
+      "Northvalley Intelligence is a software consultancy: software development, agentic applications, and data science and machine learning, with a labelled local-business line.",
   },
   {
     url: `${siteConfig.url}/case-studies`,
@@ -631,7 +631,7 @@ export const primaryPages = [
     url: `${siteConfig.url}/government`,
     label: "Government buyers",
     description:
-      "Capabilities, company data (NAICS, PSC), and past performance for federal, state and local buyers of custom software, agentic applications, and data science and data cleansing.",
+      "Capabilities, company data (NAICS, PSC), and past performance for federal, state and local buyers of custom software, agentic applications, and data science and machine learning.",
   },
   {
     url: `${siteConfig.url}/service-areas`,
