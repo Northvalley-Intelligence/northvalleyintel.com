@@ -185,7 +185,7 @@ export const governmentPage = {
   path: "/government",
   title: "Northvalley Intelligence for Government Buyers",
   description:
-    "Custom software, agentic applications, and data science and machine learning for federal, state and local buyers. NAICS 541511, PSC DA01, DH01 and DD01. Marietta, Georgia.",
+    "Custom software, agentic applications, and data science and machine learning for federal, state and local buyers. NAICS 541511, 518210, 541512, 541519 and 541690; PSC DA01, DH01 and DD01. Marietta, Georgia.",
   summary:
     "Northvalley Intelligence builds software for organizations that need it to work with the systems they already run: web and mobile applications with custom integrations, agentic applications, and data science and machine learning.",
   competencies: [
@@ -342,7 +342,8 @@ export const governmentPage = {
     },
     {
       label: "NAICS (secondary)",
-      value: "541512 — Computer Systems Design Services",
+      value:
+        "518210 — Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services; 541512 — Computer Systems Design Services; 541519 — Other Computer Related Services; 541690 — Other Scientific and Technical Consulting Services",
     },
     {
       label: "PSC",
