@@ -154,7 +154,8 @@ export const capabilities = [
           'Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".',
         proofHref: "/about#credentials",
         reading: {
-          title: "Self-Learning Agent-Based Retail Search, Part 1: Why Retail Search Is Harder Than It Looks",
+          title:
+            "Self-Learning Agent-Based Retail Search, Part 1: Why Retail Search Is Harder Than It Looks",
           href: "https://feroshjacob.github.io/posts/2026/07/02/self-learning-agent-based-retail-search-part-1-why-retail-search-is-harder-than-it-looks",
         },
         icon: "search",
@@ -166,7 +167,8 @@ export const capabilities = [
         proof:
           "A published experiment by the founder: a LoRA-tuned Llama-3.2-3B and a fine-tuned cross-encoder that grade e-commerce search relevance, both ahead of the prompted baseline on two public datasets; presented with Jiho Noh (Kennesaw State University) at SCD 2026.",
         reading: {
-          title: "CPU vs GPU battle, Round 1: adapt the generalist, read the logits",
+          title:
+            "CPU vs GPU battle, Round 1: adapt the generalist, read the logits",
           href: "https://feroshjacob.github.io/posts/2026/09/06/cpu-vs-gpu-battle-part-3-adapt-the-generalist",
         },
         icon: "model",
@@ -226,7 +228,7 @@ export const governmentPage = {
       lines: [
         "Client: Canon Insurance Advisers, LLC (Georgia insurance agency).",
         "Role: direct engagement, founder as sole developer.",
-        "Period: July 2026 to present (currently active).",
+        "Period: July 2026 to December 2026 (completed).",
         "Situation: a Georgia insurance agency quoted each home and auto prospect by hand, re-keying the same details for several hours per quote.",
         "Task: cut quoting time without replacing the agency's existing tools.",
         "Action: a one-page intake form feeds an automated quoting run that completes the rating steps unattended, with guard rails that never bind, purchase or order a report; an earlier phase added a retention board that flags policies at risk of lapsing before they end.",
@@ -301,7 +303,7 @@ export const governmentPage = {
         org: "CareerBuilder, Norcross, GA",
         period: "September 2013 – September 2015",
         description:
-          "Led a machine learning school and company normalization system that identified and standardized educational institutions, companies and other entities from unstructured text, and developed profile merging and matching across multiple data sources for the Recruitment Edge project. Co-author of the 2016 Springer chapter \"Data Science and Big Data Analytics at CareerBuilder\".",
+          'Led a machine learning school and company normalization system that identified and standardized educational institutions, companies and other entities from unstructured text, and developed profile merging and matching across multiple data sources for the Recruitment Edge project. Co-author of the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".',
       },
       {
         title: "Software Engineer",
@@ -315,7 +317,7 @@ export const governmentPage = {
       {
         label: "Education and research",
         value:
-          "Ph.D. in computer science, The University of Alabama (2009–2013) — thesis \"Modeling Computation-Intensive Problems for Heterogeneous Computing and Improved Source Code Maintenance\", advisor Dr. Jeff Gray; the research was supported by an Air Force Research Laboratory STTR grant. M.S. in computer science, Clarkson University (2007–2009) — thesis \"CSeR: A Code Editor for Tracking and Visualizing Detailed Clone Differences\". B.Tech. in electronics and communication, National Institute of Technology Calicut, India (2000–2004). Ph.D. intern at Pacific Northwest National Laboratory (2012): two domain-specific languages that let scientists describe and deploy signature-discovery workflows, integrated into the laboratory's pipeline and published in IEEE Computing in Science & Engineering (2014).",
+          'Ph.D. in computer science, The University of Alabama (2009–2013) — thesis "Modeling Computation-Intensive Problems for Heterogeneous Computing and Improved Source Code Maintenance", advisor Dr. Jeff Gray; the research was supported by an Air Force Research Laboratory STTR grant. M.S. in computer science, Clarkson University (2007–2009) — thesis "CSeR: A Code Editor for Tracking and Visualizing Detailed Clone Differences". B.Tech. in electronics and communication, National Institute of Technology Calicut, India (2000–2004). Ph.D. intern at Pacific Northwest National Laboratory (2012): two domain-specific languages that let scientists describe and deploy signature-discovery workflows, integrated into the laboratory\'s pipeline and published in IEEE Computing in Science & Engineering (2014).',
       },
       {
         label: "Teaching",
@@ -917,17 +919,6 @@ export const clientWork = [
       "A one-person pet waste removal business had a single Google Sites page. We rebuilt it as a fast, plain-spoken site: plans with starting prices, a service-area page for the towns he serves, articles answering the questions customers actually search, and a quote request that reaches his inbox. The site also answers AI assistants directly — plans, pricing and service area — and can prepare a quote request for the owner to review. Nothing is booked without him.",
     signals: ["Website rebuild", "Local search content", "Agent-ready"],
   },
-  {
-    name: "Naomi Organizing",
-    client: "Naomi",
-    url: "https://www.naomiorganizing.com/",
-    image: "/client-work/naomi-organizing.jpg",
-    alt: "Naomi Organizing website home page preview.",
-    focus: "Website rebuild for a professional organizer",
-    outcome:
-      "A professional organizer in Marietta had her site on Squarespace. We rebuilt it from scratch as a fast, mobile-first site: her services, a page for each Cobb County town she serves, her blog posts moved over with the old links redirected, and a contact form that reaches her inbox.",
-    signals: ["Website rebuild", "Local search content", "Contact form"],
-  },
 ];
 
 export const clientWorkGroups = {
@@ -936,12 +927,42 @@ export const clientWorkGroups = {
     intro:
       "Every site and app here is built from scratch, not on WordPress or a page-builder vendor, so a client's site is limited only by their imagination. The websites run on the providers' free tiers within their traffic, so those website clients pay no monthly hosting or maintenance fee, yet the sites are feature-rich: admin pages to upload photos and articles and to approve or reject reviews, an admin page to manage the YouTube videos shown on the site, traffic analytics, and an endpoint built for AI assistants, so they can answer questions about the business.",
   },
+  ecommerce: {
+    title: "E-commerce",
+    intro:
+      "Online stores and digital products: product data that Google accepts, listings that reach shoppers, and changes released only after the owner approves them.",
+  },
   dataScience: {
     title: "Data science",
     intro:
       "Search relevance, ranking and machine learning work, from the founder's earlier career and from published research.",
   },
 };
+
+export const ecommerceWork = [
+  {
+    name: "50 Acres",
+    client: "50 Acres",
+    url: "https://50acres.com/",
+    image: "/client-work/50acres.jpg",
+    alt: "50 Acres online tea store home page preview.",
+    focus: "Product data and Google Shopping listings",
+    outcome:
+      "An online Ceylon tea store on WooCommerce had no products approved in Google Merchant Center. We rewrote the product listings Google had rejected, and released each change only after the owner approved a numbered list, with a saved copy to roll back to. Within four days all 19 products in the store's Google feed were approved, and ChatGPT verified its business profile.",
+    signals: ["Merchant Center", "Product data", "Owner-approved releases"],
+  },
+  {
+    name: "Naomi Organizing",
+    client: "Naomi",
+    url: "https://www.naomiorganizing.com/",
+    image: "/client-work/naomi-organizing.jpg",
+    alt: "Naomi Organizing website home page preview.",
+    focus: "Website rebuild and an online course in Google Shopping",
+    outcome:
+      "A professional organizer in Marietta had her site on Squarespace. We rebuilt it from scratch as a fast, mobile-first site: her services, a page for each Cobb County town she serves, her blog posts moved over with the old links redirected, and a contact form that reaches her inbox. Her online course is approved in Google Merchant Center and listed in Google Shopping.",
+    signals: ["Website rebuild", "Local search content", "Google Shopping"],
+  },
+];
 
 export const dataScienceWork = [
   {
