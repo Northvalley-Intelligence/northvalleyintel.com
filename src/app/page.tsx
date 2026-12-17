@@ -36,6 +36,7 @@ import {
   clientWork,
   clientWorkGroups,
   dataScienceWork,
+  ecommerceWork,
   featuredOffering,
   featuredService,
   findabilityExtras,
@@ -173,6 +174,87 @@ const faqJsonLd = {
     },
   })),
 };
+
+function ClientWorkCard({ client }: { client: (typeof clientWork)[number] }) {
+  return (
+    <article className="border-t border-north-line pt-7">
+      <a
+        className="group block"
+        href={client.url}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <div className="overflow-hidden rounded-lg border border-north-line bg-white shadow-[0_22px_55px_rgba(20,32,42,0.10)]">
+          <div className="flex h-10 items-center gap-2 border-b border-north-line bg-[#f4f7f6] px-4">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#d8614c]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#e6c26e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-north-green" />
+            <span className="ml-3 truncate text-xs font-bold text-north-muted">
+              {client.url.replace(/^https?:\/\//, "")}
+            </span>
+          </div>
+          {client.image ? (
+            <Image
+              src={client.image}
+              alt={client.alt}
+              width={1440}
+              height={1000}
+              className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]"
+            />
+          ) : (
+            <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#eef3f3] px-6 text-center text-2xl font-extrabold text-north-ink">
+              {client.name}
+            </div>
+          )}
+        </div>
+      </a>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
+        <div>
+          <p className="text-xs font-black uppercase text-north-amber">
+            {client.focus}
+          </p>
+          <h3 className="mt-2 text-2xl font-extrabold">{client.name}</h3>
+          <p className="mt-1 text-sm font-bold text-north-teal">
+            {client.client}
+          </p>
+        </div>
+        <div className="flex flex-col gap-2 md:items-end">
+          <a
+            className="inline-flex items-center gap-2 text-sm font-bold text-north-ink hover:text-north-teal"
+            href={client.url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            Visit site
+            <ExternalLink aria-hidden="true" size={15} strokeWidth={2.4} />
+          </a>
+          {"caseStudyHref" in client && client.caseStudyHref ? (
+            <Link
+              className="inline-flex items-center gap-2 text-sm font-bold text-north-teal hover:text-north-ink"
+              href={client.caseStudyHref}
+            >
+              Read the case study
+            </Link>
+          ) : null}
+        </div>
+      </div>
+      <p className="mt-4 text-base leading-7 text-north-muted">
+        {client.outcome}
+      </p>
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {client.signals.map((signal) => (
+          <li
+            key={signal}
+            className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-[#384653] shadow-sm"
+          >
+            {signal}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
 
 export default function Home() {
   return (
@@ -505,92 +587,24 @@ export default function Home() {
 
             <div className="mt-10 grid gap-9 lg:grid-cols-2">
               {clientWork.map((client) => (
-                <article
-                  key={client.name}
-                  className="border-t border-north-line pt-7"
-                >
-                  <a
-                    className="group block"
-                    href={client.url}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <div className="overflow-hidden rounded-lg border border-north-line bg-white shadow-[0_22px_55px_rgba(20,32,42,0.10)]">
-                      <div className="flex h-10 items-center gap-2 border-b border-north-line bg-[#f4f7f6] px-4">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#d8614c]" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#e6c26e]" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-north-green" />
-                        <span className="ml-3 truncate text-xs font-bold text-north-muted">
-                          {client.url.replace(/^https?:\/\//, "")}
-                        </span>
-                      </div>
-                      {client.image ? (
-                        <Image
-                          src={client.image}
-                          alt={client.alt}
-                          width={1440}
-                          height={1000}
-                          className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]"
-                        />
-                      ) : (
-                        <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#eef3f3] px-6 text-center text-2xl font-extrabold text-north-ink">
-                          {client.name}
-                        </div>
-                      )}
-                    </div>
-                  </a>
-
-                  <div className="mt-6 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
-                    <div>
-                      <p className="text-xs font-black uppercase text-north-amber">
-                        {client.focus}
-                      </p>
-                      <h3 className="mt-2 text-2xl font-extrabold">
-                        {client.name}
-                      </h3>
-                      <p className="mt-1 text-sm font-bold text-north-teal">
-                        {client.client}
-                      </p>
-                    </div>
-                    <div className="flex flex-col gap-2 md:items-end">
-                      <a
-                        className="inline-flex items-center gap-2 text-sm font-bold text-north-ink hover:text-north-teal"
-                        href={client.url}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        Visit site
-                        <ExternalLink
-                          aria-hidden="true"
-                          size={15}
-                          strokeWidth={2.4}
-                        />
-                      </a>
-                      {"caseStudyHref" in client && client.caseStudyHref ? (
-                        <Link
-                          className="inline-flex items-center gap-2 text-sm font-bold text-north-teal hover:text-north-ink"
-                          href={client.caseStudyHref}
-                        >
-                          Read the case study
-                        </Link>
-                      ) : null}
-                    </div>
-                  </div>
-                  <p className="mt-4 text-base leading-7 text-north-muted">
-                    {client.outcome}
-                  </p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {client.signals.map((signal) => (
-                      <li
-                        key={signal}
-                        className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-[#384653] shadow-sm"
-                      >
-                        {signal}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+                <ClientWorkCard key={client.name} client={client} />
               ))}
+            </div>
+
+            <div className="mt-16 border-t border-north-line pt-10">
+              <div className="max-w-4xl">
+                <h3 className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-black leading-tight tracking-normal">
+                  {clientWorkGroups.ecommerce.title}
+                </h3>
+                <p className="mt-4 text-base leading-7 text-north-muted">
+                  {clientWorkGroups.ecommerce.intro}
+                </p>
+              </div>
+              <div className="mt-10 grid gap-9 lg:grid-cols-2">
+                {ecommerceWork.map((client) => (
+                  <ClientWorkCard key={client.name} client={client} />
+                ))}
+              </div>
             </div>
 
             <div className="mt-16 border-t border-north-line pt-10">
