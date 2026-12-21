@@ -1019,6 +1019,15 @@ export const clientTestimonials = [
     alt: "Screenshot of Naomi Organizing's Business Shout-Out post about Ferosh Jacob of Northvalley Intelligence.",
     displayWidth: 346,
   },
+  {
+    client: "Manuja Ranasinghe",
+    company: "50 Acres Tea",
+    quote:
+      "Instead of a generic sales pitch, he showed me clear, data driven analytics that mapped exactly where and how 50 Acres should focus.",
+    image: "/client-work/manuja-50-acres-post.png",
+    alt: "Screenshot of Manuja Ranasinghe's Facebook post saying Ferosh Jacob stands out as a reliable expert who replaces vague recommendations with measurable insights.",
+    displayWidth: 346,
+  },
 ];
 
 export const medinaCaseStudy = {
