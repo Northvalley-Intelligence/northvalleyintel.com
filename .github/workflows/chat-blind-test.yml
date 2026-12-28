@@ -1,0 +1,63 @@
+name: Chat blind test
+
+# Starts only when a maintainer puts the label `chat-blind-test` on a pull
+# request from this repository itself. It calls the model with made-up visitors.
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  blind-test:
+    if: >-
+      github.event.label.name == 'chat-blind-test' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    # A GitHub machine on purpose: a secret never goes to a self-hosted runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # The old chat is read from an earlier commit.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Play the made-up visitors against both chats
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::The repository secret OPENAI_API_KEY is not set, so the test cannot run."
+            exit 1
+          fi
+          node scripts/chat-blind-test.mjs
+
+      - name: Transcripts for the graders
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-blind-transcripts
+          path: |
+            out/pairs.json
+            out/facts.txt
+            out/scoring-sheet.md
+
+      - name: Key, not for the graders
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-blind-key
+          path: out/key.json

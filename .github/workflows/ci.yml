@@ -58,3 +58,6 @@ jobs:
 
       - name: Client intake (static)
         run: npm run test:client-intake
+
+      - name: Website chat (stub model, needs the build)
+        run: npm run test:chat
