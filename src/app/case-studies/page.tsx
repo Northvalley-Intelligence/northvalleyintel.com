@@ -42,8 +42,9 @@ export default function CaseStudiesIndexPage() {
               Case studies.
             </h1>
             <p className="mt-6 text-lg leading-8 text-[#42505d]">
-              Write-ups of published client work. The full list of client work
-              is on the{" "}
+              Custom software for a local business, told from the first request
+              to the system that runs today. The full list of client work is on
+              the{" "}
               <Link className="font-bold text-north-teal" href="/#client-work">
                 home page
               </Link>

@@ -32,7 +32,7 @@ export async function generateMetadata({
   }
 
   const title = `Custom Software & AI for ${area.city}, GA`;
-  const description = `Northvalley Intelligence builds custom software, workflow automation, and AI assistants for ${area.city}, Georgia businesses in ${area.county}, from Marietta. Free website growth assessment.`;
+  const description = `Northvalley Intelligence builds custom software, workflow automation, and AI assistants for ${area.city}, Georgia businesses in ${area.county}, from Marietta.`;
 
   return {
     title,
@@ -140,12 +140,9 @@ export default async function ServiceAreaPage({
               Custom software &amp; AI for {area.city}, GA businesses
             </h1>
             <p className="mt-6 text-lg leading-8 text-[#42505d]">
-              Northvalley Intelligence is a custom software company based in
-              Marietta, Georgia. We work with {area.city} businesses in{" "}
-              {area.county} on the whole path a customer takes: being found,
-              turning interest into a real lead, and organizing the follow-up,
-              scheduling, and repeated work that happens after someone reaches
-              out.
+              We build custom software for {area.city} businesses in{" "}
+              {area.county}, around how each one already runs: intake, quotes,
+              scheduling, customer records and follow-up.
             </p>
             <p className="mt-4 text-lg leading-8 text-[#42505d]">
               {area.note} Work happens remotely and in person as it suits the
@@ -157,7 +154,8 @@ export default async function ServiceAreaPage({
               are shaped around how each business actually operates.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ButtonLink href="/website-assessment">
+              <ButtonLink href="/intake">Tell us what you need</ButtonLink>
+              <ButtonLink href="/website-assessment" variant="secondary">
                 Request the free teaser
               </ButtonLink>
               <a

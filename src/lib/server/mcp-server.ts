@@ -94,6 +94,7 @@ export function buildMcpServer(
               company: siteConfig.legalName,
               positioning: siteConfig.positioning,
               howWeWork: howWeWork.m40,
+              whoWeBuildFor: "Local businesses and government buyers.",
               agentNativeServiceDelivery: {
                 title: featuredService.title,
                 summary:

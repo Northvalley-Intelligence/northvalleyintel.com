@@ -6,7 +6,7 @@
   "alternateName": "Northvalley Intelligence",
   "url": "https://northvalleyintel.com",
   "email": "hello@northvalleyintel.com",
-  "description": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run.",
+  "description": "Northvalley Intelligence builds custom software for local businesses and for government: software development, agentic applications, and data science and machine learning, made to work with the systems they already run.",
   "positioning": "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible. The public website speaks in customer language because business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.",
   "howWeWork": {
     "message": "Agents work around the clock. People direct, review and approve every deliverable.",
@@ -41,7 +41,7 @@
     "url": "https://northvalleyintel.com/how-we-work"
   },
   "capabilities": {
-    "summary": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.",
+    "summary": "Three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for local businesses and government buyers who need it to work with the systems they already run. We work with clients anywhere in the United States, from Marietta, Georgia.",
     "rows": [
       {
         "label": "Core — software development",
@@ -97,7 +97,8 @@
     "restoration companies",
     "field operations teams",
     "consultants",
-    "realtors"
+    "realtors",
+    "government buyers (federal, state and local)"
   ],
   "services": [
     {
@@ -111,6 +112,11 @@
     {
       "name": "Data science and machine learning",
       "plainLanguageDescription": "Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data."
+    },
+    {
+      "name": "Agent-Native Service Delivery",
+      "description": "Make a business usable directly from inside an AI assistant: coverage, pricing, and a request that reaches the owner. The assistant submits a request and never confirms a commitment; the owner reviews and confirms the work. Built onto the intake the business already has, so there is no parallel booking system.",
+      "line": "Local business"
     },
     {
       "name": "Website Growth Assessment",
@@ -131,33 +137,28 @@
       ],
       "delivery": "A one-page teaser is emailed after request. The full paid assessment includes page-level evidence, scoring logic, exact missing signals, and prioritized fixes.",
       "line": "Local business"
-    },
-    {
-      "name": "Agent-Native Service Delivery",
-      "description": "Make a business usable directly from inside an AI assistant: coverage, pricing, and a request that reaches the owner. The assistant submits a request and never confirms a commitment; the owner reviews and confirms the work. Built onto the intake the business already has, so there is no parallel booking system.",
-      "line": "Local business"
     }
   ],
   "answerEngineFacts": [
     {
       "question": "What does Northvalley Intelligence do?",
-      "answer": "Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning. For local service businesses it also improves the path from being found, to converting leads, to running the work."
+      "answer": "Northvalley Intelligence builds custom software for local businesses and for government, from Marietta, Georgia. Three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning."
     },
     {
-      "question": "Who does Northvalley Intelligence help?",
-      "answer": "Northvalley Intelligence helps service businesses such as cleaners, plumbers, HVAC companies, electricians, landscapers, restoration teams, consultants, realtors, and field-service operators."
+      "question": "Who is Northvalley Intelligence for?",
+      "answer": "Local businesses in Cobb, Paulding and Douglas counties, such as cleaners, plumbers, HVAC companies, electricians, landscapers, insurance agencies and field-service operators, and government buyers at the federal, state and local level. Northvalley is registered in SAM.gov and works as a prime contractor or a subcontractor."
     },
     {
-      "question": "Where does Northvalley Intelligence focus its local assessment work?",
-      "answer": "Northvalley Intelligence focuses local assessment work on Cobb, Paulding, and Douglas counties, including Marietta and nearby Atlanta metro service areas."
+      "question": "Where does Northvalley Intelligence work?",
+      "answer": "Software work is done remotely for clients anywhere in the United States. Work with local businesses is focused on Cobb, Paulding, and Douglas counties, including Marietta and the surrounding Atlanta metro service areas."
     },
     {
-      "question": "How is the website assessment different from generic website doctors?",
-      "answer": "The website assessment is business-focused. It evaluates whether nearby customers and AI answer engines can understand the business, trust it, and take the next step, then helps identify where workflow changes, automation, or custom software may be useful."
+      "question": "How does Northvalley Intelligence deliver projects?",
+      "answer": "At Northvalley, AI agents work around the clock: they write code, prepare reports, draft emails and keep the records. People direct, review and approve. No deliverable goes to a client, and nothing is published, until a person says yes."
     },
     {
       "question": "Can Northvalley make a business usable from inside an AI assistant?",
-      "answer": "Yes. Northvalley builds agent-native service surfaces so a customer can ask an assistant whether a business covers their area, what a service costs, and to request a time, and have that request reach the owner. The assistant submits a request; the owner reviews and confirms it. Medina Clean runs this today at https://medinaclean.com/mcp."
+      "answer": "Yes. We build agent-native service surfaces so a customer can ask an assistant whether a business covers their area, what a service costs, and to request a time, and have that request reach the owner. The assistant submits a request; the owner reviews and confirms it. Medina Clean, a bilingual cleaning service near Woodstock, Georgia, runs this today."
     }
   ],
   "caseStudies": [
@@ -169,19 +170,37 @@
   ],
   "clientWork": [
     {
-      "name": "Resplendent Tea Experience",
-      "client": "Terri Hitzig",
-      "url": "https://resplendenttea.com/",
-      "summary": "Local service presentation for afternoon tea catering, custom pastries, events, service areas, and quote requests.",
-      "testimonial": "Website Genius."
+      "name": "Smart Cash Sheet",
+      "client": "Smart Cash Sheet",
+      "url": "https://smartcashsheet.com",
+      "summary": "A personal cash-flow app on the web, with iOS and Android apps that share its backend. Northvalley runs its engineering: bank-data import, subscriptions and billing, the safety rules around its in-app money coach, and a release process with a staging environment and scenario tests before each production release."
+    },
+    {
+      "name": "PermitWorks by AquaIntel",
+      "client": "AquaIntel, Inc.",
+      "url": "https://www.waterutility.ai/permit-works",
+      "summary": "South Florida water use permit applications started from a permit number, with each pre-filled value sourced and the consultant in control. Delivered to the client's staging environment."
+    },
+    {
+      "name": "Canon Insurance Advisers",
+      "client": "Canon Insurance Advisers, LLC",
+      "url": "https://canonadvisers.com/",
+      "summary": "For a Georgia insurance agency: a one-page intake form feeds an automated quoting run that completes the rating steps unattended, with guard rails that never bind, purchase or order a report. Several hours of manual quoting became a few minutes. Alongside it, a retention board that surfaces policies at risk of lapsing, including pending cancellations, non-renewals, and steep renewal increases, so the agency can reach the client before the policy ends rather than after."
     },
     {
       "name": "Medina Clean",
       "client": "Rosa Medina",
       "url": "https://medinaclean.com/",
-      "summary": "Bilingual cleaning business presence connected to guided estimates, appointment requests, reviews, and operating-system foundations. Also reachable from inside AI assistants, where a customer can check the service area, get a starting estimate, and request a cleaning that the owner confirms herself.",
+      "summary": "A bilingual platform for a cleaning business near Woodstock, Georgia: guided estimates, appointment intake, client records, recurring cleaning tasks, crew scheduling and a private admin dashboard. Customers can also check the service area, get a starting price, and request a cleaning from inside an AI assistant, with the owner confirming every job.",
       "testimonial": "You are making my dream come true.",
       "agentNativeEndpoint": "https://medinaclean.com/mcp"
+    },
+    {
+      "name": "Resplendent Tea Experience",
+      "client": "Terri Hitzig",
+      "url": "https://resplendenttea.com/",
+      "summary": "Local service presentation for afternoon tea catering, custom pastries, events, service areas, and quote requests.",
+      "testimonial": "Website Genius."
     },
     {
       "name": "Oscar's Package Store",
@@ -200,12 +219,6 @@
       "client": "C&J Welding and Fabricating, Inc.",
       "url": "https://www.cjwelding.net/material-shapes",
       "summary": "Practical material-shapes reference for welding and fabrication customers preparing for quote conversations."
-    },
-    {
-      "name": "Canon Insurance Advisers",
-      "client": "Canon Insurance Advisers, LLC",
-      "url": "https://canonadvisers.com/",
-      "summary": "Public website for a Georgia insurance practice covering trucking, home, auto, and life lines, with a clear path from a coverage question to a quote conversation. Alongside it, a retention board that surfaces policies at risk of lapsing, including pending cancellations, non-renewals, and steep renewal increases, so the agency can reach the client before the policy ends."
     },
     {
       "name": "The CFR",
