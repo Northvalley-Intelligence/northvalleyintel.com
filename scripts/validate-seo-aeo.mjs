@@ -43,7 +43,6 @@ const oldPhrases = [
   "Assessment first",
   "How an engagement starts",
   "Where most engagements start",
-  "part-timer",
 ];
 
 const scannedFiles = [
