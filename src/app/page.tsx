@@ -4,6 +4,7 @@ import {
   BrainCircuit,
   Cable,
   Cpu,
+  CalendarCheck,
   ClipboardList,
   ExternalLink,
   MapPinned,
@@ -18,7 +19,7 @@ import Link from "next/link";
 
 import { ContactEmailLink } from "@/components/contact-email";
 import { EngagementChatMockup } from "@/components/engagement-chat-mockup";
-import { HowWeWorkPicture } from "@/components/how-we-work-picture";
+import { HomePicture } from "@/components/home-picture";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ButtonLink } from "@/components/ui/button";
@@ -34,27 +35,27 @@ import {
   clientWork,
   clientWorkGroups,
   dataScienceWork,
-  ecommerceWork,
   featuredOffering,
   featuredService,
-  findabilityExtras,
+  governmentPage,
+  homePicture,
   howWeWork,
   industries,
+  moreClientWork,
   services,
   siteConfig,
 } from "@/lib/site";
 
 // Homepage-specific title/description override, so the exact query terms
 // "software consultant" and "AI consultant" land in the homepage <title> and
-// meta description. siteConfig.description (the Organization JSON-LD below)
-// now carries the same software-consultancy positioning (handoff 08).
+// meta description.
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Northvalley Intelligence | Software Consultant & AI Consultant — Marietta, GA",
+      "Northvalley Intelligence | Custom Software Consultant & AI Consultant — Marietta, GA",
   },
   description:
-    "Northvalley Intelligence is a software consultant in Marietta, Georgia: web applications, mobile apps, system integrations, and agentic applications, with specialist depth in data science, machine learning and search, and LLM fine-tuning. Also an AI consultant for local service businesses, with local work focused on Cobb, Paulding, and Douglas counties.",
+    "Northvalley Intelligence is a software consultant and AI consultant in Marietta, Georgia. We build custom software for local businesses and for government: web and mobile applications, custom integrations, agentic applications, and data science and machine learning. Local work is focused on Cobb, Paulding, and Douglas counties.",
 };
 
 const capabilityIcons = {
@@ -76,7 +77,7 @@ const jsonLd = {
   telephone: siteConfig.telephone,
   foundingDate: "2026-06",
   logo: `${siteConfig.url}/northvalley-logo.png`,
-  image: `${siteConfig.url}${howWeWork.image.src}`,
+  image: `${siteConfig.url}${homePicture.src}`,
   // The Google Business Profile. sameAs plus hasMap is the machine-readable
   // half of the site-to-listing connection the 2026-09-07 evaluation reported
   // as missing; the visible footer link is the other half.
@@ -108,22 +109,21 @@ const jsonLd = {
     "Entity resolution and data engineering",
     "Search relevance",
     "LLM fine-tuning",
-    "Local business lead generation",
-    "AI search optimization",
-    "Answer engine optimization",
     "Website growth assessments",
     "Workflow automation",
     "Operational AI",
-    "Lead conversion workflows",
+    "Custom software for local businesses",
+    "Software for government buyers",
   ],
   description: siteConfig.description,
   serviceType: [
     "Software development (web and mobile, custom integrations)",
     "Agentic applications",
     "Data science and machine learning",
+    "Local business: custom software for intake, scheduling and records",
+    "Local business: agent-native service surface",
     "Local business: Website Growth Assessment",
     "Local business: Google Ads management",
-    "Local business: agent-native service surface",
   ],
   review: clientTestimonials.map((testimonial) => ({
     "@type": "Review",
@@ -160,6 +160,15 @@ const jsonLd = {
     ],
   },
 };
+
+const governmentFacts = governmentPage.companyData.filter((row) =>
+  [
+    "Unique Entity ID (UEI)",
+    "CAGE code",
+    "SAM.gov registration",
+    "NAICS (primary)",
+  ].includes(row.label),
+);
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -260,55 +269,53 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="border-b border-north-line px-5 py-8 md:px-10 md:py-10">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-center">
+        <section
+          id="top-hero"
+          className="border-b border-north-line px-5 py-10 md:px-10 md:py-14 lg:px-18"
+        >
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
-              <p className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-black leading-tight text-north-ink">
-                {howWeWork.one}
+              <p className="mb-3 text-sm font-extrabold uppercase text-north-teal">
+                Custom software · Marietta, Georgia
               </p>
-              <p className="mt-4 text-lg leading-8 text-[#42505d]">
-                {howWeWork.promise}
+              <h1 className="text-[clamp(2.25rem,3.4vw,3rem)] font-black leading-[1.03] tracking-normal text-north-ink">
+                Custom software for local businesses and government.
+              </h1>
+              <p className="mt-5 text-lg leading-8 text-[#42505d]">
+                We build web and mobile applications, custom integrations,
+                agentic applications, and data science and machine learning,
+                made to work with the systems you already run. Local businesses
+                in Cobb, Paulding and Douglas counties and government buyers
+                anywhere in the United States work with the founder directly.
               </p>
-              <ButtonLink
-                className="mt-6 w-full sm:w-auto"
-                href={howWeWork.path}
-              >
-                See how we work
-              </ButtonLink>
+              <p className="mt-4 text-lg font-extrabold leading-8 text-north-ink">
+                {howWeWork.one} {howWeWork.promise}
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <ButtonLink href="#workflow-chat">
+                  Tell us what you need
+                </ButtonLink>
+                <ButtonLink href={howWeWork.path} variant="secondary">
+                  See how we work
+                </ButtonLink>
+              </div>
             </div>
-            <HowWeWorkPicture priority />
+            <HomePicture />
           </div>
         </section>
 
         <section
           id="workflow-chat"
-          className="bg-[linear-gradient(180deg,#f8faf9,white)] px-5 py-16 md:px-10 md:py-20 lg:px-18"
+          className="scroll-mt-52 bg-[linear-gradient(180deg,#f8faf9,white)] px-5 py-16 md:scroll-mt-40 md:px-10 md:py-20 lg:scroll-mt-24 lg:px-18"
         >
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
-            <div>
-              <p className="mb-3 text-sm font-extrabold uppercase text-north-teal">
-                Software consultant · Marietta, Georgia
+            <div className="max-w-3xl">
+              <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
+                Tell us what you need.
+              </h2>
+              <p className="mt-5 text-lg leading-8 text-north-muted">
+                An AI assistant answers. The founder follows up.
               </p>
-              <h1 className="max-w-4xl text-[clamp(2.5rem,5vw,4.5rem)] font-black leading-[1] tracking-normal text-north-ink">
-                Software that works with what you already run.
-              </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#42505d] md:text-xl">
-                Northvalley Intelligence is a software consultancy in Marietta,
-                Georgia: web and mobile applications, custom integrations,
-                agentic applications, and data science and machine learning, for
-                organizations anywhere in the United States. For local service
-                businesses we also do the lead-path work: getting found,
-                converting interest, and cleaning up the work after someone
-                reaches out.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="#workflow-chat">
-                  Share what is not working
-                </ButtonLink>
-                <ButtonLink href="#how-we-work" variant="secondary">
-                  See how we work
-                </ButtonLink>
-              </div>
             </div>
             <EngagementChatMockup />
           </div>
@@ -455,6 +462,118 @@ export default function Home() {
         </section>
 
         <section
+          id="services"
+          className="scroll-mt-52 md:scroll-mt-40 lg:scroll-mt-24 bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-3xl">
+              <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
+                For local businesses
+              </p>
+              <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
+                Software built around how your business already runs.
+              </h2>
+              <p className="mt-5 text-lg leading-8 text-north-muted">
+                Most local businesses run on a phone, a spreadsheet and a few
+                tools that do not talk to each other. We build the piece that is
+                missing: the intake, the quote, the schedule, the customer
+                record, and the way your customers reach you from an AI
+                assistant.
+              </p>
+              <p className="mt-6 text-xs font-extrabold uppercase text-north-teal">
+                Common service businesses we support
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {industries.map((industry) => (
+                  <span
+                    key={industry}
+                    className="rounded-md bg-[#eef3f3] px-3 py-2 text-sm font-semibold text-[#33414d]"
+                  >
+                    {industry}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-12 grid gap-7 md:grid-cols-3">
+              {services.map((service, index) => {
+                const Icon =
+                  [ClipboardList, CalendarCheck, BrainCircuit][index] ??
+                  ClipboardList;
+
+                return (
+                  <article
+                    key={service.title}
+                    className="border-t border-north-line pt-6"
+                  >
+                    <div className="grid h-12 w-12 place-items-center rounded-full bg-north-ink text-white">
+                      <Icon aria-hidden="true" size={22} />
+                    </div>
+                    <span className="mt-4 block text-sm font-black text-north-amber">
+                      {service.number}
+                    </span>
+                    <h3 className="mt-1 text-2xl font-extrabold">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-7 text-north-muted">
+                      {service.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+            <ButtonLink className="mt-10 w-full sm:w-auto" href="/intake">
+              Tell us what you need
+            </ButtonLink>
+          </div>
+        </section>
+
+        <section
+          id="government-buyers"
+          className="border-y border-north-line bg-[#eef2f3] px-5 py-16 md:px-10 md:py-20 lg:px-18"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-3xl">
+              <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
+                For government buyers
+              </p>
+              <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
+                Registered, and ready to work as a prime contractor or a
+                subcontractor.
+              </h2>
+              <p className="mt-5 text-lg leading-8 text-north-muted">
+                Custom software, agentic applications, and data science and
+                machine learning for federal, state and local buyers.{" "}
+                {howWeWork.government}
+              </p>
+            </div>
+            <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-north-line bg-north-line sm:grid-cols-2 lg:grid-cols-4">
+              {governmentFacts.map((fact) => (
+                <div key={fact.label} className="min-w-0 bg-white p-4 md:p-5">
+                  <dt className="text-xs font-black uppercase text-north-amber-dark">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold leading-6 text-north-ink">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={governmentPage.path}>
+                Capabilities and past performance
+              </ButtonLink>
+              <ButtonLink
+                href="/northvalley-capability-statement.pdf"
+                variant="secondary"
+              >
+                Capability statement (PDF)
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+
+        <section
           id="agent-native"
           className="border-y border-north-line bg-north-ink px-5 py-16 text-white md:px-10 md:py-24 lg:px-18"
         >
@@ -553,7 +672,7 @@ export default function Home() {
 
         <section
           id="client-work"
-          className="border-y border-north-line bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
+          className="scroll-mt-52 md:scroll-mt-40 lg:scroll-mt-24 border-y border-north-line bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
         >
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
@@ -566,10 +685,8 @@ export default function Home() {
                 </h2>
               </div>
               <p className="max-w-3xl text-lg leading-8 text-north-muted">
-                Public proof from real work. The first card is a product whose
-                engineering Northvalley runs; the rest are customer-facing
-                systems for local businesses: clear offers, trust signals, quote
-                paths, and the first pieces of a larger workflow.
+                The first cards are custom software Northvalley built or runs.
+                Below them: data science work, and more client work.
               </p>
             </div>
 
@@ -586,22 +703,6 @@ export default function Home() {
               {clientWork.map((client) => (
                 <ClientWorkCard key={client.name} client={client} />
               ))}
-            </div>
-
-            <div className="mt-16 border-t border-north-line pt-10">
-              <div className="max-w-4xl">
-                <h3 className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-black leading-tight tracking-normal">
-                  {clientWorkGroups.ecommerce.title}
-                </h3>
-                <p className="mt-4 text-base leading-7 text-north-muted">
-                  {clientWorkGroups.ecommerce.intro}
-                </p>
-              </div>
-              <div className="mt-10 grid gap-9 lg:grid-cols-2">
-                {ecommerceWork.map((client) => (
-                  <ClientWorkCard key={client.name} client={client} />
-                ))}
-              </div>
             </div>
 
             <div className="mt-16 border-t border-north-line pt-10">
@@ -632,6 +733,30 @@ export default function Home() {
                     >
                       {item.cta}
                     </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-16 border-t border-north-line pt-10">
+              <h3 className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-black leading-tight tracking-normal">
+                {clientWorkGroups.more.title}
+              </h3>
+              <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
+                {moreClientWork.map((client) => (
+                  <li
+                    key={client.name}
+                    className="border-b border-north-line py-3 text-base leading-7 text-north-muted"
+                  >
+                    <a
+                      className="font-extrabold text-north-ink underline decoration-north-teal/60 underline-offset-4 hover:text-north-teal"
+                      href={client.url}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      {client.name}
+                    </a>{" "}
+                    — {client.focus}
                   </li>
                 ))}
               </ul>
@@ -682,192 +807,6 @@ export default function Home() {
                   </figure>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          aria-label="Workflow divider"
-          className="bg-white px-5 py-10 md:px-10 lg:px-18"
-        >
-          <div className="mx-auto flex max-w-5xl items-center gap-3 sm:gap-5">
-            <div className="h-px flex-1 bg-north-line" />
-            <div className="flex items-center gap-2 text-sm font-extrabold uppercase text-north-teal sm:gap-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-north-teal" />
-              Find
-              <span className="h-px w-4 bg-north-line sm:w-10" />
-              Convert
-              <span className="h-px w-4 bg-north-line sm:w-10" />
-              Simplify
-              <span className="h-2.5 w-2.5 rounded-full bg-north-amber" />
-            </div>
-            <div className="h-px flex-1 bg-north-line" />
-          </div>
-        </section>
-
-        <section
-          id="services"
-          className="bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
-        >
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
-                For local businesses
-              </p>
-              <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
-                From getting found to getting the work done.
-              </h2>
-              <p className="mt-5 text-lg leading-8 text-north-muted">
-                A clearly labelled commercial line alongside the software work.
-                We look at the full path for a local business: how customers
-                find you, what makes them reach out, and what has to happen
-                behind the scenes to serve them well.
-              </p>
-              <p className="mt-6 text-xs font-extrabold uppercase text-north-teal">
-                Common service businesses we support
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {industries.map((industry) => (
-                  <span
-                    key={industry}
-                    className="rounded-md bg-[#eef3f3] px-3 py-2 text-sm font-semibold text-[#33414d]"
-                  >
-                    {industry}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-12 grid gap-7 md:grid-cols-3">
-              {services.map((service, index) => {
-                const Icon =
-                  [SearchCheck, MousePointerClick, ClipboardList][index] ??
-                  SearchCheck;
-
-                return (
-                  <article
-                    key={service.title}
-                    className="border-t border-north-line pt-6"
-                  >
-                    <div className="grid h-12 w-12 place-items-center rounded-full bg-north-ink text-white">
-                      <Icon aria-hidden="true" size={22} />
-                    </div>
-                    <span className="mt-4 block text-sm font-black text-north-amber">
-                      {service.number}
-                    </span>
-                    <h3 className="mt-1 text-2xl font-extrabold">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3 text-base leading-7 text-north-muted">
-                      {service.description}
-                    </p>
-                    {index === 0 ? (
-                      <ul className="mt-4 grid gap-3">
-                        {findabilityExtras.map((item) => (
-                          <li
-                            key={item}
-                            className="text-sm leading-6 text-north-muted"
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </article>
-                );
-              })}
-            </div>
-
-            <div
-              id="website-assessment"
-              className="mt-14 scroll-mt-52 rounded-lg border border-north-line bg-white p-7 md:scroll-mt-40 md:p-9 lg:scroll-mt-28"
-            >
-              <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-                <div>
-                  <p className="text-xs font-black uppercase text-north-amber-dark">
-                    For local businesses
-                  </p>
-                  <h3 className="mt-2 text-3xl font-extrabold">
-                    {featuredOffering.title}
-                  </h3>
-                  <p className="mt-4 text-base leading-7 text-north-muted">
-                    {featuredOffering.summary}
-                  </p>
-                  <p className="mt-4 text-base leading-7 text-north-muted">
-                    {featuredOffering.productNote} {featuredOffering.note}
-                  </p>
-                  <div className="mt-7">
-                    <ButtonLink href={featuredOffering.href}>
-                      {featuredOffering.cta}
-                    </ButtonLink>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="advertising"
-          className="bg-white px-5 py-20 md:px-10 md:py-28 lg:px-18"
-        >
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
-                Advertising
-              </p>
-              <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
-                We plan and run Google Ads for the local businesses we manage.
-              </h2>
-              <p className="mt-5 text-lg leading-8 text-north-muted">
-                For the local businesses and non-profits Northvalley manages, we
-                plan, launch, run, and report on Google Ads campaigns &mdash;
-                Search and Performance Max &mdash; all under Northvalley&apos;s
-                own Google Ads manager account. It is a service we deliver for
-                our clients, built on our own internal tooling.
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-7 md:grid-cols-3">
-              {[
-                {
-                  label: "Campaign management",
-                  detail:
-                    "We build, run, and report on Google Ads Search and Performance Max campaigns for the client accounts linked under our Google Ads manager account.",
-                  icon: MousePointerClick,
-                },
-                {
-                  label: "Keyword-demand research",
-                  detail:
-                    "We use Google Keyword Planner data — search volume, competition, and top-of-page bid ranges — for specific local geographies such as Cobb and Douglas counties, GA, to plan campaigns and advise clients on where real demand is.",
-                  icon: SearchCheck,
-                },
-                {
-                  label: "Responsible data use",
-                  detail:
-                    "This runs on Northvalley's own internal tooling built on the Google Ads API. The data is used only to run and advise on the accounts we manage — never resold or redistributed.",
-                  icon: ShieldCheck,
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <article
-                    key={item.label}
-                    className="border-t border-north-line pt-5"
-                  >
-                    <div className="grid h-12 w-12 place-items-center rounded-full bg-[#eef3f3] text-north-teal">
-                      <Icon aria-hidden="true" size={22} />
-                    </div>
-                    <h3 className="mt-4 text-xl font-extrabold">
-                      {item.label}
-                    </h3>
-                    <p className="mt-3 text-base leading-7 text-north-muted">
-                      {item.detail}
-                    </p>
-                  </article>
-                );
-              })}
             </div>
           </div>
         </section>
@@ -947,6 +886,114 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <div>
+          <section
+            aria-labelledby="also-from-northvalley"
+            className="border-t border-north-line bg-[#f8faf9] px-5 pt-16 pb-14 md:px-10 md:pt-20 lg:px-18"
+          >
+            <div className="mx-auto max-w-7xl">
+              <h2
+                id="also-from-northvalley"
+                className="text-[clamp(1.8rem,3vw,2.7rem)] font-black leading-tight tracking-normal"
+              >
+                Also from Northvalley.
+              </h2>
+              <div
+                id="website-assessment"
+                className="mt-8 scroll-mt-52 rounded-lg border border-north-line bg-white p-7 md:scroll-mt-40 md:p-9 lg:scroll-mt-28"
+              >
+                <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+                  <div>
+                    <p className="text-xs font-black uppercase text-north-amber-dark">
+                      For local businesses
+                    </p>
+                    <h3 className="mt-2 text-3xl font-extrabold">
+                      {featuredOffering.title}
+                    </h3>
+                    <p className="mt-4 text-base leading-7 text-north-muted">
+                      {featuredOffering.summary}
+                    </p>
+                    <p className="mt-4 text-base leading-7 text-north-muted">
+                      {featuredOffering.productNote} {featuredOffering.note}
+                    </p>
+                    <div className="mt-7">
+                      <ButtonLink href={featuredOffering.href}>
+                        {featuredOffering.cta}
+                      </ButtonLink>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="advertising"
+            className="bg-white px-5 py-20 md:px-10 md:py-28 lg:px-18"
+          >
+            <div className="mx-auto max-w-7xl">
+              <div className="max-w-3xl">
+                <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
+                  Advertising
+                </p>
+                <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
+                  We plan and run Google Ads for the local businesses we manage.
+                </h2>
+                <p className="mt-5 text-lg leading-8 text-north-muted">
+                  For the local businesses and non-profits Northvalley manages,
+                  we plan, launch, run, and report on Google Ads campaigns
+                  &mdash; Search and Performance Max &mdash; all under
+                  Northvalley&apos;s own Google Ads manager account. It is a
+                  service we deliver for our clients, built on our own internal
+                  tooling.
+                </p>
+              </div>
+
+              <div className="mt-12 grid gap-7 md:grid-cols-3">
+                {[
+                  {
+                    label: "Campaign management",
+                    detail:
+                      "We build, run, and report on Google Ads Search and Performance Max campaigns for the client accounts linked under our Google Ads manager account.",
+                    icon: MousePointerClick,
+                  },
+                  {
+                    label: "Keyword-demand research",
+                    detail:
+                      "We use Google Keyword Planner data — search volume, competition, and top-of-page bid ranges — for specific local geographies such as Cobb and Douglas counties, GA, to plan campaigns and advise clients on where real demand is.",
+                    icon: SearchCheck,
+                  },
+                  {
+                    label: "Responsible data use",
+                    detail:
+                      "This runs on Northvalley's own internal tooling built on the Google Ads API. The data is used only to run and advise on the accounts we manage — never resold or redistributed.",
+                    icon: ShieldCheck,
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <article
+                      key={item.label}
+                      className="border-t border-north-line pt-5"
+                    >
+                      <div className="grid h-12 w-12 place-items-center rounded-full bg-[#eef3f3] text-north-teal">
+                        <Icon aria-hidden="true" size={22} />
+                      </div>
+                      <h3 className="mt-4 text-xl font-extrabold">
+                        {item.label}
+                      </h3>
+                      <p className="mt-3 text-base leading-7 text-north-muted">
+                        {item.detail}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        </div>
 
         <section
           id="contact"

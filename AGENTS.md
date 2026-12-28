@@ -37,7 +37,7 @@ Prioritize:
 - Keep components modular.
 - Prefer server components unless interactivity is required.
 - Optimize for readability.
-- Keep content grounded in How we work (`howWeWork` in src/lib/site.ts).
+- Keep content grounded in How we work (`howWeWork` in src/lib/site.ts) and in the direction: custom software for local businesses and for government. Websites, lead generation, marketing and online-store work are never a heading, a navigation item or a first answer.
 - Use semantic HTML before custom ARIA.
 - Keep Lighthouse, accessibility, and SEO considerations in scope.
 - Avoid adding dependencies unless they reduce real implementation complexity.

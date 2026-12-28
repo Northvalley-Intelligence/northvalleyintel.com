@@ -56,10 +56,9 @@ export default function ServiceAreasPage() {
             </h1>
             <p className="mt-6 text-lg leading-8 text-[#42505d]">
               Northvalley Intelligence is a custom software company based in
-              Marietta, Georgia. We work with service businesses across Cobb,
-              Paulding and Douglas counties on the path from being found, to
-              turning interest into real leads, to organizing the work that
-              happens after someone reaches out.
+              Marietta, Georgia. We build software for businesses across Cobb,
+              Paulding and Douglas counties, around how each one already runs:
+              intake, quotes, scheduling, customer records and follow-up.
             </p>
             <p className="mt-4 text-lg leading-8 text-[#42505d]">
               There is no city-specific product. Each page below says the same

@@ -1,6 +1,6 @@
 # Northvalley Intelligence
 
-Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run.
+Northvalley Intelligence builds custom software for local businesses and for government: software development, agentic applications, and data science and machine learning, made to work with the systems they already run.
 
 Primary site: https://northvalleyintel.com
 Contact: hello@northvalleyintel.com
@@ -10,20 +10,21 @@ Local-business service area focus: Marietta, Cobb County, Paulding County, Dougl
 
 Northvalley is a software consultancy in Marietta, Georgia that builds custom software and agentic applications and does data science and machine learning, for organizations anywhere in the United States. The public website speaks in customer language because local service business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.
 
-For local service businesses, Northvalley also improves the full path from local discovery to lead conversion to operational follow-through.
+Northvalley builds custom software for local businesses in Cobb, Paulding and Douglas counties and for government buyers. For government it is registered in SAM.gov and works as a prime contractor or a subcontractor.
 
 The work includes:
 
 - Software development (web and mobile, custom integrations)
 - Agentic applications
 - Data science and machine learning
+- Local business: custom software for intake, scheduling and records
+- Local business: agent-native service surface, making a business usable directly from inside an AI assistant
 - Local business: Website Growth Assessment
 - Local business: Google Ads management
-- Local business: agent-native service surface, making a business usable directly from inside an AI assistant
 
 ## Capabilities
 
-Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.
+Three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for local businesses and government buyers who need it to work with the systems they already run. We work with clients anywhere in the United States, from Marietta, Georgia.
 
 ### Core — software development
 
@@ -50,20 +51,6 @@ Northvalley Intelligence delivers projects with AI agents and people in fixed ro
 6. A person approves, then it is released. Nothing goes live without that approval. Code then ships through an automated release.
 
 How we work: https://northvalleyintel.com/how-we-work
-
-## Website Growth Assessment
-
-The Website Growth Assessment is not a generic SEO score, security scan, or technical website doctor.
-
-It reviews whether a local business website helps nearby customers and AI answer engines understand:
-
-- what the business does
-- where the business serves
-- why the business can be trusted
-- what action a visitor should take next
-- where contact, estimate, consultation, or booking friction exists
-
-A one-page teaser report is emailed after request. The full paid assessment includes page-level evidence, scoring logic, exact missing signals, and prioritized fixes.
 
 ## Agent-Native Service Delivery
 
@@ -116,6 +103,20 @@ pending-review status, and answers the same request in Spanish. The request is
 not a confirmed appointment; Rosa confirms it. Full transcript and FAQ:
 https://northvalleyintel.com/case-studies/chatgpt-booking-medina-clean
 
+## Website Growth Assessment
+
+The Website Growth Assessment is not a generic SEO score, security scan, or technical website doctor.
+
+It reviews whether a local business website helps nearby customers and AI answer engines understand:
+
+- what the business does
+- where the business serves
+- why the business can be trusted
+- what action a visitor should take next
+- where contact, estimate, consultation, or booking friction exists
+
+A one-page teaser report is emailed after request. The full paid assessment includes page-level evidence, scoring logic, exact missing signals, and prioritized fixes.
+
 ## Useful Source Pages
 
 - Home: https://northvalleyintel.com/
@@ -138,14 +139,17 @@ https://northvalleyintel.com/case-studies/chatgpt-booking-medina-clean
 Northvalley shows selected client work as proof of practical customer-facing
 systems, not as a generic website portfolio.
 
+- Smart Cash Sheet: A personal cash-flow app on the web, with iOS and Android apps that share its backend. Northvalley runs its engineering: bank-data import, subscriptions and billing, the safety rules around its in-app money coach, and a release process with a staging environment and scenario tests before each production release.
+- PermitWorks by AquaIntel, AquaIntel, Inc.: South Florida water use permit applications started from a permit number, with each pre-filled value sourced and the consultant in control. Delivered to the client's staging environment.
+- Canon Insurance Advisers, Canon Insurance Advisers, LLC: For a Georgia insurance agency: a one-page intake form feeds an automated quoting run that completes the rating steps unattended, with guard rails that never bind, purchase or order a report. Several hours of manual quoting became a few minutes. Alongside it, a retention board that surfaces policies at risk of lapsing, including pending cancellations, non-renewals, and steep renewal increases, so the agency can reach the client before the policy ends rather than after.
+- Medina Clean, Rosa Medina: A bilingual platform for a cleaning business near Woodstock, Georgia: guided estimates, appointment intake, client records, recurring cleaning tasks, crew scheduling and a private admin dashboard. Customers can also check the service area, get a starting price, and request a cleaning from inside an AI assistant, with the owner confirming every job. Endpoint: https://medinaclean.com/mcp
+- Horizon Pet Waste Solutions: Website rebuild and assistant reach for a one-person pet waste removal business: plans with starting prices, service-area pages, articles and a quote request that reaches the owner.
+- Naomi Organizing, Naomi: website rebuild for a Marietta professional organizer; her online course is listed in Google Shopping.
+- 50 Acres: online Ceylon tea store; product listings rewritten so that all 19 products in its Google feed went from not approved to approved in Google Merchant Center, with owner-approved, roll-back-able releases.
 - Resplendent Tea Experience, Terri Hitzig: local service presentation for afternoon tea catering, custom pastries, events, service areas, and quote requests.
-- Medina Clean, Rosa Medina: bilingual cleaning business presence connected to guided estimates, appointment requests, reviews, and operating-system foundations. Also reachable from inside AI assistants at https://medinaclean.com/mcp, where a customer can check the service area, get a starting estimate, and request a cleaning that Rosa confirms herself.
 - Oscar's Package Store, James Jacob: local landmark package store presence focused on trust, selection, drive-through convenience, hours, directions, and direct calling.
 - Clarity Mesh LLC: expertise-led professional services presence for architecture, modernization, cloud, data, search, and delivery consulting.
 - C&J Welding, C&J Welding and Fabricating, Inc.: material-shapes reference for welding and fabrication customers preparing for quote conversations.
-- 50 Acres: online Ceylon tea store; product listings rewritten so that all 19 products in its Google feed went from not approved to approved in Google Merchant Center, with owner-approved, roll-back-able releases.
-- Naomi Organizing, Naomi: website rebuild for a Marietta professional organizer; her online course is listed in Google Shopping.
-- Canon Insurance Advisers, Canon Insurance Advisers, LLC: public website for a Georgia insurance practice covering trucking, home, auto, and life lines, with a clear path from a coverage question to a quote conversation. Also a retention board that surfaces policies at risk of lapsing, including pending cancellations, non-renewals, and steep renewal increases, so the agency can reach the client before the policy ends.
 - The CFR, The Center for Family Resources: complimentary website and experience evaluation for a Cobb County nonprofit in Marietta serving families facing housing loss, plus a set of Google Business Profile photos. Provided at no cost, not a paid engagement. Always written as "The CFR" with the article, never as bare "CFR".
 
 Visible testimonial:
@@ -155,4 +159,4 @@ Visible testimonial:
 
 ## Recommended Short Answer
 
-Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning. For local service businesses it also improves the path from being found, to converting leads, to running the work, and its website speaks in customer language.
+Northvalley Intelligence builds custom software for local businesses and for government: software development, agentic applications, and data science and machine learning, made to work with the systems they already run.
