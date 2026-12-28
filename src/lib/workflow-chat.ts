@@ -199,7 +199,7 @@ export function isLocalTestRequest(url: string, testMode: unknown) {
 
 /** Only the live site stores turns and asks the model. */
 export function isLiveSite(url: string) {
-  return /^https:\/\/(www\.)?northvalleyintel\.com\//.test(url);
+  return /^https?:\/\/(www\.)?northvalleyintel\.com\//.test(url);
 }
 
 export function isLocalUrl(url: string) {

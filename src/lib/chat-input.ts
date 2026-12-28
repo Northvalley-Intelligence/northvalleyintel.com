@@ -11,6 +11,7 @@ export const CHAT_LIMITS = {
   answersPerDay: 200,
   answersPerMonth: 2000,
   chatMailsPerDay: 60,
+  chatMailsPerAddressPerDay: 3,
   // History and message together, in UTF-8 bytes. A token is at least one
   // byte, so this bounds the tokens whatever the script of the text.
   requestBytes: 7500,
@@ -32,7 +33,7 @@ const EMAIL = "[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}";
 const DASH = "\\p{Pd}\\u2212";
 const GAP = `[\\s.${DASH}]`;
 // A "+" and 8 to 15 digits, or a US number.
-const PHONE = `\\+\\d(?:[\\s.()${DASH}]{0,3}\\d){7,14}(?!\\d)|\\+?1?${GAP}?\\(?\\d{3}\\)?${GAP}?\\d{3}${GAP}?\\d{4}`;
+const PHONE = `\\+\\d(?:[\\s.()${DASH}]{0,3}\\d){7,14}(?!\\d)|(?<!\\d)\\+?1?${GAP}?\\(?\\d{3}\\)?${GAP}?\\d{3}${GAP}?\\d{4}(?!\\d)`;
 
 export function normalizeWorkflowChatRequest(
   body: unknown,
@@ -80,7 +81,8 @@ function normalizeHistory(value: unknown): WorkflowChatRequest["history"] {
   });
 }
 
-// Social Security numbers, then runs of 13 to 19 digits, as cards are written.
+// Social Security numbers, then card numbers: 13 to 19 digits that pass the
+// card checksum.
 const SEP = `[\\s${DASH}]`;
 const SSN = new RegExp(`(?<!\\d)\\d{3}${SEP}\\d{2}${SEP}\\d{4}(?!\\d)`, "gu");
 const CARD = new RegExp(
@@ -92,6 +94,16 @@ const US_GROUPS = new RegExp(
   "u",
 );
 
+function passesLuhn(run: string) {
+  const sum = [...run.replace(/\D/g, "")]
+    .reverse()
+    .reduce((total, digit, index) => {
+      const value = Number(digit) * (index % 2 ? 2 : 1);
+      return total + (value > 9 ? value - 9 : value);
+    }, 0);
+  return sum % 10 === 0;
+}
+
 function redactPrivateNumbers(value: string) {
   return value.replace(SSN, "[private number]").replace(CARD, (run) => {
     const groups = run.split(new RegExp(SEP, "u"));
@@ -99,7 +111,7 @@ function redactPrivateNumbers(value: string) {
     const phone =
       US_GROUPS.test(run) ||
       (groups.length > 1 && groups.some((group) => group.length === 10));
-    return phone ? run : "[private number]";
+    return !phone && passesLuhn(run) ? "[private number]" : run;
   });
 }
 

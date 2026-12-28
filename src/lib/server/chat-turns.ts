@@ -225,7 +225,7 @@ async function refuse(db: D1Database, id: number, responseMode: string) {
 
 async function isFirst(
   db: D1Database,
-  column: "response_mode" | "reviewed_notes",
+  column: "response_mode" | "reviewed_notes" | "calendar_invite",
   value: string,
   since: string,
   id: number,
@@ -251,45 +251,80 @@ export async function firstModelRefusal(db: D1Database, id: number) {
   return isFirst(db, "reviewed_notes", "model_refused", since, id);
 }
 
-// The calendar_invite column has no other use now: it marks the turns that
-// were mailed to us, which is what the daily cap counts.
+// The calendar_invite column has no other use now: "mail_sent" marks the turns
+// that were mailed to us, which is what the daily caps count, and "mail_cap"
+// the turns that found the day's mails used up.
 const mailedToday = "calendar_invite = 'mail_sent' and created_at >= ?";
 
-/** Takes one of the day's mails for this turn, when one is left. */
-export async function claimChatMail(db: D1Database, id: number) {
-  const mark = (value: string) =>
-    db
-      .prepare(
-        "update workflow_chat_turns set calendar_invite = ? where id = ?",
-      )
-      .bind(value, id)
-      .run();
-  await mark("mail_sent");
-  const taken = await count(db, mailedToday, periodStart("day"));
-  if (taken <= CHAT_LIMITS.chatMailsPerDay) {
-    return true;
+/**
+ * Takes one of the day's mails for this turn: a few per address, and a total.
+ * "tell_full" is for the first turn of the day that finds the total used up.
+ */
+export async function claimChatMail(
+  db: D1Database,
+  id: number,
+  ipHash: string,
+): Promise<"send" | "tell_full" | "none"> {
+  const since = periodStart("day");
+  // One statement, so that turns arriving together cannot pass a cap.
+  const taken = await db
+    .prepare(
+      `update workflow_chat_turns set calendar_invite = 'mail_sent'
+       where id = ?
+         and (select count(*) from workflow_chat_turns where ${mailedToday} and ip_hash = ?) < ?
+         and (select count(*) from workflow_chat_turns where ${mailedToday}) < ?
+       returning id`,
+    )
+    .bind(
+      id,
+      since,
+      ipHash,
+      CHAT_LIMITS.chatMailsPerAddressPerDay,
+      since,
+      CHAT_LIMITS.chatMailsPerDay,
+    )
+    .first<{ id: number }>();
+  if (taken) {
+    return "send";
   }
-  await mark("not_requested");
-  return false;
+  if ((await count(db, mailedToday, since)) < CHAT_LIMITS.chatMailsPerDay) {
+    return "none";
+  }
+
+  await db
+    .prepare(
+      "update workflow_chat_turns set calendar_invite = 'mail_cap' where id = ?",
+    )
+    .bind(id)
+    .run();
+  const first = await isFirst(db, "calendar_invite", "mail_cap", since, id);
+  return first ? "tell_full" : "none";
 }
 
-/** Stores a turn that was not answered, while a mail about it is still left. */
+/**
+ * Stores a turn that was not answered, so that its contact is in the table.
+ * Only a few per address and day; null when this one is not stored.
+ */
 export async function storeUnansweredTurn(
   db: D1Database,
   chatRequest: WorkflowChatRequest,
   ipHash: string,
 ) {
-  const mailed = await count(db, mailedToday, periodStart("day"));
-  if (mailed >= CHAT_LIMITS.chatMailsPerDay) {
-    return false;
+  const stored = await count(
+    db,
+    "response_mode = 'rate_limited' and ip_hash = ? and created_at >= ?",
+    ipHash,
+    periodStart("day"),
+  );
+  if (stored >= CHAT_LIMITS.chatMailsPerAddressPerDay) {
+    return null;
   }
-  const id = await insertTurn(db, chatRequest, ipHash, {
+  return insertTurn(db, chatRequest, ipHash, {
     intent: "contact_given",
     responseMode: "rate_limited",
     provider: "none",
     model: "none",
   });
-  return claimChatMail(db, id);
 }
 
 async function count(db: D1Database, where: string, ...values: unknown[]) {

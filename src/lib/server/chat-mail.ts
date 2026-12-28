@@ -84,12 +84,13 @@ export async function mailAboutTurn(
   contact: boolean,
   gate: Gate,
   turn: Turn,
+  ipHash: string,
 ) {
   const mails: Array<Promise<unknown>> = [];
   const wanted = contact || (gate.verdict === "ask" && gate.firstTurn);
   // Without a database nothing can be counted, and a contact still goes.
-  if (wanted && (await claimed(db, gate.id))) {
-    mails.push(sendChatNotification(env, chatRequest, turn));
+  if (wanted) {
+    mails.push(sendWithinCaps(env, db, gate.id, ipHash, chatRequest, turn));
   }
 
   if (gate.tellLimit) {
@@ -132,22 +133,43 @@ export async function mailWhileRateLimited(
   if (!db) {
     return;
   }
-  const wanted = await storeUnansweredTurn(db, chatRequest, ipHash).catch(
-    () => true,
-  );
-  if (wanted) {
-    await sendChatNotification(env, chatRequest, {
-      intent: "contact_given",
-      reply: "(not answered: too many messages at once)",
-      responseMode: "deterministic_fallback",
-      answered: false,
-    });
+  const turn: Turn = {
+    intent: "contact_given",
+    reply: "(not answered: too many messages at once)",
+    responseMode: "deterministic_fallback",
+    answered: false,
+  };
+  try {
+    const id = await storeUnansweredTurn(db, chatRequest, ipHash);
+    if (id !== null) {
+      await sendWithinCaps(env, db, id, ipHash, chatRequest, turn);
+    }
+  } catch {
+    // Not stored, so the mail is the only copy.
+    await sendChatNotification(env, chatRequest, turn);
   }
 }
 
-async function claimed(db: D1Database | undefined, id: number | undefined) {
-  if (!db || id === undefined) {
-    return true;
+async function sendWithinCaps(
+  env: ServerEnv,
+  db: D1Database | undefined,
+  id: number | undefined,
+  ipHash: string,
+  chatRequest: WorkflowChatRequest,
+  turn: Turn,
+) {
+  const claim =
+    db && id !== undefined
+      ? await claimChatMail(db, id, ipHash).catch(() => "send" as const)
+      : "send";
+  if (claim === "send") {
+    await sendChatNotification(env, chatRequest, turn);
   }
-  return claimChatMail(db, id).catch(() => true);
+  if (claim === "tell_full") {
+    await sendMail(
+      env,
+      "Northvalley chat: today's limit of chat mails is reached",
+      `Today's limit of ${CHAT_LIMITS.chatMailsPerDay} chat mails is reached, read the table. Until the day ends (UTC) further chats and contacts are stored in workflow_chat_turns without a mail.`,
+    );
+  }
 }

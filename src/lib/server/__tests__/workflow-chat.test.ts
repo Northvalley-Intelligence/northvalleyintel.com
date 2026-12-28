@@ -24,6 +24,7 @@ import {
   CHAT_LIMITS,
   CHAT_MODEL,
   hasContactInfo,
+  isLiveSite,
   redactSensitiveText,
   normalizeWorkflowChatRequest,
   passesOutputCheck,
@@ -171,7 +172,7 @@ describe("what reaches the model", () => {
       "4111-1111-1111-1111",
       "3782 822463 10005",
       "4222222222222",
-      "6799999999999999999",
+      "6799990100000000019",
     ];
     const network = stubNetwork();
     for (const number of numbers) {
@@ -202,8 +203,22 @@ describe("what reaches the model", () => {
       "NAICS 541511, also 518210, 541512 and 541690.",
       "A budget of $1,250,000 for 250000 records and 4000 donors.",
       "Between 2024-2026 we had 1,200,000 rows.",
+      "NAICS 541511 541512 541519",
+      "NSN 5998-01-234-5678",
+      "2026-12-28 2027-01-15",
+      "100 200 300 400 500",
+      "541511 541512",
+      "4111 1111 1111 1112",
+      "Order 97705550142 and lot 77055501423",
     ]) {
       assert.equal(redactSensitiveText(text), text);
+    }
+  });
+
+  test("a plain ten-digit number is still a phone number", () => {
+    for (const text of ["7705550142", "Call 7705550142.", "+17705550142"]) {
+      assert.ok(hasContactInfo(text), text);
+      assert.match(redactSensitiveText(text), /\[phone\]/);
     }
   });
 
@@ -605,6 +620,12 @@ describe("the test switch", () => {
     );
   });
 
+  test("the live site is the live site over http too", async () => {
+    assert.ok(isLiveSite("http://northvalleyintel.com/api/workflow-chat"));
+    assert.ok(isLiveSite("http://www.northvalleyintel.com/api/workflow-chat"));
+    assert.ok(!isLiveSite("http://northvalleyintel.pages.dev/x"));
+  });
+
   test("any other host neither touches the database nor asks the model", async () => {
     const untouchable = {
       prepare: () => assert.fail("the database was touched"),
@@ -747,9 +768,50 @@ describe("one visitor cannot use up what everybody needs", () => {
     const env = environment({ WORKFLOW_CHAT_DB: db.binding });
     await send(env, { message: "dana@example.com" });
     await send(env, { message: "kim@example.com" });
+    await send(env, { message: "lee@example.com" });
 
-    assert.equal(network.mails().length, 1);
-    assert.ok(db.rows().at(-1)!.user_message.includes("kim@example.com"));
+    // The 60th chat mail, then one that says there are no more.
+    assert.deepEqual(
+      network.mails().map((mail) => mail.subject),
+      [
+        "New Northvalley chat: contact given",
+        "Northvalley chat: today's limit of chat mails is reached",
+      ],
+    );
+    assert.ok(network.mails()[1].text.includes("read the table"));
+    const kept = db.rows().map((row) => row.user_message);
+    assert.ok(kept.includes("kim@example.com"));
+  });
+
+  test("at most 3 chat mails a day for one address", async () => {
+    const db = database();
+    const network = stubNetwork();
+    const env = environment({
+      WORKFLOW_CHAT_DB: db.binding,
+      CHAT_RATE_LIMIT_PER_MINUTE: "6",
+    });
+    // Together, then too fast to be answered.
+    await Promise.all(
+      [1, 2, 3, 4, 5].map((n) =>
+        send(env, { message: `dana${n}@example.com` }),
+      ),
+    );
+    for (let turn = 0; turn < 8; turn += 1) {
+      await send(env, { message: `kim${turn}@example.com` });
+    }
+    assert.equal(network.mails().length, 3);
+    // Unanswered contacts are kept too, a few for one address.
+    assert.equal(
+      db.rows().filter((row) => row.response_mode === "rate_limited").length,
+      3,
+    );
+
+    await send(
+      env,
+      { sessionId: "session-other-1", message: "lee@example.com" },
+      { ip: "198.51.100.4" },
+    );
+    assert.equal(network.mails().length, 4);
   });
 
   test("no first-turn mail when the counts cannot be read", async () => {

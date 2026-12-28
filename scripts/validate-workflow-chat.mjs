@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { chatModelStatus } from "./check-chat-model.mjs";
+import { chatModelStatus, stopsDeploy } from "./check-chat-model.mjs";
 import {
   findTestVariables,
   hasBotCheck,
@@ -40,14 +40,34 @@ const built = existsSync("out")
   : [];
 
 const sent = [];
-const statusSeen = await chatModelStatus("stub-key", async (url, init) => {
-  sent.push(JSON.parse(init.body));
-  return new Response("{}", { status: 401 });
-});
+/** The check against a stub that answers with these statuses in turn. */
+const asked = async (...statuses) => {
+  let requests = 0;
+  const status = await chatModelStatus(
+    "stub-key",
+    async (url, init) => {
+      sent.push(JSON.parse(init.body));
+      requests += 1;
+      return new Response("{}", { status: statuses.shift() ?? 500 });
+    },
+    1,
+  );
+  return [status, requests, stopsDeploy(status)].join(" ");
+};
+const modelChecks = {
+  200: await asked(200),
+  401: await asked(401),
+  "429 every time": await asked(429, 429, 429),
+  "500 then 200": await asked(500, 200),
+};
 
 const checks = {
   "the deploy asks the chat's model and reports the status":
-    statusSeen === 401 &&
+    modelChecks["200"] === "200 1 false" &&
+    modelChecks["401"] === "401 1 true" &&
+    modelChecks["429 every time"] === "429 3 false" &&
+    modelChecks["500 then 200"] === "200 2 false" &&
+    [400, 403, 404].every(stopsDeploy) &&
     lib.includes(`CHAT_MODEL = "${sent[0].model}"`) &&
     production.indexOf("node scripts/check-chat-model.mjs") > 0 &&
     production.indexOf("node scripts/check-chat-model.mjs") <

@@ -121,7 +121,7 @@ export async function onRequestPost({
     work.then(async ({ gate, turn }) => {
       await finishTurn(db, gate.id, turn);
       if (!testMode && live) {
-        await mailAboutTurn(env, db, chatRequest, contact, gate, turn);
+        await mailAboutTurn(env, db, chatRequest, contact, gate, turn, ipHash);
       }
     }),
   );
