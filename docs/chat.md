@@ -63,8 +63,10 @@ is full.
 
 ## What the model never gets
 
-Email addresses, US phone numbers and street addresses are replaced before the
-request, in the message and in the history. The history comes from the browser
+Email addresses, US phone numbers, street addresses, Social Security numbers
+(written with dashes or spaces) and card-like numbers of 13 to 19 digits are
+replaced before the request, in the message and in the history. This is for the
+model only: the stored turn and the mail to us keep the visitor's own text. The history comes from the browser
 and is treated as untrusted text. An answer with a dollar figure or with the
 prompt's canary word, or an empty one, is replaced by the fallback.
 

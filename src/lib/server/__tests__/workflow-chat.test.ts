@@ -21,6 +21,8 @@ import {
   buildOpenAiWorkflowChatRequest,
   CHAT_LIMITS,
   CHAT_MODEL,
+  hasContactInfo,
+  redactSensitiveText,
   normalizeWorkflowChatRequest,
   passesOutputCheck,
   PROMPT_CANARY,
@@ -157,6 +159,74 @@ describe("what reaches the model", () => {
     );
   });
 
+  test("Social Security and card numbers are taken out whole", async () => {
+    const numbers = [
+      "123-45-6789",
+      "123 45 6789",
+      "4111111111111111",
+      "4111 1111 1111 1111",
+      "4111-1111-1111-1111",
+      "3782 822463 10005",
+      "4222222222222",
+      "6799999999999999999",
+    ];
+    const network = stubNetwork();
+    for (const number of numbers) {
+      const text = `It is ${number}, thanks.`;
+      assert.equal(
+        redactSensitiveText(text),
+        "It is [private number], thanks.",
+      );
+      assert.ok(!hasContactInfo(text), number);
+    }
+    await send(environment({ WORKFLOW_CHAT_DB: database().binding }), {
+      message: `SSN ${numbers[0]} card ${numbers[3]}`,
+      history: [{ role: "user", content: `before: ${numbers[2]}` }],
+    });
+
+    const request = JSON.parse(network.asked()[0].body);
+    assert.equal(request.messages[1].content, "before: [private number]");
+    assert.equal(
+      request.messages.at(-1).content,
+      "SSN [private number] card [private number]",
+    );
+    assert.match(request.messages[0].content, /\[private number\] stands for/);
+  });
+
+  test("identifiers, prices and quantities stay readable", () => {
+    for (const text of [
+      "Our UEI is JX76HA57NCJ8 and CAGE 26B16.",
+      "NAICS 541511, also 518210, 541512 and 541690.",
+      "A budget of $1,250,000 for 250000 records and 4000 donors.",
+      "Between 2024-2026 we had 1,200,000 rows.",
+    ]) {
+      assert.equal(redactSensitiveText(text), text);
+    }
+  });
+
+  test("phone numbers next to other numbers are still contacts", () => {
+    for (const text of [
+      "770-555-0142 30060",
+      "770-555-0142 770-555-0188",
+      "7705550142 30060 thanks",
+      "+1 (770) 555-0142",
+    ]) {
+      assert.ok(hasContactInfo(text), text);
+      assert.ok(!redactSensitiveText(text).includes("555"), text);
+    }
+  });
+
+  test("a length cut leaves no part of a card number", () => {
+    const card = "4111 1111 1111 1111";
+    for (let before = 1175; before < 1205; before += 1) {
+      const chatRequest = normalizeWorkflowChatRequest({
+        message: `${"x ".repeat(before).slice(0, before)} ${card}`,
+      })!;
+      const rest = chatRequest.message.replace(card, "");
+      assert.ok(!/\d/.test(rest), `${before}: ${rest.slice(-30)}`);
+    }
+  });
+
   test("a length cut leaves no half address behind", () => {
     const address = "dana.reyes@example.com";
     for (let before = 1150; before < 1205; before += 1) {
@@ -188,7 +258,7 @@ describe("what reaches the model", () => {
       message: "hello",
       history: Array.from({ length: 40 }, (_, index) => ({
         role: "user",
-        content: `${index} ${"z".repeat(2000)}`,
+        content: `${index} ${"z ".repeat(1000)}`,
       })),
     })!;
     const request = buildOpenAiWorkflowChatRequest(

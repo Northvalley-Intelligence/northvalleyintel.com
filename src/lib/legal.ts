@@ -11,7 +11,7 @@
  * teaser request, the workflow chat, and the MCP tools.
  */
 
-export const legalUpdated = "August 6, 2026";
+export const legalUpdated = "December 28, 2026";
 
 export const privacySections = [
   {
@@ -48,6 +48,7 @@ export const privacySections = [
     points: [
       "Cloudflare, Inc. — website hosting, request routing, bot protection, and the database that stores rate-limit records.",
       "Resend (Plus Five Five, Inc.) — delivery of notification and assessment email.",
+      "Messages in the website chat are sent to OpenAI, whose AI model writes the answer. Email addresses, phone numbers, street addresses and similar private numbers that we recognize are taken out first.",
       "Northvalley Intelligence staff — the people who read and answer your request.",
       "The assessment service at assessment.northvalleyintel.com, operated by Northvalley, when you request a Website Growth Assessment.",
       "We disclose information otherwise only where legally required.",

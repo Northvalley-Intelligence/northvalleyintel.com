@@ -71,9 +71,24 @@ function normalizeHistory(value: unknown): WorkflowChatRequest["history"] {
   });
 }
 
+// Social Security numbers, then runs of 13 to 19 digits, as cards are written.
+const SSN = /(?<!\d)\d{3}[- ]\d{2}[- ]\d{4}(?!\d)/g;
+const CARD = /(?<!\d[ -]?)\d(?:[ -]?\d){12,18}(?![ -]?\d)/g;
+
+function redactPrivateNumbers(value: string) {
+  return value.replace(SSN, "[private number]").replace(CARD, (run) => {
+    const groups = run.split(/[ -]/);
+    // A phone number with another number after it is left to the phone rule.
+    const notACard =
+      /(?<!\d)\d{3}[ -]\d{3}[ -]\d{4}(?!\d)/.test(run) ||
+      (groups.length > 1 && groups.some((group) => group.length === 10));
+    return notACard ? run : "[private number]";
+  });
+}
+
 export function redactSensitiveText(value: string) {
-  return value
-    .replace(new RegExp(EMAIL, "gi"), "[email]")
+  // Private numbers go before phones, so that none is cut into a "[phone]".
+  return redactPrivateNumbers(value.replace(new RegExp(EMAIL, "gi"), "[email]"))
     .replace(new RegExp(PHONE, "g"), "[phone]")
     .replace(
       /\b\d{2,6}\s+[A-Za-z0-9 .'-]{3,80}(street|st|road|rd|drive|dr|lane|ln|avenue|ave|court|ct|circle|cir)\b/gi,
@@ -82,7 +97,10 @@ export function redactSensitiveText(value: string) {
 }
 
 export function hasContactInfo(value: string) {
-  return new RegExp(EMAIL, "i").test(value) || new RegExp(PHONE).test(value);
+  return (
+    new RegExp(EMAIL, "i").test(value) ||
+    new RegExp(PHONE).test(redactPrivateNumbers(value))
+  );
 }
 
 function clean(value: unknown, max: number) {
@@ -95,8 +113,10 @@ function clean(value: unknown, max: number) {
 
   const cut = text.slice(0, max);
   // A cut inside an address or a number would leave a part that the redaction
-  // no longer recognizes, so that part goes too.
-  return /[A-Za-z0-9._%+@-]/.test(text[max])
+  // no longer recognizes, so that part goes too: the half word, then any
+  // digits at the end, since a card number is written in groups.
+  const whole = /[A-Za-z0-9._%+@-]/.test(text[max])
     ? cut.replace(/[A-Za-z0-9._%+@-]+$/, "")
     : cut;
+  return whole.replace(/\d[\d -]*$/, "");
 }
