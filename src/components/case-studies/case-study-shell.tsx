@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { medinaCleanArticles } from "@/lib/case-studies";
-import { siteConfig } from "@/lib/site";
+import { howWeWork, siteConfig } from "@/lib/site";
 
 type CaseStudyShellProps = {
   children: React.ReactNode;
@@ -113,10 +113,10 @@ export function ContactBand() {
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 lg:flex-row lg:items-center">
         <div className="max-w-3xl">
           <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
-            Assessment first
+            How we work
           </p>
           <h2 className="text-[clamp(2rem,4vw,3.2rem)] font-black leading-tight tracking-normal">
-            Start with the workflow before choosing the software.
+            {howWeWork.one}
           </h2>
           <p className="mt-3 text-base font-semibold text-north-muted">
             Or call{" "}
@@ -130,7 +130,7 @@ export function ContactBand() {
           </p>
         </div>
         <ButtonLink className="w-full sm:w-auto" href="/intake">
-          Schedule an assessment
+          Start the conversation
         </ButtonLink>
       </div>
     </section>

@@ -61,6 +61,57 @@ export const siteConfig = {
 };
 
 /**
+ * How we work: the one message for how projects are delivered. Pages, JSON-LD,
+ * the connector, the chat and the checks read it from here. public/llms.txt and
+ * public/source-website-assessment.json are plain files with the same words;
+ * scripts/validate-seo-aeo.mjs holds them equal.
+ */
+export const howWeWork = {
+  path: "/how-we-work",
+  title: "How we work",
+  one: "Agents work around the clock. People direct, review and approve every deliverable.",
+  m40: "At Northvalley, AI agents work around the clock: they write code, prepare reports, draft mail and keep the records. People direct, review and approve. No deliverable goes to a client, and nothing is published, until a person says yes.",
+  m100: "Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft mail and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.",
+  government:
+    "AI agents under human control. Agents draft code, tests, reports and records around the clock. The founder directs the work, reviews it, approves every deliverable, and is the single accountable point of contact. Code is released only after automated tests and a review, through an automated release. No deliverable goes to an agency, and nothing is published, without a person's approval.",
+  image: {
+    src: "/how-we-work.webp",
+    smallSrc: "/how-we-work-small.webp",
+    alt: "How Northvalley works: AI agents in the centre work around the clock; the client and the founder direct and review; a person approves before anything goes out.",
+  },
+  steps: [
+    {
+      title: "You tell us what you need.",
+      detail:
+        "Client: describes the problem. People: the founder joins the conversation. Agents: record the request word for word.",
+    },
+    {
+      title: "We agree the scope in writing.",
+      detail:
+        "People: the founder writes the scope and acceptance criteria. Client: approves them.",
+    },
+    {
+      title: "Agents build, around the clock.",
+      detail:
+        "Agents: write code, tests and reports in a test environment. People: the founder directs.",
+    },
+    {
+      title: "People review.",
+      detail:
+        "People: the founder checks the result against the agreed scope; the code passes automated tests and a review.",
+    },
+    {
+      title: "You see it and say what to change.",
+      detail: "Client: gives feedback on a preview. Agents: make the changes.",
+    },
+    {
+      title: "A person approves, then it is released.",
+      detail: "People: approve. Code ships through an automated release.",
+    },
+  ],
+};
+
+/**
  * The four services, worded the same way here, on the service-area pages, and
  * on the Google Business Profile. Google matches a query against a listed
  * service, so the two surfaces must not drift apart.
@@ -211,23 +262,25 @@ export const governmentPage = {
     "Entity recognition and natural-language processing on messy real-world data: normalization and matching systems at CareerBuilder, a product ontology and machine learning ranking at The Home Depot, and catalog search and discovery with generative AI at Genuine Parts Company.",
     "Data quality as a repeatable method: profile, normalize, match and measure, with an evaluation set agreed before the work starts.",
     "Agent-callable delivery: systems built so a customer can reach them from the assistants they already use. See the live demo under Capabilities.",
-    "Discipline across every phase of software development: behaviour-driven requirements, architecture before code, test-driven coding, code review, continuous integration and deployment across environments, and documented handover. It comes from a Ph.D. in computer science and 22 years of enterprise software with Fortune 500 teams, and the founder does the hands-on work.",
+    "Discipline across every phase of software development: behaviour-driven requirements, architecture before code, test-driven coding, code review, continuous integration and deployment across environments, and documented handover. It comes from a Ph.D. in computer science and 22 years of enterprise software with Fortune 500 teams.",
     "Models can be trained and run on local hardware, so data stays in-house where a client needs it.",
   ],
 
-  // How an engagement runs (finding 8b, owner-approved wording).
+  // How we deliver: the paragraph and the steps under Core competencies.
+  delivery: howWeWork.government,
   process: [
     "Conversation with the founder.",
     "Written scope and acceptance criteria.",
-    "Build in short increments on a staging environment.",
-    "Release through CI, with documentation and handover.",
+    "Agents build in short increments on a staging environment.",
+    "The founder reviews against the acceptance criteria.",
+    "Release through CI after approval, with documentation and handover.",
   ],
   pastPerformance: [
     {
       name: "Canon Insurance Advisers",
       lines: [
         "Client: Canon Insurance Advisers, LLC (Georgia insurance agency).",
-        "Role: direct engagement, founder as sole developer.",
+        "Role: prime contractor, direct engagement.",
         "Period: July 2026 to December 2026 (completed).",
         "Situation: a Georgia insurance agency quoted each home and auto prospect by hand, re-keying the same details for several hours per quote.",
         "Task: cut quoting time without replacing the agency's existing tools.",
@@ -275,7 +328,7 @@ export const governmentPage = {
     name: "Ferosh Jacob, Ph.D.",
     role: "Founder and technical lead",
     intro:
-      "Northvalley Intelligence's work is performed by its founder. Before founding the company in June 2026 he spent 22 years in software, moving from software engineer to senior engineering manager leading cross-functional teams of more than 40 engineers, managers, data scientists and machine learning engineers, across the retail, healthcare, recruiting and automotive-parts domains.",
+      "Northvalley Intelligence's work is directed, reviewed and approved by its founder. Before founding the company in June 2026 he spent 22 years in software, moving from software engineer to senior engineering manager leading cross-functional teams of more than 40 engineers, managers, data scientists and machine learning engineers, across the retail, healthcare, recruiting and automotive-parts domains.",
     roles: [
       {
         title: "Senior Engineering Manager",
@@ -478,8 +531,8 @@ export const missionVisionValues = {
     "Northvalley Intelligence brings Fortune 500 engineering experience, from The Home Depot and Genuine Parts Company, to small businesses and nonprofits: software that works, at a price they can afford, so they can grow.",
   values: [
     {
-      title: "Hands-on",
-      text: "The founder does the hands-on work on every engagement.",
+      title: "People decide",
+      text: "Agents do the work around the clock; a person approves every deliverable.",
     },
     {
       title: "Start from the real question",
@@ -504,7 +557,7 @@ export const owner = {
   blogUrl: "https://feroshjacob.github.io/posts/",
   image: "/people-ferosh-jacob.webp",
   summary:
-    "Northvalley Intelligence was founded in Marietta, Georgia in June 2026 by Ferosh Jacob. Every engagement starts with a conversation with him, not an account manager.",
+    "Northvalley Intelligence was founded in Marietta, Georgia in June 2026 by Ferosh Jacob. He directs every engagement and approves every deliverable.",
   // Source for every line below: https://feroshjacob.github.io/ (self-published
   // biography, linked from the Person entry on this site since launch).
   credentials: [
@@ -535,6 +588,20 @@ export const aeoAnswers = [
       "Software consulting is done remotely for clients anywhere in the United States. Local assessment and marketing work is focused on Cobb, Paulding, and Douglas counties, including Marietta and the surrounding Atlanta metro service areas.",
   },
   {
+    question: "How does Northvalley Intelligence deliver projects?",
+    answer: howWeWork.m40,
+  },
+  {
+    question:
+      "Can Northvalley make a business usable from inside an AI assistant?",
+    answer:
+      "Yes. We build agent-native service surfaces so a customer can ask an assistant whether a business covers their area, what a service costs, and to request a time, and have that request reach the owner. The assistant submits a request; the owner reviews and confirms it. Medina Clean, a bilingual cleaning service near Woodstock, Georgia, runs this today.",
+  },
+];
+
+/** Questions and answers shown, with their FAQ data, on /website-assessment. */
+export const assessmentAnswers = [
+  {
     question: "How is the website assessment different from a website doctor?",
     answer:
       "The assessment is not a generic SEO score, security scan, or technical checklist. It looks at whether nearby customers and AI answer engines can understand the business, trust it, and take the next step.",
@@ -549,12 +616,6 @@ export const aeoAnswers = [
     answer:
       "We email a one-page teaser report. The complete paid assessment includes page-level evidence, exact missing signals, scoring logic, and prioritized fixes.",
   },
-  {
-    question:
-      "Can Northvalley make a business usable from inside an AI assistant?",
-    answer:
-      "Yes. We build agent-native service surfaces so a customer can ask an assistant whether a business covers their area, what a service costs, and to request a time, and have that request reach the owner. The assistant submits a request; the owner reviews and confirms it. Medina Clean, a bilingual cleaning service near Woodstock, Georgia, runs this today.",
-  },
 ];
 
 export const primaryPages = [
@@ -563,6 +624,17 @@ export const primaryPages = [
     label: "Home",
     description:
       "Northvalley Intelligence is a software consultancy: software development, agentic applications, and data science and machine learning, with a labelled local-business line.",
+  },
+  {
+    url: `${siteConfig.url}${howWeWork.path}`,
+    label: howWeWork.title,
+    description: howWeWork.m40,
+  },
+  {
+    url: `${siteConfig.url}/website-assessment`,
+    label: "Website Growth Assessment",
+    description:
+      "The Website Growth Assessment for local businesses, with the request form for the free one-page teaser.",
   },
   {
     url: `${siteConfig.url}/case-studies`,
@@ -628,7 +700,7 @@ export const primaryPages = [
     url: `${siteConfig.url}/about`,
     label: "About Northvalley Intelligence",
     description:
-      "Who runs Northvalley Intelligence, the published credentials behind the work, and how an engagement starts.",
+      "Who runs Northvalley Intelligence, the published credentials behind the work, and how we work.",
   },
   {
     url: `${siteConfig.url}/government`,
@@ -776,7 +848,7 @@ export const featuredOffering = {
   productNote:
     "Northvalley built and operates this product: an automated analysis of a business's public pages, combined with search-demand and local-ranking data, delivered as a scored report.",
   note: "A one-page teaser is emailed free. The complete assessment is a paid engagement.",
-  href: "#website-assessment",
+  href: "/website-assessment",
   cta: "Request the free teaser",
 };
 

@@ -8,6 +8,38 @@
   "email": "hello@northvalleyintel.com",
   "description": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run.",
   "positioning": "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible. The public website speaks in customer language because business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.",
+  "howWeWork": {
+    "message": "Agents work around the clock. People direct, review and approve every deliverable.",
+    "short": "At Northvalley, AI agents work around the clock: they write code, prepare reports, draft mail and keep the records. People direct, review and approve. No deliverable goes to a client, and nothing is published, until a person says yes.",
+    "summary": "Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft mail and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.",
+    "steps": [
+      {
+        "title": "You tell us what you need.",
+        "detail": "Client: describes the problem. People: the founder joins the conversation. Agents: record the request word for word."
+      },
+      {
+        "title": "We agree the scope in writing.",
+        "detail": "People: the founder writes the scope and acceptance criteria. Client: approves them."
+      },
+      {
+        "title": "Agents build, around the clock.",
+        "detail": "Agents: write code, tests and reports in a test environment. People: the founder directs."
+      },
+      {
+        "title": "People review.",
+        "detail": "People: the founder checks the result against the agreed scope; the code passes automated tests and a review."
+      },
+      {
+        "title": "You see it and say what to change.",
+        "detail": "Client: gives feedback on a preview. Agents: make the changes."
+      },
+      {
+        "title": "A person approves, then it is released.",
+        "detail": "People: approve. Code ships through an automated release."
+      }
+    ],
+    "url": "https://northvalleyintel.com/how-we-work"
+  },
   "capabilities": {
     "summary": "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.",
     "rows": [
@@ -82,7 +114,7 @@
     },
     {
       "name": "Website Growth Assessment",
-      "plainLanguageDescription": "Reviews whether a local business website helps nearby customers find the business, trust it, and take the next step. It is an entry point for understanding where better workflow, automation, or custom software could help.",
+      "plainLanguageDescription": "Reviews whether a local business website helps nearby customers find the business, trust it, and take the next step.",
       "notA": [
         "generic SEO score",
         "security scan",
@@ -185,6 +217,8 @@
   ],
   "sourcePages": [
     "https://northvalleyintel.com/",
+    "https://northvalleyintel.com/how-we-work",
+    "https://northvalleyintel.com/website-assessment",
     "https://northvalleyintel.com/#client-work",
     "https://northvalleyintel.com/case-studies",
     "https://northvalleyintel.com/case-studies/medina-clean",
@@ -193,7 +227,7 @@
     "https://northvalleyintel.com/case-studies/medina-clean/lead-workflow",
     "https://northvalleyintel.com/llms.txt"
   ],
-  "lastReviewed": "2026-08-14",
+  "lastReviewed": "2026-12-28",
   "agentNativeSurfaces": [
     {
       "business": "Medina Clean",

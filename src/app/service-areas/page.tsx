@@ -64,14 +64,11 @@ export default function ServiceAreasPage() {
             <p className="mt-4 text-lg leading-8 text-[#42505d]">
               There is no city-specific product. Each page below says the same
               honest thing: what we do, that we do it from Marietta, and how to
-              start. The free one-page teaser of the Website Growth Assessment
-              is what tells us which piece is worth doing first for a particular
-              business.
+              start. How we work is the same in every city: agents do the work
+              around the clock, and a person approves every deliverable.
             </p>
             <div className="mt-8">
-              <ButtonLink href="/#website-assessment">
-                Request the free teaser
-              </ButtonLink>
+              <ButtonLink href="/how-we-work">See how we work</ButtonLink>
             </div>
           </div>
         </section>
