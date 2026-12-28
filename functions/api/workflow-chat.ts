@@ -1,16 +1,18 @@
 import { FALLBACK_REPLY, SESSION_LIMIT_REPLY } from "../../src/lib/chat-texts";
+import { addressKey } from "../../src/lib/chat-input";
 import {
   askChatModel,
   CHAT_MODEL,
   hasContactInfo,
+  isLiveSite,
   isLocalTestRequest,
   isLocalUrl,
   normalizeWorkflowChatRequest,
   type WorkflowChatRequest,
 } from "../../src/lib/workflow-chat";
 import {
-  sendChatNotification,
-  sendLimitNotification,
+  mailAboutTurn,
+  mailWhileRateLimited,
 } from "../../src/lib/server/chat-mail";
 import {
   checkRateLimit,
@@ -45,9 +47,11 @@ export async function onRequestPost({
   }
 
   const clientIp = request.headers.get("cf-connecting-ip") || "local";
-  const ipHash = await hashValue(clientIp);
+  const ipHash = await hashValue(addressKey(clientIp));
   // A test on this machine: no bot check, nothing stored, nothing sent.
   const testMode = isLocalTestRequest(request.url, env.WORKFLOW_CHAT_TEST_MODE);
+  // Previews share the production database: they do not touch it.
+  const live = isLiveSite(request.url);
 
   if (!testMode) {
     const turnstile = await verifyTurnstile(
@@ -67,7 +71,8 @@ export async function onRequestPost({
     chatRequest.sessionId = `anon-${ipHash.slice(0, 32)}`;
   }
 
-  const db = testMode ? undefined : env.WORKFLOW_CHAT_DB;
+  const db = testMode || !live ? undefined : env.WORKFLOW_CHAT_DB;
+  const contact = hasContactInfo(chatRequest.message);
   let limitsReadable = true;
   try {
     const rateLimit = await checkRateLimit(
@@ -77,11 +82,11 @@ export async function onRequestPost({
       ipHash,
     );
     if (!rateLimit.ok) {
+      if (contact) {
+        waitUntil?.(mailWhileRateLimited(env, db, chatRequest, ipHash));
+      }
       return json(
-        {
-          error:
-            "Too many chat messages in a short time. Please wait a bit and try again.",
-        },
+        { error: "Please wait a moment, then send your message again." },
         429,
       );
     }
@@ -89,36 +94,38 @@ export async function onRequestPost({
     limitsReadable = false;
   }
 
-  const contact = hasContactInfo(chatRequest.message);
-  const gate: Gate = testMode
-    ? { verdict: "ask", firstTurn: false }
-    : await reserveTurn(
-        limitsReadable ? db : undefined,
-        chatRequest,
-        ipHash,
-        contact,
-      );
-  const turn = await answerTurn(
-    env,
-    request.url,
-    testMode,
-    chatRequest,
-    gate.verdict,
+  const work = (async () => {
+    const gate: Gate = testMode
+      ? { verdict: "ask", firstTurn: false }
+      : await reserveTurn(
+          limitsReadable ? db : undefined,
+          chatRequest,
+          ipHash,
+          contact,
+        );
+    const turn = await answerTurn(
+      env,
+      request.url,
+      testMode,
+      chatRequest,
+      gate.verdict,
+    );
+    if (contact) {
+      turn.intent = "contact_given";
+    }
+    return { gate, turn };
+  })();
+  // Registered before anything is awaited: reserving, asking, finishing and
+  // the mail all complete even when the visitor leaves.
+  waitUntil?.(
+    work.then(async ({ gate, turn }) => {
+      await finishTurn(db, gate.id, turn);
+      if (!testMode && live) {
+        await mailAboutTurn(env, db, chatRequest, contact, gate, turn);
+      }
+    }),
   );
-  if (contact) {
-    turn.intent = "contact_given";
-  }
-
-  if (!testMode) {
-    const tasks = Promise.allSettled([
-      finishTurn(db, gate.id, turn),
-      contact || gate.firstTurn
-        ? sendChatNotification(env, chatRequest, turn)
-        : undefined,
-      gate.tellMonthlyLimit ? sendLimitNotification(env) : undefined,
-    ]);
-    waitUntil?.(tasks);
-  }
+  const { turn } = await work;
 
   return json({
     reply: turn.reply,
@@ -143,7 +150,9 @@ async function answerTurn(
     intent: "fallback",
     reply: verdict === "session_limit" ? SESSION_LIMIT_REPLY : FALLBACK_REPLY,
     responseMode:
-      verdict === "monthly_limit" ? "monthly_limit" : "deterministic_fallback",
+      verdict === "daily_limit" || verdict === "monthly_limit"
+        ? verdict
+        : "deterministic_fallback",
     answered: false,
   };
   // Another model address is honoured only in a local test, and only if local.
@@ -166,6 +175,9 @@ async function answerTurn(
   } catch (error) {
     // The status or the kind of failure only: no key, no visitor text.
     const reason = error instanceof Error ? error : new Error("unknown");
+    turn.modelRefused = /^provider_(401|403|429)$/.test(reason.message)
+      ? reason.message.slice("provider_".length)
+      : undefined;
     console.warn(
       "workflow_chat_model_failed",
       /^(provider_\d+|answer_rejected)$/.test(reason.message)

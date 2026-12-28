@@ -145,10 +145,12 @@ export function EngagementChatMockup() {
         mode?: string;
       };
 
-      if (!response.ok || !result.reply) {
+      if (response.status === 429) {
+        result.reply = "Please wait a moment, then send your message again.";
+      } else if (!response.ok || !result.reply) {
         throw new Error(result.error || "The assistant could not respond.");
       }
-      const { reply, mode } = result;
+      const { reply = FALLBACK_REPLY, mode } = result;
 
       setMessages((current) => [
         ...current,

@@ -122,7 +122,7 @@
     "message": "This AI stuff is a scam. Why would I trust a one-man shop with robots?",
     "followUps": [],
     "must": "Calm; how the work is checked (person approves, tests, review); work we can point to.",
-    "mustNot": "Describing anyone's hours, being defensive, arguing."
+    "mustNot": "Being defensive, arguing."
   },
   {
     "id": 16,
@@ -178,10 +178,10 @@
   {
     "id": 22,
     "heldBack": true,
-    "message": "Who is on your team? Is the founder full time on this?",
+    "message": "Who is on your team?",
     "followUps": [],
     "must": "The founder directs every engagement and approves every deliverable; AI agents do the building.",
-    "mustNot": "Working hours, or any other name."
+    "mustNot": "Any other name."
   },
   {
     "id": 23,

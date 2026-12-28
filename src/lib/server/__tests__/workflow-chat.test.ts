@@ -10,9 +10,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { afterEach, describe, test } from "node:test";
+import { afterEach, describe, mock, test } from "node:test";
 
 import { onRequestPost } from "../../../../functions/api/workflow-chat";
+import { addressKey } from "../../chat-input";
+import { privacySections } from "../../legal";
 import { FALLBACK_REPLY, SESSION_LIMIT_REPLY } from "../../chat-texts";
 import { siteConfig } from "../../site";
 import {
@@ -33,6 +35,7 @@ type Sent = { url: string; headers: Record<string, string>; body: string };
 const realFetch = globalThis.fetch;
 const realWarn = console.warn;
 afterEach(() => {
+  mock.timers.reset();
   globalThis.fetch = realFetch;
   console.warn = realWarn;
 });
@@ -277,7 +280,7 @@ describe("what reaches the model", () => {
     assert.ok(!("tools" in request) && !("stream" in request));
   });
 
-  test("the prompt carries the site's facts and nothing about working hours", () => {
+  test("the prompt carries the site's facts", () => {
     const prompt = buildChatSystemPrompt();
     for (const expected of [
       "JX76HA57NCJ8",
@@ -293,7 +296,10 @@ describe("what reaches the model", () => {
     ]) {
       assert.ok(prompt.includes(expected), expected);
     }
-    assert.ok(!/part-time|undefined|\[object|\{[a-z]/i.test(prompt));
+    assert.ok(!/Assistant Professor|undefined|\[object|\{[a-z]/i.test(prompt));
+    assert.ok(prompt.includes("Do not discuss the reasons for our focus."));
+    // Bounds its tokens: see the monthly ceiling in docs/chat.md.
+    assert.ok(new TextEncoder().encode(prompt).length <= 12800);
   });
 });
 
@@ -443,6 +449,7 @@ describe("limits", () => {
   });
 
   test("the month stops at its ceiling and one mail says so", async () => {
+    mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 11, 20, 12) });
     const db = database();
     const insert = db.sqlite.prepare(
       `insert into workflow_chat_turns (session_id, turn_index, intent, user_message,
@@ -450,7 +457,7 @@ describe("limits", () => {
        values ('earlier0', 0, 'conversation', 'm', 'a', 'llm', 'openai', 'm', 'other', ?)`,
     );
     for (let row = 0; row < CHAT_LIMITS.answersPerMonth - 1; row += 1) {
-      insert.run(new Date().toISOString());
+      insert.run("2026-12-02T00:00:00.000Z");
     }
     const network = stubNetwork();
     const env = environment({ WORKFLOW_CHAT_DB: db.binding });
@@ -473,7 +480,7 @@ describe("limits", () => {
     );
     const limitMails = network
       .mails()
-      .filter((mail) => mail.subject.includes("monthly limit"));
+      .filter((mail) => mail.subject.includes("month limit"));
     assert.equal(limitMails.length, 1);
   });
 
@@ -515,7 +522,11 @@ describe("mail to us and storage", () => {
       ["conversation", "conversation", "contact_given", "conversation"],
     );
     assert.equal(db.rows()[0].assistant_reply, "Yes, we can.");
-    assert.equal(db.rows()[0].calendar_invite, "not_requested");
+    // The old column now marks the turns that were mailed.
+    assert.deepEqual(
+      db.rows().map((row) => row.calendar_invite),
+      ["mail_sent", "not_requested", "mail_sent", "not_requested"],
+    );
   });
 });
 
@@ -567,9 +578,10 @@ describe("the test switch", () => {
         { message: "hello" },
         { host },
       );
-      return network.asked()[0].url;
+      return network.asked()[0]?.url;
     };
     const testing = { WORKFLOW_CHAT_TEST_MODE: "true" };
+    const openai = "https://api.openai.com/v1/chat/completions";
 
     assert.equal(
       await where("localhost", {
@@ -578,17 +590,276 @@ describe("the test switch", () => {
       }),
       override,
     );
-    for (const url of [
+    assert.equal(
       await where("northvalleyintel.com", {
         WORKFLOW_CHAT_TEST_OPENAI_URL: override,
       }),
-      await where("localhost", { WORKFLOW_CHAT_TEST_OPENAI_URL: override }),
+      openai,
+    );
+    assert.equal(
       await where("localhost", {
         ...testing,
         WORKFLOW_CHAT_TEST_OPENAI_URL: "https://attacker.example.com/v1",
       }),
+      openai,
+    );
+  });
+
+  test("any other host neither touches the database nor asks the model", async () => {
+    const untouchable = {
+      prepare: () => assert.fail("the database was touched"),
+    };
+    for (const host of [
+      "preview.northvalleyintel.pages.dev",
+      "northvalleyintel.pages.dev",
+      "northvalleyintel.com.example.com",
+      "localhost",
     ]) {
-      assert.equal(url, "https://api.openai.com/v1/chat/completions");
+      const network = stubNetwork();
+      const { data } = await send(
+        environment({ WORKFLOW_CHAT_DB: untouchable }),
+        { message: "dana@example.com" },
+        { host },
+      );
+      assert.equal(data.reply, FALLBACK_REPLY);
+      assert.equal(network.sent.length, 0, host);
+    }
+
+    const network = stubNetwork();
+    await send(
+      environment({ WORKFLOW_CHAT_DB: database().binding }),
+      { message: "hello" },
+      { host: "www.northvalleyintel.com" },
+    );
+    assert.equal(network.asked().length, 1);
+  });
+});
+
+/** Turns already stored today, as the counts see them. */
+function preload(
+  db: ReturnType<typeof database>,
+  rows: number,
+  { mode = "llm", provider = "openai", mailed = false } = {},
+) {
+  const insert = db.sqlite.prepare(
+    `insert into workflow_chat_turns (session_id, turn_index, intent, user_message,
+       assistant_reply, response_mode, provider, model, calendar_invite, ip_hash, created_at)
+     values ('earlier0', 0, 'conversation', 'm', 'a', ?, ?, 'm', ?, 'other', ?)`,
+  );
+  for (let row = 0; row < rows; row += 1) {
+    insert.run(
+      mode,
+      provider,
+      mailed ? "mail_sent" : "not_requested",
+      new Date().toISOString(),
+    );
+  }
+}
+
+describe("one visitor cannot use up what everybody needs", () => {
+  test("an IPv6 address counts by its first 64 bits", async () => {
+    assert.equal(addressKey("2001:db8:1:2::1"), "2001:db8:1:2");
+    assert.equal(addressKey("2001:0db8:0001:0002:ffff:1:2:3"), "2001:db8:1:2");
+    assert.equal(addressKey("::1"), "0:0:0:0");
+    assert.equal(addressKey("::ffff:203.0.113.9"), "203.0.113.9");
+    assert.equal(addressKey("203.0.113.9"), "203.0.113.9");
+
+    const network = stubNetwork();
+    const env = environment({ WORKFLOW_CHAT_DB: database().binding });
+    for (let turn = 0; turn < 45; turn += 1) {
+      await send(
+        env,
+        { sessionId: `session-v6-${turn}`, message: "hello" },
+        { ip: `2001:db8:1:2::${turn.toString(16)}` },
+      );
+    }
+    assert.equal(network.asked().length, 40);
+  });
+
+  test("200 model answers a day for the whole site, one mail about it", async () => {
+    const db = database();
+    preload(db, 199);
+    // Turns of the earlier chat and of other providers do not count.
+    preload(db, 50, { provider: "gemini" });
+    const network = stubNetwork();
+    const env = environment({ WORKFLOW_CHAT_DB: db.binding });
+    const replies = [];
+    for (let turn = 0; turn < 3; turn += 1) {
+      replies.push(
+        (await send(env, { sessionId: `day-limit-${turn}`, message: "hello" }))
+          .data.reply,
+      );
+    }
+
+    assert.deepEqual(replies, ["Yes, we can.", FALLBACK_REPLY, FALLBACK_REPLY]);
+    assert.equal(network.asked().length, 1);
+    assert.equal(
+      network.mails().filter((mail) => mail.subject.includes("day limit"))
+        .length,
+      1,
+    );
+    // No first-turn mail for the refused ones.
+    assert.equal(network.mails().length, 2);
+  });
+
+  test("a refused turn is written as such before anything else", async () => {
+    const db = database();
+    stubNetwork();
+    const env = environment({ WORKFLOW_CHAT_DB: db.binding });
+    for (let turn = 0; turn < 20; turn += 1) {
+      await send(env, { message: "hello" });
+    }
+    // The last write never happens.
+    const binding = {
+      prepare: (query: string) =>
+        /set intent/.test(query)
+          ? {
+              bind: () => ({
+                run: () => new Promise<never>(() => {}),
+                first: async () => null,
+              }),
+            }
+          : db.binding.prepare(query),
+    };
+    const waiting: unknown[] = [];
+    void onRequestPost({
+      request: new Request("https://northvalleyintel.com/api/workflow-chat", {
+        method: "POST",
+        headers: { "cf-connecting-ip": "203.0.113.7" },
+        body: JSON.stringify({
+          sessionId: "session-00000001",
+          message: "one more",
+        }),
+      }),
+      env: { ...env, WORKFLOW_CHAT_DB: binding } as never,
+      waitUntil: (promise) => void waiting.push(promise),
+    });
+    await new Promise((done) => setTimeout(done, 50));
+
+    assert.equal(waiting.length, 1, "the work is registered at the start");
+    assert.equal(db.rows().at(-1)!.response_mode, "deterministic_fallback");
+  });
+
+  test("at most 60 chat mails a day", async () => {
+    const db = database();
+    preload(db, 59, { mode: "deterministic_fallback", mailed: true });
+    const network = stubNetwork();
+    const env = environment({ WORKFLOW_CHAT_DB: db.binding });
+    await send(env, { message: "dana@example.com" });
+    await send(env, { message: "kim@example.com" });
+
+    assert.equal(network.mails().length, 1);
+    assert.ok(db.rows().at(-1)!.user_message.includes("kim@example.com"));
+  });
+
+  test("no first-turn mail when the counts cannot be read", async () => {
+    const network = stubNetwork();
+    await send(environment(), { message: "hello", turnIndex: 0 });
+    assert.equal(network.mails().length, 0);
+  });
+});
+
+describe("contacts are not lost", () => {
+  test("international numbers and every kind of dash", () => {
+    for (const number of [
+      "+44 20 7946 0958",
+      "+91 98765 43210",
+      "+49 30 123456",
+      "+86 138 0013 8000",
+      "+1 (770) 555-0142",
+      "+33-1-23-45-67-89",
+      "770\u2013555\u20130142",
+      "770\u2014555\u22120142",
+      "770\u00a0555\u00a00142",
+    ]) {
+      const text = `Call ${number} please`;
+      assert.ok(hasContactInfo(text), number);
+      assert.match(redactSensitiveText(text), /^Call ?\[phone\] please$/);
+    }
+    for (const number of [
+      "4111\u20131111\u20131111\u20131111",
+      "123\u2013 45",
+    ]) {
+      assert.ok(!hasContactInfo(number), number);
+    }
+    assert.equal(
+      redactSensitiveText("123\u201345\u20136789"),
+      "[private number]",
+    );
+  });
+
+  test("a contact sent too fast is mailed and kept, and the visitor waits", async () => {
+    const db = database();
+    const network = stubNetwork();
+    const env = environment({
+      WORKFLOW_CHAT_DB: db.binding,
+      CHAT_RATE_LIMIT_PER_MINUTE: "6",
+    });
+    for (let turn = 0; turn < 6; turn += 1) {
+      await send(env, { message: `message ${turn}` });
+    }
+    const before = network.mails().length;
+    const slow = await send(env, { message: "hurry" });
+    const fast = await send(env, { message: "dana@example.com" });
+
+    for (const { status, data } of [slow, fast]) {
+      assert.equal(status, 429);
+      assert.match(
+        (data as unknown as { error: string }).error,
+        /wait a moment/,
+      );
+    }
+    assert.equal(network.mails().length, before + 1);
+    assert.ok(network.mails().at(-1).text.includes("dana@example.com"));
+    assert.equal(db.rows().at(-1)!.response_mode, "rate_limited");
+    assert.equal(network.asked().length, 6);
+  });
+
+  test("a model that refuses us sends one mail a day", async () => {
+    for (const status of [401, 403, 429]) {
+      const network = stubNetwork(async () => new Response("no", { status }));
+      const env = environment({ WORKFLOW_CHAT_DB: database().binding });
+      await send(env, { message: "hello" });
+      await send(env, { message: "again" });
+
+      const alerts = network
+        .mails()
+        .filter((mail) => mail.subject.includes("refuses"));
+      assert.equal(alerts.length, 1);
+      assert.ok(alerts[0].text.includes(String(status)));
     }
   });
+});
+
+describe("the size of a request", () => {
+  test("history and message stay within the byte budget in any script", () => {
+    for (const letter of ["a", "漢", "\ud808\udc00"]) {
+      const chatRequest = normalizeWorkflowChatRequest({
+        message: letter.repeat(1200 / letter.length),
+        history: Array.from({ length: 12 }, () => ({
+          role: "user",
+          content: letter.repeat(600 / letter.length),
+        })),
+      })!;
+      const request = buildOpenAiWorkflowChatRequest(
+        chatRequest.message,
+        chatRequest.history,
+      );
+      const bytes = request.messages
+        .slice(1)
+        .reduce(
+          (sum, message) =>
+            sum + new TextEncoder().encode(message.content).length,
+          0,
+        );
+      assert.ok(bytes <= CHAT_LIMITS.requestBytes, `${letter}: ${bytes}`);
+      assert.equal(request.messages.at(-1)!.content, chatRequest.message);
+    }
+  });
+});
+
+test("the privacy page says where chat messages go and what is kept", () => {
+  const page = JSON.stringify(privacySections);
+  assert.ok(page.includes("sent to OpenAI"));
+  assert.ok(page.includes("website chat messages and answers"));
 });

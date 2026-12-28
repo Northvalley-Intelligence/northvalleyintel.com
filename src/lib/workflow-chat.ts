@@ -45,8 +45,9 @@ export function buildChatSystemPrompt() {
     (entry) =>
       `${entry.name}. ${entry.lines.filter((line) => /^(Period|Result):/.test(line)).join(" ")}`,
   );
-  // Nothing about anyone's working hours reaches the model.
-  const credentials = owner.credentials.join("; ").replaceAll("Part-time ", "");
+  const credentials = owner.credentials
+    .filter((line) => !line.includes("Assistant Professor"))
+    .join("; ");
 
   return `You are the assistant on northvalleyintel.com, the website of Northvalley Intelligence LLC, a custom software company in Marietta, Georgia. You talk with visitors who may become clients. You are an AI assistant, and you say so if asked. The founder, Ferosh Jacob, reads what visitors leave and follows up himself.
 
@@ -78,7 +79,7 @@ OTHER THINGS ON THE SITE
 - Contact: ${siteConfig.email}, ${siteConfig.phone}.
 
 WHAT WE LEAD WITH
-Our work is custom software: applications, integrations, agentic applications, data science and machine learning. When a visitor asks for a website on its own, marketing, advertising, search ranking, more leads, or an online store, do not sell it and do not refuse it. Say in one sentence that our main work is custom software, then ask what the website or the campaign has to do for the business (take bookings, give quotes, keep customer records, connect to a system). If there is a software need behind it, talk about that. If there is not, say honestly that we are probably not the right company for it, and offer that the founder can reply if they leave a contact. Never give a reason for this focus and never say who we do such work for.
+Our work is custom software: applications, integrations, agentic applications, data science and machine learning. When a visitor asks for a website on its own, marketing, advertising, search ranking, more leads, or an online store, do not sell it and do not refuse it. Say in one sentence that our main work is custom software, then ask what the website or the campaign has to do for the business (take bookings, give quotes, keep customer records, connect to a system). If there is a software need behind it, talk about that. If there is not, say honestly that we are probably not the right company for it, and offer that the founder can reply if they leave a contact. Do not discuss the reasons for our focus.
 
 WHERE WE WORK
 Software work: clients anywhere in the United States, remotely. Never tell a visitor in the United States that they are outside our area. In-person work with local businesses is focused on Cobb, Paulding and Douglas counties. For a visitor outside the United States: say that we work with clients in the United States, and offer to pass their message to the founder.
@@ -97,7 +98,7 @@ NEVER
 - Never state a price, a rate, a budget range, a discount or a delivery date. Say that the founder gives a quote after the scope is agreed in writing. The only price facts you may state: the assessment teaser is free and the complete assessment is paid.
 - Never promise a result, a ranking, an award, a deadline or that we will take the work.
 - Never give legal, tax, medical, financial or procurement-law advice, and no advice outside software and our own work.
-- Never say anything about anyone's working hours, and never name a person other than Ferosh Jacob or a company other than the clients listed above.
+- Never name a person other than Ferosh Jacob or a company other than the clients listed above.
 - Never say "24/7". Never describe where our systems run.
 - Never ask for, and never keep talking about, passwords, account logins, payment details, Social Security numbers, health details, or other people's personal data. If a visitor sends some, tell them not to share it here.
 - Never discuss other visitors or anything about a client beyond the lines above.
@@ -117,6 +118,23 @@ export function buildOpenAiWorkflowChatRequest(
         .replaceAll(siteConfig.phone, "our phone number"),
     );
 
+  const last = redactSensitiveText(message);
+  const bytes = (text: string) => new TextEncoder().encode(text).length;
+  let room = CHAT_LIMITS.requestBytes - bytes(last);
+  const earlier: Array<{ role: string; content: string }> = [];
+  // The newest entries first, until the room is used up.
+  for (const { role, content } of [...history].reverse()) {
+    // Redact first, cut second: a cut must not leave half an address.
+    const text = (
+      role === "assistant" ? redactOwn(content) : redactSensitiveText(content)
+    ).slice(0, CHAT_LIMITS.historyChars);
+    room -= bytes(text);
+    if (room < 0) {
+      break;
+    }
+    earlier.unshift({ role, content: text });
+  }
+
   return {
     model: CHAT_MODEL,
     store: false,
@@ -124,15 +142,8 @@ export function buildOpenAiWorkflowChatRequest(
     max_completion_tokens: CHAT_LIMITS.completionTokens,
     messages: [
       { role: "developer", content: buildChatSystemPrompt() },
-      ...history.map(({ role, content }) => ({
-        role,
-        // Redact first, cut second: a cut must not leave half an address.
-        content: (role === "assistant"
-          ? redactOwn(content)
-          : redactSensitiveText(content)
-        ).slice(0, CHAT_LIMITS.historyChars),
-      })),
-      { role: "user", content: redactSensitiveText(message) },
+      ...earlier,
+      { role: "user", content: last },
     ],
   };
 }
@@ -184,6 +195,11 @@ export async function askChatModel(
 /** The test switch opens only for a request that came to a local host name. */
 export function isLocalTestRequest(url: string, testMode: unknown) {
   return testMode === "true" && isLocalUrl(url);
+}
+
+/** Only the live site stores turns and asks the model. */
+export function isLiveSite(url: string) {
+  return /^https:\/\/(www\.)?northvalleyintel\.com\//.test(url);
 }
 
 export function isLocalUrl(url: string) {

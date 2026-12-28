@@ -46,9 +46,9 @@ export const privacySections = [
       "Information is shared only with the service providers needed to deliver the request, and only for that purpose.",
     ],
     points: [
-      "Cloudflare, Inc. — website hosting, request routing, bot protection, and the database that stores rate-limit records.",
+      "Cloudflare, Inc. — website hosting, request routing, bot protection, and the database that stores rate-limit records and website chat messages and answers, including contact details typed into the chat.",
       "Resend (Plus Five Five, Inc.) — delivery of notification and assessment email.",
-      "Messages in the website chat are sent to OpenAI, whose AI model writes the answer. Email addresses, phone numbers, street addresses and similar private numbers that we recognize are taken out first.",
+      "OpenAI — Messages in the website chat are sent to OpenAI, whose AI model writes the answer. Email addresses, phone numbers, street addresses and similar private numbers that we recognize are taken out first.",
       "Northvalley Intelligence staff — the people who read and answer your request.",
       "The assessment service at assessment.northvalleyintel.com, operated by Northvalley, when you request a Website Growth Assessment.",
       "We disclose information otherwise only where legally required.",

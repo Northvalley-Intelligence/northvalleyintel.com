@@ -7,7 +7,11 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { findTestVariables } from "./check-production-chat-vars.mjs";
+import { chatModelStatus } from "./check-chat-model.mjs";
+import {
+  findTestVariables,
+  hasBotCheck,
+} from "./check-production-chat-vars.mjs";
 
 const behaviour = spawnSync(
   "npx",
@@ -35,7 +39,26 @@ const built = existsSync("out")
       .map((file) => read(path.join("out", file)))
   : [];
 
+const sent = [];
+const statusSeen = await chatModelStatus("stub-key", async (url, init) => {
+  sent.push(JSON.parse(init.body));
+  return new Response("{}", { status: 401 });
+});
+
 const checks = {
+  "the deploy asks the chat's model and reports the status":
+    statusSeen === 401 &&
+    lib.includes(`CHAT_MODEL = "${sent[0].model}"`) &&
+    production.indexOf("node scripts/check-chat-model.mjs") > 0 &&
+    production.indexOf("node scripts/check-chat-model.mjs") <
+      production.indexOf("pages secret put"),
+  "production demands the bot check key":
+    !hasBotCheck({}) &&
+    hasBotCheck({
+      deployment_configs: {
+        production: { env_vars: { TURNSTILE_SECRET_KEY: {} } },
+      },
+    }),
   "behaviour tests pass": behaviour.status === 0,
   "function under 300 lines": lines("functions/api/workflow-chat.ts") < 300,
   "prompt and model code under 250 lines":

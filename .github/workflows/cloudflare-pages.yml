@@ -81,6 +81,7 @@ jobs:
             echo "::error::The repository secret OPENAI_API_KEY is not set, so the website chat would have no model. Add it under Settings, Secrets and variables, Actions, then run this workflow again."
             exit 1
           fi
+          node scripts/check-chat-model.mjs
           printf '%s' "$OPENAI_API_KEY" | npx wrangler pages secret put OPENAI_API_KEY --project-name "$CLOUDFLARE_PROJECT_NAME"
 
       - name: Deploy production

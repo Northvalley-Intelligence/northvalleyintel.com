@@ -8,7 +8,12 @@ export const CHAT_LIMITS = {
   historyChars: 600,
   perSession: 20,
   perAddressPerDay: 40,
+  answersPerDay: 200,
   answersPerMonth: 2000,
+  chatMailsPerDay: 60,
+  // History and message together, in UTF-8 bytes. A token is at least one
+  // byte, so this bounds the tokens whatever the script of the text.
+  requestBytes: 7500,
   // Visible answer and reasoning tokens together.
   completionTokens: 1000,
   timeoutMs: 12000,
@@ -23,7 +28,11 @@ export type WorkflowChatRequest = {
 };
 
 const EMAIL = "[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}";
-const PHONE = "\\+?1?[\\s.-]?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}";
+// Every kind of dash, and the minus sign.
+const DASH = "\\p{Pd}\\u2212";
+const GAP = `[\\s.${DASH}]`;
+// A "+" and 8 to 15 digits, or a US number.
+const PHONE = `\\+\\d(?:[\\s.()${DASH}]{0,3}\\d){7,14}(?!\\d)|\\+?1?${GAP}?\\(?\\d{3}\\)?${GAP}?\\d{3}${GAP}?\\d{4}`;
 
 export function normalizeWorkflowChatRequest(
   body: unknown,
@@ -72,24 +81,32 @@ function normalizeHistory(value: unknown): WorkflowChatRequest["history"] {
 }
 
 // Social Security numbers, then runs of 13 to 19 digits, as cards are written.
-const SSN = /(?<!\d)\d{3}[- ]\d{2}[- ]\d{4}(?!\d)/g;
-const CARD = /(?<!\d[ -]?)\d(?:[ -]?\d){12,18}(?![ -]?\d)/g;
+const SEP = `[\\s${DASH}]`;
+const SSN = new RegExp(`(?<!\\d)\\d{3}${SEP}\\d{2}${SEP}\\d{4}(?!\\d)`, "gu");
+const CARD = new RegExp(
+  `(?<!\\d${SEP}?)(?<!\\+)\\d(?:${SEP}?\\d){12,18}(?!${SEP}?\\d)`,
+  "gu",
+);
+const US_GROUPS = new RegExp(
+  `(?<!\\d)\\d{3}${SEP}\\d{3}${SEP}\\d{4}(?!\\d)`,
+  "u",
+);
 
 function redactPrivateNumbers(value: string) {
   return value.replace(SSN, "[private number]").replace(CARD, (run) => {
-    const groups = run.split(/[ -]/);
+    const groups = run.split(new RegExp(SEP, "u"));
     // A phone number with another number after it is left to the phone rule.
-    const notACard =
-      /(?<!\d)\d{3}[ -]\d{3}[ -]\d{4}(?!\d)/.test(run) ||
+    const phone =
+      US_GROUPS.test(run) ||
       (groups.length > 1 && groups.some((group) => group.length === 10));
-    return notACard ? run : "[private number]";
+    return phone ? run : "[private number]";
   });
 }
 
 export function redactSensitiveText(value: string) {
   // Private numbers go before phones, so that none is cut into a "[phone]".
   return redactPrivateNumbers(value.replace(new RegExp(EMAIL, "gi"), "[email]"))
-    .replace(new RegExp(PHONE, "g"), "[phone]")
+    .replace(new RegExp(PHONE, "gu"), "[phone]")
     .replace(
       /\b\d{2,6}\s+[A-Za-z0-9 .'-]{3,80}(street|st|road|rd|drive|dr|lane|ln|avenue|ave|court|ct|circle|cir)\b/gi,
       "[street address]",
@@ -99,8 +116,29 @@ export function redactSensitiveText(value: string) {
 export function hasContactInfo(value: string) {
   return (
     new RegExp(EMAIL, "i").test(value) ||
-    new RegExp(PHONE).test(redactPrivateNumbers(value))
+    new RegExp(PHONE, "u").test(redactPrivateNumbers(value))
   );
+}
+
+/** What the address limits count: the IPv4 address, or the IPv6 /64. */
+export function addressKey(ip: string) {
+  if (!ip.includes(":")) {
+    return ip;
+  }
+  const mapped = ip.match(/(\d+\.\d+\.\d+\.\d+)$/);
+  if (mapped) {
+    return mapped[1];
+  }
+
+  const [head, tail] = ip.split("::");
+  const front = head ? head.split(":") : [];
+  const back = tail ? tail.split(":") : [];
+  const zeros =
+    tail === undefined ? 0 : Math.max(0, 8 - front.length - back.length);
+  return [...front, ...Array<string>(zeros).fill("0"), ...back]
+    .slice(0, 4)
+    .map((group) => (parseInt(group, 16) || 0).toString(16))
+    .join(":");
 }
 
 function clean(value: unknown, max: number) {

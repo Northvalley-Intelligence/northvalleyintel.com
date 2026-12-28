@@ -1,11 +1,19 @@
 /**
  * Stops a production deploy when the chat's test switch is among the production
- * variables. Prints names only, never a value.
+ * variables, or the bot check key is not. Prints names only, never a value.
  */
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const forbidden = ["WORKFLOW_CHAT_TEST_MODE", "WORKFLOW_CHAT_TEST_OPENAI_URL"];
+
+/** The bot check has to be on in production. Secrets are listed by name. */
+export function hasBotCheck(project) {
+  return Object.hasOwn(
+    project?.deployment_configs?.production?.env_vars || {},
+    "TURNSTILE_SECRET_KEY",
+  );
+}
 
 export function findTestVariables(project, wranglerToml) {
   const variables = project?.deployment_configs?.production?.env_vars || {};
@@ -45,7 +53,15 @@ async function main() {
     );
     process.exit(1);
   }
-  console.log("The chat test switch is not among the production variables.");
+  if (!hasBotCheck(data.result)) {
+    console.error(
+      "::error::TURNSTILE_SECRET_KEY is not among the production variables, so the chat would have no bot check.",
+    );
+    process.exit(1);
+  }
+  console.log(
+    "The bot check key is there and the chat test switch is not among the production variables.",
+  );
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

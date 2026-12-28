@@ -29,22 +29,25 @@ or its prompt cache, kept at most 24 hours.
 
 ## Monthly ceiling
 
-The highest a single answer can cost, taking every input token at the cache
-write price:
+A token is at least one byte of UTF-8, so bytes bound tokens in any script. The
+request builder gives history and message together at most 7,500 bytes (the
+newest entries first). The prompt is fixed English text: 11,565 characters,
+2,419 tokens with the `o200k_base` tokenizer (the newest published one; the
+model's own is not published), counted here as 4,000 for margin. A test keeps
+the prompt under 12,800 bytes. Every input token is taken at the cache write
+price, the dearest.
 
-| | tokens | cost |
+| Worst case for one answer | tokens | cost |
 |---|---|---|
-| Prompt (about 11,500 characters) | about 3,000 | |
-| History, at most 12 entries of 600 characters | at most 7,200 | |
-| Message, at most 1,200 characters | at most 1,200 | |
-| Input, one token per character for history and message | 11,400 | $0.0143 |
-| Output | 1,000 | $0.0050 |
-| One answer, worst case | | $0.0193 |
+| Prompt | 4,000 | |
+| History and message | 7,500 | |
+| Message framing | 100 | |
+| Input | 11,600 | $0.0145 |
+| Output, answer and reasoning | 1,000 | $0.0050 |
+| Total | | $0.0195 |
 
-**2,000 answers a month, at most about $39.** English text needs about a quarter
-of those history and message tokens, which puts a full month near $23. The
-design asked for 3,000 answers; with that number the worst case is about $58,
-above the limit of $40, so the number was lowered.
+**2,000 answers a month, at most $39.** Ordinary English text costs about half
+of that.
 
 ## Limits
 
@@ -52,29 +55,51 @@ above the limit of $40, so the number was lowered.
 |---|---|---|
 | Per minute / hour | 6 / 30 | session or address |
 | Per conversation | 20 visitor messages | session id (a new one on each page load) |
-| Per address per day | 40 | hash of the address, last 24 hours |
-| Per calendar month (UTC) | 2,000 model requests | rows with `response_mode = 'llm'` |
+| Per address per day | 40 | hash of the IPv4 address or IPv6 /64, last 24 hours |
+| Whole site per day (UTC) | 200 model requests | rows of provider `openai` with `response_mode = 'llm'` |
+| Whole site per month (UTC) | 2,000 model requests | the same rows |
+| Chat mails per day (UTC) | 60 | rows with `calendar_invite = 'mail_sent'` |
 
-The turn is written before the model is asked and counted with the others, so
-requests sent at the same moment cannot pass a limit together. Every request to
-the model counts, also one whose answer was thrown away: it can be billed. When
-the counts cannot be read, the model is not asked. One mail says that the month
-is full.
+The turn is written before the model is asked and counted with those written
+before it, so requests sent at the same moment cannot pass a limit together. A
+refused turn is marked at once. Every request to the model counts, also one
+whose answer was thrown away: it can be billed. When the counts cannot be read,
+the model is not asked.
+
+The `calendar_invite` column has no other use any more; it marks mailed turns.
+`reviewed_notes = 'model_refused'` marks a turn the model refused.
+
+## Mail to us
+
+- The chat at its first answered turn, and whenever a message holds contact
+  details, also when it was sent too fast to be answered. At most 60 a day.
+  When the counts cannot be read, only contact details are mailed, uncounted.
+- One mail when the day's or the month's limit is reached.
+- One mail a day when the model answers 401, 403 or 429.
+
+## Hosts
+
+Only `northvalleyintel.com` and `www.northvalleyintel.com` read and write the
+database, ask the model and send mail. Every other host, previews included,
+answers with the fallback.
 
 ## What the model never gets
 
-Email addresses, US phone numbers, street addresses, Social Security numbers
-(written with dashes or spaces) and card-like numbers of 13 to 19 digits are
-replaced before the request, in the message and in the history. This is for the
-model only: the stored turn and the mail to us keep the visitor's own text. The history comes from the browser
-and is treated as untrusted text. An answer with a dollar figure or with the
-prompt's canary word, or an empty one, is replaced by the fallback.
+Email addresses, phone numbers (US numbers, and `+` with 8 to 15 digits),
+street addresses, Social Security numbers (written with dashes or spaces) and
+card-like numbers of 13 to 19 digits are replaced before the request, in the
+message and in the history. This is for the model only: the stored turn and the
+mail to us keep the visitor's own text. An answer with a dollar figure or with
+the prompt's canary word, or an empty one, is replaced by the fallback.
 
 ## Key
 
 `OPENAI_API_KEY` is one GitHub Actions secret. The production deploy writes it
-to the Pages project; pull request previews do not have it and answer with the
-fallback.
+to the Pages project, after one small real request with the chat's model has
+returned status 200. A read of the model's entry is not used for that check,
+because a key limited to model requests may not be allowed to read it. The
+deploy also stops when `TURNSTILE_SECRET_KEY` is not among the production
+variables.
 
 ## Tests
 
