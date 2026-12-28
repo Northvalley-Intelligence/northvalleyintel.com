@@ -66,6 +66,28 @@ const oldPhraseHits = scannedFiles.flatMap((file) => {
     .map((phrase) => `${file}: "${phrase}"`);
 });
 
+/** The words a visitor reads in one piece of the built homepage. */
+const builtHome = existsSync("out/index.html")
+  ? readFileSync("out/index.html", "utf8")
+  : "";
+
+function visibleText(html) {
+  return html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const advertisingText = visibleText(
+  builtHome.match(/<section id="advertising"[\s\S]*?<\/section>/)?.[0] ?? "",
+);
+
+const homeHeading = visibleText(
+  builtHome.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "",
+);
+
 /** Remove line and block comments so checks see only shipped content. */
 function stripComments(code) {
   return code
@@ -173,7 +195,8 @@ const checks = [
     pass:
       Array.isArray(source.agentNativeSurfaces) &&
       source.agentNativeSurfaces.length >= 1 &&
-      source.agentNativeSurfaces[0].endpoint === "https://medinaclean.com/mcp" &&
+      source.agentNativeSurfaces[0].endpoint ===
+        "https://medinaclean.com/mcp" &&
       source.agentNativeSurfaces[0].tools.includes("request_appointment") &&
       files.llms.includes("https://medinaclean.com/mcp"),
   },
@@ -282,6 +305,28 @@ const checks = [
       "capability-statement/northvalley-capability-statement.tex",
       "utf8",
     ).includes(howWeWork.government),
+  },
+  {
+    name: "the navigation does not lead with websites, leads or marketing",
+    pass: !/Website|Lead|Marketing/.test(stripComments(files.header)),
+  },
+  {
+    name: "the homepage heading names what we build and for whom",
+    pass:
+      homeHeading === "Custom software for local businesses and government.",
+  },
+  {
+    // Google's brand review passed on these words. Not one of them may change.
+    name: "the advertising section keeps its words",
+    pass:
+      advertisingText ===
+      readFileSync("scripts/fixtures/advertising-section.txt", "utf8").trim(),
+  },
+  {
+    name: "no claim of government work we do not have",
+    pass: [files.site, files.llms, files.source].every(
+      (surface) => !/government clients|agencies we serve/i.test(surface),
+    ),
   },
   {
     name: "no old wording about how a project runs",

@@ -27,7 +27,7 @@ export const siteConfig = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61590572221356",
   tagline: "Software for everyone.",
   description:
-    "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run.",
+    "Northvalley Intelligence builds custom software for local businesses and for government: software development, agentic applications, and data science and machine learning, made to work with the systems they already run.",
   positioning:
     "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible. The website speaks in customer language because owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.",
   location: "Marietta / Atlanta",
@@ -45,9 +45,6 @@ export const siteConfig = {
   keywords: [
     "local business AI consulting",
     "website growth assessment",
-    "AI search optimization",
-    "answer engine optimization",
-    "lead generation assessment",
     "workflow automation",
     "Cobb County business",
     "Paulding County business",
@@ -57,6 +54,9 @@ export const siteConfig = {
     "software consultant",
     "AI consultant Marietta GA",
     "software consultant Cobb County",
+    "custom software for local businesses",
+    "custom software Marietta GA",
+    "government software contractor Georgia",
   ],
 };
 
@@ -158,7 +158,7 @@ export const coreServices = [
 export const capabilitiesIntro = {
   eyebrow: "Capabilities",
   title: "What we build.",
-  lead: "Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.",
+  lead: "Three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for local businesses and government buyers who need it to work with the systems they already run. We work with clients anywhere in the United States, from Marietta, Georgia.",
 };
 
 export const capabilities = [
@@ -586,17 +586,17 @@ export const aeoAnswers = [
   {
     question: "What does Northvalley Intelligence do?",
     answer:
-      "Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning. For local service businesses it also improves the path from being found, to converting leads, to running the work.",
+      "Northvalley Intelligence builds custom software for local businesses and for government, from Marietta, Georgia. Three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning.",
   },
   {
     question: "Who is Northvalley Intelligence for?",
     answer:
-      "We focus on practical service businesses such as cleaners, plumbers, HVAC companies, electricians, landscapers, restoration teams, consultants, realtors, and field-service operators.",
+      "Local businesses in Cobb, Paulding and Douglas counties, such as cleaners, plumbers, HVAC companies, electricians, landscapers, insurance agencies and field-service operators, and government buyers at the federal, state and local level. Northvalley is registered in SAM.gov and works as a prime contractor or a subcontractor.",
   },
   {
     question: "Where does Northvalley Intelligence work?",
     answer:
-      "Software consulting is done remotely for clients anywhere in the United States. Local assessment and marketing work is focused on Cobb, Paulding, and Douglas counties, including Marietta and the surrounding Atlanta metro service areas.",
+      "Software work is done remotely for clients anywhere in the United States. Work with local businesses is focused on Cobb, Paulding, and Douglas counties, including Marietta and the surrounding Atlanta metro service areas.",
   },
   {
     question: "How does Northvalley Intelligence deliver projects?",
@@ -634,7 +634,7 @@ export const primaryPages = [
     url: siteConfig.url,
     label: "Home",
     description:
-      "Northvalley Intelligence is a software consultancy: software development, agentic applications, and data science and machine learning, with a labelled local-business line.",
+      "Custom software for local businesses and for government: software development, agentic applications, and data science and machine learning.",
   },
   {
     url: `${siteConfig.url}${howWeWork.path}`,
@@ -776,21 +776,21 @@ export const industries = [
 export const services = [
   {
     number: "01",
-    title: "Help the Right People Find You",
+    title: "Intake and quoting",
     description:
-      "We look at how customers discover the business through Google, AI search, referrals, local content, and service-area pages.",
+      "Forms and guided estimates that collect the details you need, and quoting runs that do the repeated steps for you.",
   },
   {
     number: "02",
-    title: "Turn Interest Into Real Leads",
+    title: "Scheduling, records and follow-up",
     description:
-      "We make the next step clear, capture the right details, and help move people from interest to consultation, estimate, booking, or sale.",
+      "Customer records, recurring jobs, crew scheduling and follow-up in one place, built around how you already work.",
   },
   {
     number: "03",
-    title: "Clean Up the Work Behind It",
+    title: "Reachable from AI assistants",
     description:
-      "We organize follow-up, scheduling, customer information, team handoffs, and repeated work so the business can keep up.",
+      "Customers ask an assistant what you cover and what it costs, and send a request. You approve every job.",
   },
 ];
 
@@ -828,15 +828,6 @@ export const featuredService = {
   proofHref: "#agent-native",
   proofCta: "See it working",
 };
-
-/**
- * The two points from the former "When Leads Are Slow" section that were not
- * already in the three service cards. Rendered under card 01.
- */
-export const findabilityExtras = [
-  "Be understandable to AI search and chat: Google still matters, but people also ask ChatGPT, Gemini and Perplexity, so the website needs clear, trustworthy information for them to use.",
-  "Show why the local business is different: local experience, customer knowledge and practical guidance, turned into content that builds trust.",
-];
 
 /**
  * The Website Growth Assessment is presented as a named offering inside the
@@ -894,6 +885,76 @@ export const clientWork = [
     ],
   },
   {
+    // Confidentiality constraint, do not relax without the client's say-so:
+    // describe the retention board by OUTCOME only. Never publish how it
+    // obtains its data, never name the carriers involved, and keep the
+    // deployment hostnames off public surfaces. Those details are
+    // commercially sensitive for Canon, not for Northvalley.
+    name: "Canon Insurance Advisers",
+    client: "Canon Insurance Advisers, LLC",
+    url: "https://canonadvisers.com/",
+    image: "/client-work/canon-insurance-advisers.jpg",
+    alt: "Canon Insurance Advisers website preview.",
+    focus: "Quoting automation and client retention",
+    outcome:
+      "For a Georgia insurance agency: a one-page intake form feeds an automated quoting run that completes the rating steps unattended, with guard rails that never bind, purchase or order a report. Several hours of manual quoting became a few minutes. Alongside it, a retention board that surfaces policies at risk of lapsing, including pending cancellations, non-renewals, and steep renewal increases, so the agency can reach the client before the policy ends rather than after.",
+    signals: ["Quoting automation", "Guard rails", "Retention before lapse"],
+  },
+  {
+    name: "Medina Clean",
+    client: "Rosa Medina",
+    url: "https://medinaclean.com/",
+    image: "/client-work/medina-clean.jpg",
+    alt: "Medina Clean website preview.",
+    caseStudyHref: "/case-studies/medina-clean",
+    focus:
+      "Operating software for a cleaning business, reachable from AI assistants",
+    outcome:
+      "A bilingual platform for a cleaning business near Woodstock, Georgia: guided estimates, appointment intake, client records, recurring cleaning tasks, crew scheduling and a private admin dashboard. Customers can also check the service area, get a starting price, and request a cleaning from inside an AI assistant, with the owner confirming every job.",
+    signals: [
+      "Client records and scheduling",
+      "Guided estimates",
+      "Reachable in AI assistants",
+    ],
+  },
+];
+
+/** Listed by name, one line each, under "More client work". */
+export const moreClientWork = [
+  {
+    name: "Horizon Pet Waste Solutions",
+    client: "Horizon Pet Waste Solutions",
+    url: "https://www.horizonpetwastesolutions.com",
+    image: "/client-work/horizon-pet-waste.jpg",
+    alt: "Horizon Pet Waste Solutions website home page preview.",
+    focus: "Website rebuild and assistant reach",
+    outcome:
+      "A one-person pet waste removal business had a single Google Sites page. We rebuilt it as a fast, plain-spoken site: plans with starting prices, a service-area page for the towns he serves, articles answering the questions customers actually search, and a quote request that reaches his inbox. The site also answers AI assistants directly — plans, pricing and service area — and can prepare a quote request for the owner to review. Nothing is booked without him.",
+    signals: ["Website rebuild", "Local search content", "Agent-ready"],
+  },
+  {
+    name: "Naomi Organizing",
+    client: "Naomi",
+    url: "https://www.naomiorganizing.com/",
+    image: "/client-work/naomi-organizing.jpg",
+    alt: "Naomi Organizing website home page preview.",
+    focus: "Website rebuild and an online course in Google Shopping",
+    outcome:
+      "A professional organizer in Marietta had her site on Squarespace. We rebuilt it from scratch as a fast, mobile-first site: her services, a page for each Cobb County town she serves, her blog posts moved over with the old links redirected, and a contact form that reaches her inbox. Her online course is approved in Google Merchant Center and listed in Google Shopping.",
+    signals: ["Website rebuild", "Local search content", "Google Shopping"],
+  },
+  {
+    name: "50 Acres",
+    client: "50 Acres",
+    url: "https://50acres.com/",
+    image: "/client-work/50acres.jpg",
+    alt: "50 Acres online tea store home page preview.",
+    focus: "Product data and Google Shopping listings",
+    outcome:
+      "An online Ceylon tea store on WooCommerce had no products approved in Google Merchant Center. We rewrote the product listings Google had rejected, and released each change only after the owner approved a numbered list, with a saved copy to roll back to. Within four days all 19 products in the store's Google feed were approved, and ChatGPT verified its business profile.",
+    signals: ["Merchant Center", "Product data", "Owner-approved releases"],
+  },
+  {
     name: "Resplendent Tea Experience",
     client: "Terri Hitzig",
     url: "https://resplendenttea.com/",
@@ -903,22 +964,6 @@ export const clientWork = [
     outcome:
       "A clear public presence for catered afternoon tea experiences, custom pastries, events, service areas, and quote requests.",
     signals: ["Service clarity", "Event inquiries", "Local Atlanta reach"],
-  },
-  {
-    name: "Medina Clean",
-    client: "Rosa Medina",
-    url: "https://medinaclean.com/",
-    image: "/client-work/medina-clean.jpg",
-    alt: "Medina Clean website preview.",
-    caseStudyHref: "/case-studies/medina-clean",
-    focus: "Lead intake, operating foundation, and assistant reach",
-    outcome:
-      "A bilingual service-business platform that connects public trust, appointment requests, guided estimates, reviews, and future scheduling support. Customers can now also check the service area, get a starting price, and request a cleaning from inside an AI assistant, with the owner confirming every job.",
-    signals: [
-      "Bilingual service",
-      "Guided estimates",
-      "Reachable in AI assistants",
-    ],
   },
   {
     name: "Oscar's Package Store",
@@ -958,22 +1003,6 @@ export const clientWork = [
     signals: ["Material references", "Quote preparation", "Smyrna shop"],
   },
   {
-    // Confidentiality constraint, do not relax without the client's say-so:
-    // describe the retention board by OUTCOME only. Never publish how it
-    // obtains its data, never name the carriers involved, and keep the
-    // deployment hostnames off public surfaces. Those details are
-    // commercially sensitive for Canon, not for Northvalley.
-    name: "Canon Insurance Advisers",
-    client: "Canon Insurance Advisers, LLC",
-    url: "https://canonadvisers.com/",
-    image: "/client-work/canon-insurance-advisers.jpg",
-    alt: "Canon Insurance Advisers website preview.",
-    focus: "Insurance practice presence and client retention",
-    outcome:
-      "A public website for a Georgia insurance practice covering trucking, home, auto, and life lines, with a clear path from a coverage question to a quote conversation. Alongside it, a retention board that surfaces policies at risk of lapsing, including pending cancellations, non-renewals, and steep renewal increases, so the agency can reach the client before the policy ends rather than after.",
-    signals: ["Coverage clarity", "Quote requests", "Retention before lapse"],
-  },
-  {
     // The CFR is always written with the article, never as bare "CFR".
     // This was a complimentary evaluation, not a paid engagement, and the
     // wording must not imply otherwise.
@@ -991,61 +1020,23 @@ export const clientWork = [
       "Cobb County families",
     ],
   },
-  {
-    name: "Horizon Pet Waste Solutions",
-    client: "Horizon Pet Waste Solutions",
-    url: "https://www.horizonpetwastesolutions.com",
-    image: "/client-work/horizon-pet-waste.jpg",
-    alt: "Horizon Pet Waste Solutions website home page preview.",
-    focus: "Website rebuild and assistant reach",
-    outcome:
-      "A one-person pet waste removal business had a single Google Sites page. We rebuilt it as a fast, plain-spoken site: plans with starting prices, a service-area page for the towns he serves, articles answering the questions customers actually search, and a quote request that reaches his inbox. The site also answers AI assistants directly — plans, pricing and service area — and can prepare a quote request for the owner to review. Nothing is booked without him.",
-    signals: ["Website rebuild", "Local search content", "Agent-ready"],
-  },
 ];
 
 export const clientWorkGroups = {
   software: {
-    title: "Software development, the agentic way",
+    title: "Custom software",
     intro:
-      "Every site and app here is built from scratch, not on WordPress or a page-builder vendor, so a client's site is limited only by their imagination. The websites run on the providers' free tiers within their traffic, so those website clients pay no monthly hosting or maintenance fee, yet the sites are feature-rich: admin pages to upload photos and articles and to approve or reject reviews, an admin page to manage the YouTube videos shown on the site, traffic analytics, and an endpoint built for AI assistants, so they can answer questions about the business.",
-  },
-  ecommerce: {
-    title: "E-commerce",
-    intro:
-      "Online stores and digital products: product data that Google accepts, listings that reach shoppers, and changes released only after the owner approves them.",
+      "Software built from scratch around how each client works, and released only after tests, a review and a person's approval.",
   },
   dataScience: {
-    title: "Data science",
+    title: "Data science and machine learning",
     intro:
       "Search relevance, ranking and machine learning work, from the founder's earlier career and from published research.",
   },
+  more: {
+    title: "More client work",
+  },
 };
-
-export const ecommerceWork = [
-  {
-    name: "50 Acres",
-    client: "50 Acres",
-    url: "https://50acres.com/",
-    image: "/client-work/50acres.jpg",
-    alt: "50 Acres online tea store home page preview.",
-    focus: "Product data and Google Shopping listings",
-    outcome:
-      "An online Ceylon tea store on WooCommerce had no products approved in Google Merchant Center. We rewrote the product listings Google had rejected, and released each change only after the owner approved a numbered list, with a saved copy to roll back to. Within four days all 19 products in the store's Google feed were approved, and ChatGPT verified its business profile.",
-    signals: ["Merchant Center", "Product data", "Owner-approved releases"],
-  },
-  {
-    name: "Naomi Organizing",
-    client: "Naomi",
-    url: "https://www.naomiorganizing.com/",
-    image: "/client-work/naomi-organizing.jpg",
-    alt: "Naomi Organizing website home page preview.",
-    focus: "Website rebuild and an online course in Google Shopping",
-    outcome:
-      "A professional organizer in Marietta had her site on Squarespace. We rebuilt it from scratch as a fast, mobile-first site: her services, a page for each Cobb County town she serves, her blog posts moved over with the old links redirected, and a contact form that reaches her inbox. Her online course is approved in Google Merchant Center and listed in Google Shopping.",
-    signals: ["Website rebuild", "Local search content", "Google Shopping"],
-  },
-];
 
 export const dataScienceWork = [
   {
@@ -1080,13 +1071,6 @@ export const dataScienceWork = [
 
 export const clientTestimonials = [
   {
-    client: "Terri Hitzig",
-    company: "Resplendent Tea Experience",
-    quote: "Website Genius",
-    image: "/client-work/terri-website-genius.png",
-    alt: "Screenshot of Terri Hitzig saying, Website Genius.",
-  },
-  {
     client: "Rosa Medina",
     company: "Medina Clean",
     quote: "You are making my dream come true.",
@@ -1110,6 +1094,13 @@ export const clientTestimonials = [
     image: "/client-work/manuja-50-acres-post.png",
     alt: "Screenshot of Manuja Ranasinghe's Facebook post saying Ferosh Jacob stands out as a reliable expert who replaces vague recommendations with measurable insights.",
     displayWidth: 346,
+  },
+  {
+    client: "Terri Hitzig",
+    company: "Resplendent Tea Experience",
+    quote: "Website Genius",
+    image: "/client-work/terri-website-genius.png",
+    alt: "Screenshot of Terri Hitzig saying, Website Genius.",
   },
 ];
 
