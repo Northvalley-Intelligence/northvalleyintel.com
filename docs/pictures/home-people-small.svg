@@ -53,10 +53,10 @@
 <g transform="translate(658.5 592)" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 -17H-7L-1 -10H24V18H-24Z"/></g>
 <text x="658.5" y="645" font-size="30" font-weight="700" fill="#0F1720" text-anchor="middle">Records</text>
 <path d="M662 214C722 250 744 350 718 466" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" marker-end="url(#a)" marker-start="url(#a)"/>
-<path d="M590 726C440 778 120 772 38 694C8 652 10 462 84 394" fill="none" stroke="#2F8C7E" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
-<rect x="574" y="672" width="96" height="70" rx="8" fill="#ffffff" stroke="#0F1720" stroke-width="3"/>
-<path d="M574 694H670M622 672V742" fill="none" stroke="#0F1720" stroke-width="3"/>
-<circle cx="666" cy="674" r="30" fill="#2E7D5B" stroke="#C98A1B" stroke-width="5"/>
-<path d="M652 674l10 10 19-20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="540" y="714" font-size="32" font-weight="700" fill="#2E7D5B" text-anchor="end">Approved by a person</text>
+<path d="M590 740C440 784 120 772 38 694C8 652 10 462 84 394" fill="none" stroke="#2F8C7E" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="574" y="686" width="96" height="70" rx="8" fill="#ffffff" stroke="#0F1720" stroke-width="3"/>
+<path d="M574 708H670M622 686V756" fill="none" stroke="#0F1720" stroke-width="3"/>
+<circle cx="666" cy="688" r="30" fill="#2E7D5B" stroke="#C98A1B" stroke-width="5"/>
+<path d="M652 688l10 10 19-20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="540" y="728" font-size="32" font-weight="700" fill="#2E7D5B" text-anchor="end">Approved by a person</text>
 </svg>
