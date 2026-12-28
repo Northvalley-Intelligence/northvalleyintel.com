@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="780" viewBox="0 0 780 780" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#2F8C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<filter id="s" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F1720" flood-opacity="0.18"/></filter>
+</defs>
+<rect width="780" height="780" rx="24" fill="#F7F6F0"/>
+<circle cx="500" cy="200" r="200" fill="#2F8C7E" fill-opacity="0.12"/>
+<path d="M60 36H232Q256 36 256 60V180Q256 204 232 204H128L92 232L96 204H60Q36 204 36 180V60Q36 36 60 36Z" fill="#ffffff" stroke="#0F1720" stroke-width="3" stroke-linejoin="round"/>
+<text x="146.0" y="80" font-size="30" font-weight="700" fill="#0F1720" text-anchor="middle">Here is what</text>
+<text x="146.0" y="118" font-size="30" font-weight="700" fill="#0F1720" text-anchor="middle">we need.</text>
+<line x1="66.80000000000001" y1="148" x2="225.2" y2="148" stroke="#C9D3D9" stroke-width="6" stroke-linecap="round"/>
+<line x1="66.80000000000001" y1="166" x2="225.2" y2="166" stroke="#C9D3D9" stroke-width="6" stroke-linecap="round"/>
+<line x1="66.80000000000001" y1="184" x2="168.00000000000003" y2="184" stroke="#C9D3D9" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(47 240) scale(0.71)">
+<rect x="8" y="34" width="112" height="76" fill="#ffffff" stroke="#0F1720" stroke-width="3"/>
+<path d="M0 34L14 8H114L128 34Z" fill="#2F8C7E" stroke="#0F1720" stroke-width="3" stroke-linejoin="round"/>
+<rect x="24" y="54" width="42" height="32" fill="#CFE6E2" stroke="#0F1720" stroke-width="3"/>
+<rect x="80" y="54" width="26" height="56" fill="#0F1720"/>
+<path d="M146 40L213 2L280 40Z" fill="#2F8C7E" stroke="#0F1720" stroke-width="3" stroke-linejoin="round"/>
+<rect x="154" y="40" width="118" height="70" fill="#ffffff" stroke="#0F1720" stroke-width="3"/>
+<rect x="168" y="50" width="12" height="50" fill="#0F1720"/>
+<rect x="194" y="50" width="12" height="50" fill="#0F1720"/>
+<rect x="220" y="50" width="12" height="50" fill="#0F1720"/>
+<rect x="246" y="50" width="12" height="50" fill="#0F1720"/>
+<rect x="146" y="100" width="134" height="10" fill="#0F1720"/>
+</g>
+<text x="146" y="362" font-size="34" font-weight="700" fill="#0F1720" text-anchor="middle">You</text>
+<path d="M268 112C296 114 318 128 334 148" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" marker-end="url(#a)"/>
+<clipPath id="c"><circle cx="488" cy="194" r="150"/></clipPath>
+<circle cx="488" cy="194" r="156" fill="#ffffff" filter="url(#s)"/>
+<image href="../../public/people-ferosh-jacob.webp" x="338" y="44" width="300" height="398.9" clip-path="url(#c)"/>
+<text x="488" y="388" font-size="32" font-weight="700" fill="#0F1720" text-anchor="middle">Ferosh Jacob, founder</text>
+<text x="488" y="426" font-size="30" font-weight="700" fill="#42505D" text-anchor="middle">directs, reviews, approves</text>
+<text x="390" y="472" font-size="32" font-weight="700" fill="#0F1720" text-anchor="middle">AI agents, around the clock</text>
+<path d="M94 506Q390.0 468 686 506" fill="none" stroke="#B5C4CC" stroke-width="4" stroke-linecap="round"/>
+<circle cx="68" cy="518" r="12" fill="#C98A1B"/>
+<g stroke="#C98A1B" stroke-width="4" stroke-linecap="round"><line x1="68" y1="500" x2="68" y2="495" transform="rotate(0 68 518)"/><line x1="68" y1="500" x2="68" y2="495" transform="rotate(45 68 518)"/><line x1="68" y1="500" x2="68" y2="495" transform="rotate(90 68 518)"/><line x1="68" y1="500" x2="68" y2="495" transform="rotate(135 68 518)"/><line x1="68" y1="500" x2="68" y2="495" transform="rotate(180 68 518)"/><line x1="68" y1="500" x2="68" y2="495" transform="rotate(225 68 518)"/><line x1="68" y1="500" x2="68" y2="495" transform="rotate(270 68 518)"/><line x1="68" y1="500" x2="68" y2="495" transform="rotate(315 68 518)"/></g>
+<path transform="translate(712 518)" d="M4 -18A19 19 0 1 0 18 8A15 15 0 0 1 4 -18Z" fill="#0F1720"/>
+<rect x="39" y="550" width="165" height="110" rx="16" fill="#ffffff" stroke="#D9E1E7" stroke-width="3"/>
+<circle cx="174" cy="568" r="5" fill="#2E7D5B"/><circle cx="188" cy="568" r="5" fill="#B9D8C9"/>
+<g transform="translate(121.5 592)" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -14L-28 0L-12 14M12 -14L28 0L12 14M5 -18L-5 18"/></g>
+<text x="121.5" y="645" font-size="30" font-weight="700" fill="#0F1720" text-anchor="middle">Code</text>
+<rect x="218" y="550" width="165" height="110" rx="16" fill="#ffffff" stroke="#D9E1E7" stroke-width="3"/>
+<circle cx="353" cy="568" r="5" fill="#2E7D5B"/><circle cx="367" cy="568" r="5" fill="#B9D8C9"/>
+<g transform="translate(300.5 592)" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-16 -20H7L17 -10V20H-16Z M-8 -4H9M-8 6H9"/></g>
+<text x="300.5" y="645" font-size="30" font-weight="700" fill="#0F1720" text-anchor="middle">Reports</text>
+<rect x="397" y="550" width="165" height="110" rx="16" fill="#ffffff" stroke="#D9E1E7" stroke-width="3"/>
+<circle cx="532" cy="568" r="5" fill="#2E7D5B"/><circle cx="546" cy="568" r="5" fill="#B9D8C9"/>
+<g transform="translate(479.5 592)" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 -16H24V16H-24Z M-24 -14L0 4L24 -14"/></g>
+<text x="479.5" y="645" font-size="30" font-weight="700" fill="#0F1720" text-anchor="middle">Emails</text>
+<rect x="576" y="550" width="165" height="110" rx="16" fill="#ffffff" stroke="#D9E1E7" stroke-width="3"/>
+<circle cx="711" cy="568" r="5" fill="#2E7D5B"/><circle cx="725" cy="568" r="5" fill="#B9D8C9"/>
+<g transform="translate(658.5 592)" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 -17H-7L-1 -10H24V18H-24Z"/></g>
+<text x="658.5" y="645" font-size="30" font-weight="700" fill="#0F1720" text-anchor="middle">Records</text>
+<path d="M662 214C722 250 744 350 718 466" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M590 726C440 778 120 772 38 694C8 652 10 462 84 394" fill="none" stroke="#2F8C7E" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="574" y="672" width="96" height="70" rx="8" fill="#ffffff" stroke="#0F1720" stroke-width="3"/>
+<path d="M574 694H670M622 672V742" fill="none" stroke="#0F1720" stroke-width="3"/>
+<circle cx="666" cy="674" r="30" fill="#2E7D5B" stroke="#C98A1B" stroke-width="5"/>
+<path d="M652 674l10 10 19-20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="540" y="714" font-size="32" font-weight="700" fill="#2E7D5B" text-anchor="end">Approved by a person</text>
+</svg>

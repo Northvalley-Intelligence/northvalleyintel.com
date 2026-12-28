@@ -115,6 +115,13 @@ export const howWeWork = {
   ],
 };
 
+/** The homepage picture. Sources: docs/pictures/home-people*.svg. */
+export const homePicture = {
+  src: "/home-people.webp",
+  smallSrc: "/home-people-small.webp",
+  alt: "Ferosh Jacob, founder of Northvalley Intelligence, between a client's request and four AI agents working on code, reports, emails and records. A green check marks his approval before the work is delivered.",
+};
+
 /**
  * The four services, worded the same way here, on the service-area pages, and
  * on the Google Business Profile. Google matches a query against a listed
