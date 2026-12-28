@@ -12,12 +12,12 @@ type Message = {
 const initialMessages: Message[] = [
   {
     role: "assistant",
-    content: "Where should we start: getting found, converting leads, or cleaning up the work after someone reaches out?",
+    content: "What do you need built, or what is not working today?",
   },
 ];
 
 const examples = [
-  "We are not getting enough leads",
+  "We type the same data into two systems",
   "Visitors are not turning into customers",
   "Follow-up and scheduling are messy",
 ];

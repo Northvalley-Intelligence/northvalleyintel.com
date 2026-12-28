@@ -2,8 +2,7 @@
   <rect width="1200" height="630" fill="#F7F6F0"/>
   <rect x="76" y="76" width="1048" height="478" rx="26" fill="#0F1720"/>
   <rect x="122" y="124" width="118" height="118" rx="20" fill="#F7F6F0"/>
-  <path d="M150 211V155H163L205 189.8V155H218V211H205L163 176.2V211H150Z" fill="#0F1720"/>
-  <path d="M150 211L218 155" stroke="#2F8C7E" stroke-width="6" stroke-linecap="round"/>
+  <image href="../../public/northvalley-logo.png" x="129" y="131" width="104" height="104"/>
   <text x="122" y="330" fill="#F7F6F0" font-family="Liberation Sans, Arial, sans-serif" font-size="74" font-weight="800">Northvalley Intelligence</text>
   <text x="122" y="386" fill="#CAD6DD" font-family="Liberation Sans, Arial, sans-serif" font-size="32">Custom software for local businesses</text>
   <text x="122" y="428" fill="#CAD6DD" font-family="Liberation Sans, Arial, sans-serif" font-size="32">and government.</text>
