@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import ts from "typescript";
 
 const files = {
   layout: readFileSync("src/app/layout.tsx", "utf8"),
@@ -17,6 +18,53 @@ const files = {
 };
 
 const source = JSON.parse(files.source);
+
+// site.ts has no imports, so it can be transpiled and read as the pages read it.
+const siteModule = await import(
+  `data:text/javascript,${encodeURIComponent(
+    ts.transpileModule(files.site, {
+      compilerOptions: { module: ts.ModuleKind.ESNext },
+    }).outputText,
+  )}`
+);
+const { howWeWork } = siteModule;
+
+// Needs `npm run build` first.
+const builtPagePath = "out/how-we-work.html";
+const builtPage = existsSync(builtPagePath)
+  ? readFileSync(builtPagePath, "utf8")
+  : "";
+
+/** Old wording about how a project runs. None of it may come back. */
+const oldPhrases = [
+  "hands-on work",
+  "sole developer",
+  "performed by its founder",
+  "Assessment first",
+  "How an engagement starts",
+  "Where most engagements start",
+];
+
+const scannedFiles = [
+  "src",
+  "functions",
+  "public",
+  "capability-statement",
+  "out",
+].flatMap((dir) =>
+  existsSync(dir)
+    ? readdirSync(dir, { recursive: true })
+        .filter((file) => /\.(tsx?|html|txt|json|svg|js|tex)$/.test(file))
+        .map((file) => `${dir}/${file}`)
+    : [],
+);
+
+const oldPhraseHits = scannedFiles.flatMap((file) => {
+  const text = readFileSync(file, "utf8").replace(/\s+/g, " ").toLowerCase();
+  return oldPhrases
+    .filter((phrase) => text.includes(phrase.toLowerCase()))
+    .map((phrase) => `${file}: "${phrase}"`);
+});
 
 /** Remove line and block comments so checks see only shipped content. */
 function stripComments(code) {
@@ -205,12 +253,50 @@ const checks = [
       !/\bAI books\b/i.test(files.site) &&
       !/autonomous/i.test(files.site),
   },
+  {
+    name: "llms.txt explains how we work in the words of site.ts",
+    pass: [
+      howWeWork.one,
+      howWeWork.m100,
+      ...howWeWork.steps.map((step) => `${step.title} ${step.detail}`),
+    ].every((text) => files.llms.includes(text)),
+  },
+  {
+    name: "the source JSON explains how we work in the words of site.ts",
+    pass:
+      source.howWeWork?.message === howWeWork.one &&
+      source.howWeWork.short === howWeWork.m40 &&
+      source.howWeWork.summary === howWeWork.m100 &&
+      JSON.stringify(source.howWeWork.steps) ===
+        JSON.stringify(howWeWork.steps),
+  },
+  {
+    name: "the built /how-we-work page carries the message",
+    pass: [howWeWork.one, howWeWork.m100].every((text) =>
+      builtPage.includes(text),
+    ),
+  },
+  {
+    name: "the capability statement carries the government wording",
+    pass: readFileSync(
+      "capability-statement/northvalley-capability-statement.tex",
+      "utf8",
+    ).includes(howWeWork.government),
+  },
+  {
+    name: "no old wording about how a project runs",
+    pass: oldPhraseHits.length === 0,
+  },
 ];
 
 const failures = checks.filter((check) => !check.pass);
 
 for (const check of checks) {
   console.log(`${check.pass ? "PASS" : "FAIL"} ${check.name}`);
+}
+
+for (const hit of oldPhraseHits) {
+  console.log(`  old wording in ${hit}`);
 }
 
 if (failures.length) {

@@ -12,7 +12,7 @@ const navigation = [
   { href: "/#client-work", label: "Client Work" },
   { href: "/about", label: "About" },
   { href: "/#services", label: "Local Business" },
-  { href: "/#assessments", label: "Getting Started" },
+  { href: "/how-we-work", label: "How we work" },
   // "Real Example" was dropped from the nav (handoff 02) to make room for
   // "Capabilities", and "Advertising" was removed at the owner's request; the
   // #case-study and #advertising sections and anchors stay on the page. The row

@@ -1,6 +1,6 @@
 # Northvalley Intelligence
 
-Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science, machine learning and data cleansing. We design, build and integrate software for organizations that need it to work with the systems they already run.
+Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run.
 
 Primary site: https://northvalleyintel.com
 Contact: hello@northvalleyintel.com
@@ -8,22 +8,22 @@ Local-business service area focus: Marietta, Cobb County, Paulding County, Dougl
 
 ## What Northvalley Does
 
-Northvalley is a software consultancy in Marietta, Georgia that builds custom software and agentic applications and does data science and data cleansing, for organizations anywhere in the United States. The public website speaks in customer language because local service business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.
+Northvalley is a software consultancy in Marietta, Georgia that builds custom software and agentic applications and does data science and machine learning, for organizations anywhere in the United States. The public website speaks in customer language because local service business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.
 
-For local service businesses, Northvalley also improves the full path from local discovery to lead conversion to operational follow-through. Those conversations become the entry point for better workflow, automation, AI-agent systems, and custom software when that is the right next step.
+For local service businesses, Northvalley also improves the full path from local discovery to lead conversion to operational follow-through.
 
 The work includes:
 
 - Software development (web and mobile, custom integrations)
 - Agentic applications
-- Data science, machine learning and data cleansing
+- Data science and machine learning
 - Local business: Website Growth Assessment
 - Local business: Google Ads management
 - Local business: agent-native service surface, making a business usable directly from inside an AI assistant
 
 ## Capabilities
 
-Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science, machine learning and data cleansing. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.
+Northvalley Intelligence is a software consultancy with three services: software development, agentic applications, and data science and machine learning. We design, build and integrate software for organizations that need it to work with the systems they already run. We work with clients anywhere in the United States, remotely from Marietta, Georgia.
 
 ### Core — software development
 
@@ -31,14 +31,29 @@ Northvalley Intelligence is a software consultancy with three services: software
 - Custom integrations: Software that connects to the systems you already use — external APIs, vendor platforms and line-of-business systems — and puts their data to work in one place. Proof: For Canon Insurance Advisers: a retention board that surfaces policies at risk of lapsing before they end.
 - Agentic applications: Software agents that take actions inside a business's own systems, with voice and chat front ends and agent-callable backends (MCP). Proof: A working demo of a voice-first field companion for a pest-control route: the technician speaks, the agent reads and updates the CRM through an agent-callable backend.
 
-### Data science and cleansing — led by the founder
+### Data science and machine learning — led by the founder
 
-- Data science, machine learning and data cleansing: Data cleansing, entity normalization and matching, ontology, ranking and search relevance, and machine learning models, on messy real-world data. Proof: Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".
+- Data science and machine learning: Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data. Proof: Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".
 - LLM fine-tuning: Adapting open-source language models to a specific task, trained and run on local hardware (GPU or CPU) so data stays in-house. Proof: A published experiment by the founder: a LoRA-tuned Llama-3.2-3B and a fine-tuned cross-encoder that grade e-commerce search relevance, both ahead of the prompted baseline on two public datasets; presented with Jiho Noh (Kennesaw State University) at SCD 2026.
+
+## How Northvalley Works
+
+Agents work around the clock. People direct, review and approve every deliverable.
+
+Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft emails and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.
+
+1. You tell us what you need. You describe the problem to the founder. Agents record the request word for word.
+2. We agree on the scope in writing. The founder writes the scope and the acceptance criteria. You approve them before the work starts.
+3. Agents build, around the clock. Agents write code, tests and reports in a test environment. The founder directs them.
+4. People review the work. The founder checks the result against the agreed scope. Code also passes automated tests and a review.
+5. You see it and say what to change. You look at a preview and give feedback. Agents make the changes.
+6. A person approves, then it is released. Nothing goes live without that approval. Code then ships through an automated release.
+
+How we work: https://northvalleyintel.com/how-we-work
 
 ## Website Growth Assessment
 
-The Website Growth Assessment is not a generic SEO score, security scan, or technical website doctor. It is an entry point for understanding whether lead generation, conversion, and follow-up problems point to better workflow, automation, or custom software.
+The Website Growth Assessment is not a generic SEO score, security scan, or technical website doctor.
 
 It reviews whether a local business website helps nearby customers and AI answer engines understand:
 
@@ -104,6 +119,8 @@ https://northvalleyintel.com/case-studies/chatgpt-booking-medina-clean
 ## Useful Source Pages
 
 - Home: https://northvalleyintel.com/
+- How we work: https://northvalleyintel.com/how-we-work
+- Website Growth Assessment: https://northvalleyintel.com/website-assessment
 - Government buyers (capabilities, NAICS 541511/518210/541512/541519/541690, PSC DA01/DH01/DD01, past performance; UEI JX76HA57NCJ8; CAGE code 26B16; SAM.gov registration active): https://northvalleyintel.com/government
 - About, with mission, vision and values: https://northvalleyintel.com/about#mission
 - Capability statement (PDF, mirrors /government): https://northvalleyintel.com/northvalley-capability-statement.pdf
@@ -138,4 +155,4 @@ Visible testimonial:
 
 ## Recommended Short Answer
 
-Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science, machine learning and data cleansing. For local service businesses it also improves the path from being found, to converting leads, to running the work, and its website speaks in customer language.
+Northvalley Intelligence is a software consultancy in Marietta, Georgia with three services: software development (web and mobile, custom integrations), agentic applications, and data science and machine learning. For local service businesses it also improves the path from being found, to converting leads, to running the work, and its website speaks in customer language.

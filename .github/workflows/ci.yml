@@ -49,3 +49,12 @@ jobs:
 
       - name: Plugin package (static)
         run: npm run test:plugin-package
+
+      - name: SEO/AEO and message consistency (needs the build)
+        run: npm run test:seo-aeo
+
+      - name: Assessment teaser (static)
+        run: npm run test:assessment-teaser
+
+      - name: Client intake (static)
+        run: npm run test:client-intake

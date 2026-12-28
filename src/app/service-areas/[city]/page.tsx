@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ButtonLink } from "@/components/ui/button";
-import { coreServices, serviceAreas, siteConfig } from "@/lib/site";
+import { coreServices, howWeWork, serviceAreas, siteConfig } from "@/lib/site";
 
 type Params = { city: string };
 
@@ -76,7 +76,7 @@ export default async function ServiceAreaPage({
     telephone: siteConfig.telephone,
     email: siteConfig.email,
     logo: `${siteConfig.url}/northvalley-logo.png`,
-    image: `${siteConfig.url}/assessment-flow.webp`,
+    image: `${siteConfig.url}${howWeWork.image.src}`,
     sameAs: [
       "https://feroshjacob.github.io/posts/",
       siteConfig.mapsUrl,
@@ -149,17 +149,15 @@ export default async function ServiceAreaPage({
             </p>
             <p className="mt-4 text-lg leading-8 text-[#42505d]">
               {area.note} Work happens remotely and in person as it suits the
-              business, and every engagement starts with a conversation with the
-              owner of the firm rather than an account manager.
+              business, and the founder directs every engagement and approves
+              every deliverable.
             </p>
             <p className="mt-4 text-lg leading-8 text-[#42505d]">
               There is no {area.city}-specific product. The four services below
-              are shaped around how each business actually operates. The free
-              one-page teaser of the website growth assessment is what tells us
-              which one is worth doing first.
+              are shaped around how each business actually operates.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ButtonLink href="/#website-assessment">
+              <ButtonLink href="/website-assessment">
                 Request the free teaser
               </ButtonLink>
               <a
@@ -198,7 +196,7 @@ export default async function ServiceAreaPage({
               <Link className="font-bold text-north-teal" href="/#client-work">
                 home page
               </Link>
-              , and who does the work is on the{" "}
+              , and who directs the work is on the{" "}
               <Link className="font-bold text-north-teal" href="/about">
                 about page
               </Link>

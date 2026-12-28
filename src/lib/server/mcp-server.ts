@@ -29,7 +29,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
-import { featuredOffering, featuredService, services, siteConfig } from "../site";
+import {
+  featuredOffering,
+  featuredService,
+  howWeWork,
+  services,
+  siteConfig,
+} from "../site";
 import { runAbuseGate } from "./mcp-abuse";
 import { sendNotificationEmail, type ServerEnv } from "./notify";
 
@@ -87,6 +93,7 @@ export function buildMcpServer(
             {
               company: siteConfig.legalName,
               positioning: siteConfig.positioning,
+              howWeWork: howWeWork.m40,
               agentNativeServiceDelivery: {
                 title: featuredService.title,
                 summary:

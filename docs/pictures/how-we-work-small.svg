@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1100" viewBox="0 0 780 1100" font-family="Inter, Liberation Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#177b70"/></marker></defs>
+<rect width="780" height="1100" fill="#f7f6f0"/>
+<rect x="20" y="30" width="360" height="230" rx="24" fill="#ffffff" stroke="#d9e1e7" stroke-width="3"/>
+<text x="200" y="102" font-size="52" font-weight="800" fill="#14202a" text-anchor="middle">Client</text>
+<text x="200" y="165" font-size="38" font-weight="400" fill="#5f6d7a" text-anchor="middle">direction and</text>
+<text x="200" y="213" font-size="38" font-weight="400" fill="#5f6d7a" text-anchor="middle">feedback</text>
+<rect x="400" y="30" width="360" height="230" rx="24" fill="#ffffff" stroke="#d9e1e7" stroke-width="3"/>
+<text x="580" y="102" font-size="52" font-weight="800" fill="#14202a" text-anchor="middle">Founder</text>
+<text x="580" y="165" font-size="38" font-weight="400" fill="#5f6d7a" text-anchor="middle">directs, reviews,</text>
+<text x="580" y="213" font-size="38" font-weight="400" fill="#5f6d7a" text-anchor="middle">approves</text>
+<line x1="225" y1="280" x2="260" y2="325" stroke="#177b70" stroke-width="8" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="555" y1="280" x2="520" y2="325" stroke="#177b70" stroke-width="8" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M 461.1 304.5 A 208 208 0 1 1 318.9 304.5" fill="none" stroke="#177b70" stroke-width="10" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="390" cy="500" r="178" fill="#14202a"/>
+<text x="390" y="466" font-size="66" font-weight="800" fill="#ffffff" text-anchor="middle">Agents</text>
+<text x="390" y="528" font-size="38" font-weight="400" fill="#9fdcd0" text-anchor="middle">code, reports,</text>
+<text x="390" y="576" font-size="38" font-weight="400" fill="#9fdcd0" text-anchor="middle">email, records</text>
+<line x1="390" y1="724" x2="390" y2="762" stroke="#177b70" stroke-width="8" marker-end="url(#a)"/>
+<rect x="90" y="784" width="600" height="130" rx="24" fill="#ffffff" stroke="#177b70" stroke-width="8"/>
+<circle cx="165" cy="849" r="34" fill="#4f7f45"/><path d="M149 850l11 12 22-24" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="425" y="866" font-size="47" font-weight="800" fill="#14202a" text-anchor="middle">A person approves</text>
+<line x1="390" y1="928" x2="390" y2="958" stroke="#177b70" stroke-width="8" marker-end="url(#a)"/>
+<rect x="90" y="978" width="600" height="104" rx="24" fill="#ffffff" stroke="#d9e1e7" stroke-width="3"/>
+<text x="390" y="1047" font-size="47" font-weight="800" fill="#14202a" text-anchor="middle">Client and public</text>
+</svg>

@@ -125,7 +125,7 @@ export async function onRequestPost({ request, env, waitUntil }: FunctionContext
       calendarInvite,
       reply:
         calendarInvite === "created"
-          ? "Thanks. We created a calendar invite for the assessment conversation."
+          ? "Thanks. We created a calendar invite for the first conversation."
           : deterministic.reply,
     };
     queueChatFollowUps(waitUntil, env, chatRequest, result, intent, ipHash);
@@ -157,7 +157,7 @@ export async function onRequestPost({ request, env, waitUntil }: FunctionContext
       const parsed = parseOpenAiChatResponse(await response.json());
       const reply =
         calendarInvite === "created"
-          ? "Thanks. We created a calendar invite for the assessment conversation."
+          ? "Thanks. We created a calendar invite for the first conversation."
           : sanitizeWorkflowReply(chatRequest.message, parsed.content);
 
       const result = {
@@ -184,7 +184,7 @@ export async function onRequestPost({ request, env, waitUntil }: FunctionContext
     calendarInvite,
     reply:
       calendarInvite === "created"
-        ? "Thanks. We created a calendar invite for the assessment conversation."
+        ? "Thanks. We created a calendar invite for the first conversation."
         : deterministic.reply,
   };
   queueChatFollowUps(waitUntil, env, chatRequest, result, intent, ipHash);

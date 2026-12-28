@@ -199,7 +199,7 @@ export function EngagementChatMockup() {
                 Workflow assistant
               </p>
               <p className="text-xs font-semibold text-north-muted">
-                Chat first, then schedule
+                A person reads every chat
               </p>
             </div>
           </div>
@@ -299,7 +299,7 @@ export function EngagementChatMockup() {
               className="text-north-teal"
               size={17}
             />
-            Next step: offer Eastern-time assessment windows
+            Next step: a first conversation, Eastern time
           </span>
         </div>
       </div>

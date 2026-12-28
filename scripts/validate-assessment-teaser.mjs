@@ -4,12 +4,12 @@ const files = {
   api: readFileSync("functions/api/website-assessment-teaser.ts", "utf8"),
   form: readFileSync("src/components/website-assessment-teaser-form.tsx", "utf8"),
   pdf: readFileSync("src/lib/assessment-teaser.ts", "utf8"),
-  page: readFileSync("src/app/page.tsx", "utf8"),
+  page: readFileSync("src/app/website-assessment/page.tsx", "utf8"),
 };
 
 const checks = [
   {
-    name: "homepage mounts assessment teaser form",
+    name: "the assessment page mounts the teaser form",
     pass: files.page.includes("<WebsiteAssessmentTeaserForm />"),
   },
   {

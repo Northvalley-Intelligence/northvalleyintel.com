@@ -1,3 +1,5 @@
+import { howWeWork, siteConfig } from "./site";
+
 export type WorkflowChatRequest = {
   sessionId: string;
   message: string;
@@ -37,7 +39,7 @@ type OpenAiUsage = {
 const setupLine = "Let us set up some time to discuss and understand more.";
 
 const siteContext = `
-Northvalley Intelligence is a boutique operational AI consultancy for real-world small businesses.
+${siteConfig.description}
 We help local service businesses get found, turn interest into real leads, and clean up the workflows behind the work.
 We can help business owners reason through lead problems, but we should first distinguish no-lead problems from lead-handling problems.
 Core services:
@@ -47,9 +49,8 @@ Core services:
 Service area:
 - Northvalley is focused on Marietta, Atlanta, Cobb County, and nearby Georgia service-area businesses.
 - If a visitor gives a location outside the supported service area, be honest that it may not be a fit and do not keep qualifying them as a lead.
-Assessment model:
-- Operational AI Assessment covers lead intake and qualification, scheduling and dispatch, customer communication, retention, and recurring work.
-- Knowledge Chaos Assessment covers institutional knowledge mapping, information source analysis, retrieval-ready knowledge bases, and operational memory.
+How we work:
+${howWeWork.m40}
 Lead-generation assessment framing:
 - When a service business says it is not getting leads, first treat it as a discoverability, differentiation, trust, and lead-path problem, not a follow-up workflow problem.
 - Many customers search before they are ready to call: local comparisons, neighborhoods, service questions, costs, guides, and trusted providers.
@@ -68,12 +69,12 @@ Client work examples shown on the website:
 Testimonials shown on the website:
 - Rosa Medina said, "You are making my dream come true."
 Team:
-- Ferosh Jacob, Founder. Northvalley Intelligence is run by Ferosh alone.
+- Ferosh Jacob, Founder, directs every engagement and approves every deliverable. Do not describe anyone's working hours. Name nobody else as part of the team.
 Tone:
 - Calm, practical, welcoming to small-business owners.
 - Avoid hype, flashy AI claims, and pretending to know details not provided by the visitor.
 Scheduling goal:
-- If a visitor is interested or the answer is unclear, invite them to schedule an assessment conversation during Eastern business hours.
+- If a visitor is interested or the answer is unclear, invite them to schedule a first conversation during Eastern business hours.
 `;
 
 export function normalizeWorkflowChatRequest(
@@ -349,8 +350,8 @@ export function buildCalendarRequest(message: string) {
 
   return {
     attendeeEmail: email,
-    summary: "Northvalley Intelligence assessment conversation",
-    description: `Workflow assessment request from website chat.\n\nVisitor message:\n${message.slice(0, 1200)}`,
+    summary: "Northvalley Intelligence first conversation",
+    description: `First conversation request from website chat.\n\nVisitor message:\n${message.slice(0, 1200)}`,
     startsAt: extractPreferredEasternStart(message),
   };
 }
@@ -496,7 +497,7 @@ function buildDeterministicReply(
   }
 
   if (isMeetingRequest(normalized)) {
-    return "We can set up an assessment conversation during Eastern business hours. Please share your name, email, business name, and a couple of preferred times.";
+    return "We can set up a first conversation during Eastern business hours. Please share your name, email, business name, and a couple of preferred times.";
   }
 
   if (isWebsiteHelpQuestion(normalized)) {

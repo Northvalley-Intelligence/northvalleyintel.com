@@ -98,8 +98,11 @@ export default function GovernmentPage() {
               ))}
             </div>
             <h3 className="mt-10 text-xl font-extrabold text-north-ink">
-              How an engagement runs
+              How we deliver
             </h3>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-north-muted">
+              {governmentPage.delivery}
+            </p>
             <ol className="mt-4 grid gap-3 md:grid-cols-2">
               {governmentPage.process.map((step, index) => (
                 <li

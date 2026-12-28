@@ -37,7 +37,7 @@ Prioritize:
 - Keep components modular.
 - Prefer server components unless interactivity is required.
 - Optimize for readability.
-- Keep content grounded in the assessment-first consulting model.
+- Keep content grounded in How we work (`howWeWork` in src/lib/site.ts).
 - Use semantic HTML before custom ARIA.
 - Keep Lighthouse, accessibility, and SEO considerations in scope.
 - Avoid adding dependencies unless they reduce real implementation complexity.

@@ -6,8 +6,6 @@ import {
   Cpu,
   ClipboardList,
   ExternalLink,
-  FileCheck2,
-  Globe2,
   MapPinned,
   MousePointerClick,
   Phone,
@@ -20,10 +18,10 @@ import Link from "next/link";
 
 import { ContactEmailLink } from "@/components/contact-email";
 import { EngagementChatMockup } from "@/components/engagement-chat-mockup";
+import { HowWeWorkPicture } from "@/components/how-we-work-picture";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ButtonLink } from "@/components/ui/button";
-import { WebsiteAssessmentTeaserForm } from "@/components/website-assessment-teaser-form";
 import { medinaCleanCaseStudy } from "@/lib/case-studies";
 import { chatgptBookingDemo } from "@/lib/chatgpt-booking-demo";
 import {
@@ -40,6 +38,7 @@ import {
   featuredOffering,
   featuredService,
   findabilityExtras,
+  howWeWork,
   industries,
   services,
   siteConfig,
@@ -55,7 +54,7 @@ export const metadata: Metadata = {
       "Northvalley Intelligence | Software Consultant & AI Consultant — Marietta, GA",
   },
   description:
-    "Northvalley Intelligence is a software consultant in Marietta, Georgia: web applications, mobile apps, system integrations, and agentic applications, with specialist depth in data science, machine learning and search, and hands-on LLM fine-tuning. Also an AI consultant for local service businesses, with local work focused on Cobb, Paulding, and Douglas counties.",
+    "Northvalley Intelligence is a software consultant in Marietta, Georgia: web applications, mobile apps, system integrations, and agentic applications, with specialist depth in data science, machine learning and search, and LLM fine-tuning. Also an AI consultant for local service businesses, with local work focused on Cobb, Paulding, and Douglas counties.",
 };
 
 const capabilityIcons = {
@@ -77,7 +76,7 @@ const jsonLd = {
   telephone: siteConfig.telephone,
   foundingDate: "2026-06",
   logo: `${siteConfig.url}/northvalley-logo.png`,
-  image: `${siteConfig.url}/assessment-flow.webp`,
+  image: `${siteConfig.url}${howWeWork.image.src}`,
   // The Google Business Profile. sameAs plus hasMap is the machine-readable
   // half of the site-to-listing connection the 2026-09-07 evaluation reported
   // as missing; the visible footer link is the other half.
@@ -140,7 +139,7 @@ const jsonLd = {
   })),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Assessment-led implementation examples",
+    name: "Client work examples",
     itemListElement: [
       {
         "@type": "Offer",
@@ -155,7 +154,7 @@ const jsonLd = {
         itemOffered: {
           "@type": "Service",
           name: "Local website growth teaser report",
-          url: `${siteConfig.url}/#website-assessment`,
+          url: `${siteConfig.url}/website-assessment`,
         },
       },
     ],
@@ -261,25 +260,23 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="border-b border-north-line bg-north-ink">
-          <div className="mx-auto max-w-[1600px]">
-            {/*
-              This is the LCP element on mobile. It was a 1.9 MB PNG served
-              unoptimized (next/image is unoptimized under output: export),
-              which measured a 13.9 s LCP and held mobile PageSpeed at 71.
-              Re-encoded to WebP at the same display size and marked priority
-              so it is preloaded rather than discovered late.
-            */}
-            <Image
-              src="/assessment-flow.webp"
-              alt="A Northvalley assessment flow showing Understand, Qualify, and Schedule."
-              width={1536}
-              height={1024}
-              priority
-              fetchPriority="high"
-              sizes="100vw"
-              className="w-full object-cover"
-            />
+        <section className="border-b border-north-line px-5 py-8 md:px-10 md:py-10">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-black leading-tight text-north-ink">
+                {howWeWork.one}
+              </p>
+              <p className="mt-4 text-lg leading-8 text-[#42505d]">
+                {howWeWork.promise}
+              </p>
+              <ButtonLink
+                className="mt-6 w-full sm:w-auto"
+                href={howWeWork.path}
+              >
+                See how we work
+              </ButtonLink>
+            </div>
+            <HowWeWorkPicture priority />
           </div>
         </section>
 
@@ -308,8 +305,8 @@ export default function Home() {
                 <ButtonLink href="#workflow-chat">
                   Share what is not working
                 </ButtonLink>
-                <ButtonLink href="#assessments" variant="secondary">
-                  See how we start
+                <ButtonLink href="#how-we-work" variant="secondary">
+                  See how we work
                 </ButtonLink>
               </div>
             </div>
@@ -693,14 +690,14 @@ export default function Home() {
           aria-label="Workflow divider"
           className="bg-white px-5 py-10 md:px-10 lg:px-18"
         >
-          <div className="mx-auto flex max-w-5xl items-center gap-5">
+          <div className="mx-auto flex max-w-5xl items-center gap-3 sm:gap-5">
             <div className="h-px flex-1 bg-north-line" />
-            <div className="flex items-center gap-3 text-sm font-extrabold uppercase text-north-teal">
+            <div className="flex items-center gap-2 text-sm font-extrabold uppercase text-north-teal sm:gap-3">
               <span className="h-2.5 w-2.5 rounded-full bg-north-teal" />
               Find
-              <span className="h-px w-10 bg-north-line" />
+              <span className="h-px w-4 bg-north-line sm:w-10" />
               Convert
-              <span className="h-px w-10 bg-north-line" />
+              <span className="h-px w-4 bg-north-line sm:w-10" />
               Simplify
               <span className="h-2.5 w-2.5 rounded-full bg-north-amber" />
             </div>
@@ -781,11 +778,14 @@ export default function Home() {
               })}
             </div>
 
-            <div className="mt-14 rounded-lg border border-north-line bg-white p-7 md:p-9">
+            <div
+              id="website-assessment"
+              className="mt-14 scroll-mt-52 rounded-lg border border-north-line bg-white p-7 md:scroll-mt-40 md:p-9 lg:scroll-mt-28"
+            >
               <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
                 <div>
-                  <p className="text-xs font-black uppercase text-north-amber">
-                    Where most engagements start
+                  <p className="text-xs font-black uppercase text-north-amber-dark">
+                    For local businesses
                   </p>
                   <h3 className="mt-2 text-3xl font-extrabold">
                     {featuredOffering.title}
@@ -873,109 +873,42 @@ export default function Home() {
         </section>
 
         <section
-          id="assessments"
-          className="bg-[#eef2f3] px-5 py-20 md:px-10 md:py-28 lg:px-18"
+          id="how-we-work"
+          className="scroll-mt-52 bg-[#eef2f3] px-5 py-20 md:scroll-mt-40 md:px-10 md:py-28 lg:scroll-mt-24 lg:px-18"
         >
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
               <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
-                Getting Started
+                {howWeWork.title}
               </p>
               <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
-                How an engagement starts.
+                {howWeWork.one}
               </h2>
               <p className="mt-5 text-lg leading-8 text-north-muted">
-                Every engagement starts with a conversation with the founder,
-                then a written scope with acceptance criteria. For a local
-                service business, the Website Growth Assessment below is the
-                usual first step.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/intake">Start the conversation</ButtonLink>
-                <ButtonLink href="#website-assessment" variant="secondary">
-                  Request the free teaser
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="website-assessment"
-          className="border-y border-north-line bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
-        >
-          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.94fr_1.06fr] lg:items-start">
-            <div>
-              <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
-                {featuredOffering.title}
-              </p>
-              <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
-                See whether your website is helping local customers choose you.
-              </h2>
-              <p className="mt-5 text-lg leading-8 text-north-muted">
-                This is not a generic SEO score, security scan, or technical
-                website doctor. We look at the public signals that matter when a
-                nearby customer is deciding who to call, trust, or ask for a
-                quote.
-              </p>
-              <p className="mt-4 text-base leading-7 text-north-muted">
-                The teaser report gives a short read on local visibility, trust,
-                AI-answer readiness, and the path from interest to lead. The
-                complete paid assessment includes the evidence trail, page-level
-                findings, scoring logic, and a prioritized fix plan.
-              </p>
-
-              <div className="mt-8 grid gap-5 sm:grid-cols-3">
-                {[
-                  {
-                    label: "Local demand",
-                    detail: "Focused on Cobb, Paulding, and Douglas counties.",
-                    icon: MapPinned,
-                  },
-                  {
-                    label: "AI discovery",
-                    detail:
-                      "Checks whether public pages are clear enough for answer engines.",
-                    icon: Globe2,
-                  },
-                  {
-                    label: "Lead path",
-                    detail:
-                      "Looks for trust proof, calls to action, and contact friction.",
-                    icon: FileCheck2,
-                  },
-                ].map((item) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <article
-                      key={item.label}
-                      className="border-t border-north-line pt-5"
-                    >
-                      <Icon
-                        aria-hidden="true"
-                        className="text-north-teal"
-                        size={24}
-                      />
-                      <h3 className="mt-4 text-lg font-extrabold">
-                        {item.label}
-                      </h3>
-                      <p className="mt-2 text-sm leading-6 text-north-muted">
-                        {item.detail}
-                      </p>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <WebsiteAssessmentTeaserForm />
-              <p className="mt-4 text-sm leading-6 text-north-muted">
-                We email the one-page teaser instead of showing the full report
-                in the browser. Public website pages only.
+                {howWeWork.m40}
               </p>
             </div>
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {howWeWork.steps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="flex items-center gap-3 rounded-lg border border-north-line bg-white p-5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-north-ink text-sm font-black text-white"
+                  >
+                    {index + 1}
+                  </span>
+                  <span className="text-base font-extrabold leading-6 text-north-ink">
+                    {step.title}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <ButtonLink className="mt-8 w-full sm:w-auto" href={howWeWork.path}>
+              See how a project runs
+            </ButtonLink>
           </div>
         </section>
 
@@ -1033,11 +966,10 @@ export default function Home() {
                 </Link>
               </p>
               <h2 className="text-[clamp(2rem,4vw,3.2rem)] font-black leading-tight tracking-normal">
-                Start with an assessment conversation.
+                Tell us what you need.
               </h2>
               <p className="mt-3 text-lg leading-8 text-north-muted">
-                For operational businesses ready to modernize workflows and
-                knowledge systems with practical AI.
+                A person answers.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-lg font-bold">
                 {/*
