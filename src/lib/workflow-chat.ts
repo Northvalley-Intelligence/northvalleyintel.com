@@ -41,11 +41,9 @@ export function buildChatSystemPrompt() {
   ]
     .flatMap((name) => clientWork.filter((entry) => entry.name === name))
     .map((entry) => `- ${entry.name}: ${entry.outcome}`);
-  const past = governmentPage.pastPerformance.map((entry) =>
-    [
-      entry.name,
-      ...entry.lines.filter((line) => /^(Period|Result):/.test(line)),
-    ].join(". "),
+  const past = governmentPage.pastPerformance.map(
+    (entry) =>
+      `${entry.name}. ${entry.lines.filter((line) => /^(Period|Result):/.test(line)).join(" ")}`,
   );
   // Nothing about anyone's working hours reaches the model.
   const credentials = owner.credentials.join("; ").replaceAll("Part-time ", "");
