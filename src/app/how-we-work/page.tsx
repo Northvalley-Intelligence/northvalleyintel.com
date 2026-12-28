@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { HowWeWorkPicture } from "@/components/how-we-work-picture";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ButtonLink } from "@/components/ui/button";
@@ -54,6 +55,9 @@ export default function HowWeWorkPage() {
             <p className="mt-5 text-lg leading-8 text-[#42505d]">
               {howWeWork.m100}
             </p>
+            <div className="mt-10">
+              <HowWeWorkPicture />
+            </div>
           </div>
         </section>
 

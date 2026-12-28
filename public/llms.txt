@@ -40,14 +40,14 @@ Northvalley Intelligence is a software consultancy with three services: software
 
 Agents work around the clock. People direct, review and approve every deliverable.
 
-Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft mail and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.
+Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft emails and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.
 
-1. You tell us what you need. Client: describes the problem. People: the founder joins the conversation. Agents: record the request word for word.
-2. We agree the scope in writing. People: the founder writes the scope and acceptance criteria. Client: approves them.
-3. Agents build, around the clock. Agents: write code, tests and reports in a test environment. People: the founder directs.
-4. People review. People: the founder checks the result against the agreed scope; the code passes automated tests and a review.
-5. You see it and say what to change. Client: gives feedback on a preview. Agents: make the changes.
-6. A person approves, then it is released. People: approve. Code ships through an automated release.
+1. You tell us what you need. You describe the problem to the founder. Agents record the request word for word.
+2. We agree on the scope in writing. The founder writes the scope and the acceptance criteria. You approve them before the work starts.
+3. Agents build, around the clock. Agents write code, tests and reports in a test environment. The founder directs them.
+4. People review the work. The founder checks the result against the agreed scope. Code also passes automated tests and a review.
+5. You see it and say what to change. You look at a preview and give feedback. Agents make the changes.
+6. A person approves, then it is released. Nothing goes live without that approval. Code then ships through an automated release.
 
 How we work: https://northvalleyintel.com/how-we-work
 

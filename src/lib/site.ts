@@ -70,43 +70,47 @@ export const howWeWork = {
   path: "/how-we-work",
   title: "How we work",
   one: "Agents work around the clock. People direct, review and approve every deliverable.",
-  m40: "At Northvalley, AI agents work around the clock: they write code, prepare reports, draft mail and keep the records. People direct, review and approve. No deliverable goes to a client, and nothing is published, until a person says yes.",
-  m100: "Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft mail and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.",
+  m40: "At Northvalley, AI agents work around the clock: they write code, prepare reports, draft emails and keep the records. People direct, review and approve. No deliverable goes to a client, and nothing is published, until a person says yes.",
+  m100: "Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft emails and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.",
   government:
     "AI agents under human control. Agents draft code, tests, reports and records around the clock. The founder directs the work, reviews it, approves every deliverable, and is the single accountable point of contact. Code is released only after automated tests and a review, through an automated release. No deliverable goes to an agency, and nothing is published, without a person's approval.",
+  promise:
+    "No deliverable goes to a client, and nothing is published, until a person says yes.",
   image: {
     src: "/how-we-work.webp",
     smallSrc: "/how-we-work-small.webp",
-    alt: "How Northvalley works: AI agents in the centre work around the clock; the client and the founder direct and review; a person approves before anything goes out.",
+    alt: "How Northvalley works: AI agents in the center work around the clock; the client and the founder direct and review; a person approves before any deliverable goes out.",
   },
   steps: [
     {
       title: "You tell us what you need.",
       detail:
-        "Client: describes the problem. People: the founder joins the conversation. Agents: record the request word for word.",
+        "You describe the problem to the founder. Agents record the request word for word.",
     },
     {
-      title: "We agree the scope in writing.",
+      title: "We agree on the scope in writing.",
       detail:
-        "People: the founder writes the scope and acceptance criteria. Client: approves them.",
+        "The founder writes the scope and the acceptance criteria. You approve them before the work starts.",
     },
     {
       title: "Agents build, around the clock.",
       detail:
-        "Agents: write code, tests and reports in a test environment. People: the founder directs.",
+        "Agents write code, tests and reports in a test environment. The founder directs them.",
     },
     {
-      title: "People review.",
+      title: "People review the work.",
       detail:
-        "People: the founder checks the result against the agreed scope; the code passes automated tests and a review.",
+        "The founder checks the result against the agreed scope. Code also passes automated tests and a review.",
     },
     {
       title: "You see it and say what to change.",
-      detail: "Client: gives feedback on a preview. Agents: make the changes.",
+      detail:
+        "You look at a preview and give feedback. Agents make the changes.",
     },
     {
       title: "A person approves, then it is released.",
-      detail: "People: approve. Code ships through an automated release.",
+      detail:
+        "Nothing goes live without that approval. Code then ships through an automated release.",
     },
   ],
 };

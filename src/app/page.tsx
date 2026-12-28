@@ -18,6 +18,7 @@ import Link from "next/link";
 
 import { ContactEmailLink } from "@/components/contact-email";
 import { EngagementChatMockup } from "@/components/engagement-chat-mockup";
+import { HowWeWorkPicture } from "@/components/how-we-work-picture";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ButtonLink } from "@/components/ui/button";
@@ -259,34 +260,24 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="border-b border-north-line bg-north-ink">
-          <figure className="mx-auto max-w-[1600px]">
-            {/*
-              The largest first element, so it is loaded with high priority and
-              carries its size. Small screens get a taller drawing so that the
-              words in it stay readable. Sources: docs/pictures/.
-            */}
-            <picture>
-              <source
-                media="(max-width: 639px)"
-                srcSet={howWeWork.image.smallSrc}
-                width={780}
-                height={1100}
-              />
-              <img
-                src={howWeWork.image.src}
-                alt={howWeWork.image.alt}
-                width={1536}
-                height={1024}
-                fetchPriority="high"
-                loading="eager"
-                className="h-auto w-full"
-              />
-            </picture>
-            <figcaption className="border-t border-white/12 px-5 py-4 text-center text-base font-bold text-white md:text-lg">
-              {howWeWork.one}
-            </figcaption>
-          </figure>
+        <section className="border-b border-north-line px-5 py-8 md:px-10 md:py-10">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-[clamp(1.75rem,3.2vw,2.75rem)] font-black leading-tight text-north-ink">
+                {howWeWork.one}
+              </p>
+              <p className="mt-4 text-lg leading-8 text-[#42505d]">
+                {howWeWork.promise}
+              </p>
+              <ButtonLink
+                className="mt-6 w-full sm:w-auto"
+                href={howWeWork.path}
+              >
+                See how we work
+              </ButtonLink>
+            </div>
+            <HowWeWorkPicture priority />
+          </div>
         </section>
 
         <section
@@ -699,14 +690,14 @@ export default function Home() {
           aria-label="Workflow divider"
           className="bg-white px-5 py-10 md:px-10 lg:px-18"
         >
-          <div className="mx-auto flex max-w-5xl items-center gap-5">
+          <div className="mx-auto flex max-w-5xl items-center gap-3 sm:gap-5">
             <div className="h-px flex-1 bg-north-line" />
-            <div className="flex items-center gap-3 text-sm font-extrabold uppercase text-north-teal">
+            <div className="flex items-center gap-2 text-sm font-extrabold uppercase text-north-teal sm:gap-3">
               <span className="h-2.5 w-2.5 rounded-full bg-north-teal" />
               Find
-              <span className="h-px w-10 bg-north-line" />
+              <span className="h-px w-4 bg-north-line sm:w-10" />
               Convert
-              <span className="h-px w-10 bg-north-line" />
+              <span className="h-px w-4 bg-north-line sm:w-10" />
               Simplify
               <span className="h-2.5 w-2.5 rounded-full bg-north-amber" />
             </div>
@@ -789,7 +780,7 @@ export default function Home() {
 
             <div
               id="website-assessment"
-              className="mt-14 scroll-mt-40 rounded-lg border border-north-line bg-white p-7 md:scroll-mt-28 md:p-9"
+              className="mt-14 scroll-mt-52 rounded-lg border border-north-line bg-white p-7 md:scroll-mt-40 md:p-9 lg:scroll-mt-28"
             >
               <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
                 <div>
@@ -883,7 +874,7 @@ export default function Home() {
 
         <section
           id="how-we-work"
-          className="scroll-mt-24 bg-[#eef2f3] px-5 py-20 md:px-10 md:py-28 lg:px-18"
+          className="scroll-mt-52 bg-[#eef2f3] px-5 py-20 md:scroll-mt-40 md:px-10 md:py-28 lg:scroll-mt-24 lg:px-18"
         >
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
