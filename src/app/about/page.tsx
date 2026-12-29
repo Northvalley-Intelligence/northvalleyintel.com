@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { missionVisionValues, owner, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Northvalley Intelligence",
+  title: "About",
   description:
     "Who runs Northvalley Intelligence, the published credentials behind the work, where the business is based, and how we work.",
   alternates: { canonical: "/about" },

@@ -306,7 +306,7 @@ export default function Home() {
 
         <section
           id="workflow-chat"
-          className="scroll-mt-52 bg-[linear-gradient(180deg,#f8faf9,white)] px-5 py-16 md:scroll-mt-40 md:px-10 md:py-20 lg:scroll-mt-24 lg:px-18"
+          className="scroll-mt-20 bg-[linear-gradient(180deg,#f8faf9,white)] px-5 py-16 md:scroll-mt-40 md:px-10 md:py-20 lg:scroll-mt-24 lg:px-18"
         >
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
             <div className="max-w-3xl">
@@ -463,7 +463,7 @@ export default function Home() {
 
         <section
           id="services"
-          className="scroll-mt-52 md:scroll-mt-40 lg:scroll-mt-24 bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
+          className="scroll-mt-20 md:scroll-mt-40 lg:scroll-mt-24 bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
         >
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
@@ -509,7 +509,7 @@ export default function Home() {
                     <div className="grid h-12 w-12 place-items-center rounded-full bg-north-ink text-white">
                       <Icon aria-hidden="true" size={22} />
                     </div>
-                    <span className="mt-4 block text-sm font-black text-north-amber">
+                    <span className="mt-4 block text-sm font-black text-north-amber-dark">
                       {service.number}
                     </span>
                     <h3 className="mt-1 text-2xl font-extrabold">
@@ -607,7 +607,7 @@ export default function Home() {
               </div>
               <div className="grid gap-5">
                 <p className="text-base leading-7 text-[#dbe5eb]">
-                  An unedited {chatgptBookingDemo.durationLabel} recording:
+                  An unedited {chatgptBookingDemo.durationAdjective} recording:
                   service area, a $150 starting estimate from their own pricing
                   rules, a booking request marked pending review, and the same
                   request answered in Spanish.
@@ -672,7 +672,7 @@ export default function Home() {
 
         <section
           id="client-work"
-          className="scroll-mt-52 md:scroll-mt-40 lg:scroll-mt-24 border-y border-north-line bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
+          className="scroll-mt-20 md:scroll-mt-40 lg:scroll-mt-24 border-y border-north-line bg-[#f8faf9] px-5 py-20 md:px-10 md:py-28 lg:px-18"
         >
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
@@ -813,7 +813,7 @@ export default function Home() {
 
         <section
           id="how-we-work"
-          className="scroll-mt-52 bg-[#eef2f3] px-5 py-20 md:scroll-mt-40 md:px-10 md:py-28 lg:scroll-mt-24 lg:px-18"
+          className="scroll-mt-20 bg-[#eef2f3] px-5 py-20 md:scroll-mt-40 md:px-10 md:py-28 lg:scroll-mt-24 lg:px-18"
         >
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
@@ -857,17 +857,9 @@ export default function Home() {
         >
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
             <div>
-              <p className="mb-4 text-sm font-extrabold uppercase text-north-teal">
-                Plain Answers
-              </p>
               <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
-                Useful facts for owners, search engines, and AI assistants.
+                Plain answers.
               </h2>
-              <p className="mt-5 text-lg leading-8 text-north-muted">
-                We write the site so people and answer engines can understand
-                who we help, where we work, and what kind of problems we solve.
-                That is part of the work we help local businesses do too.
-              </p>
             </div>
             <div className="grid gap-6">
               {aeoAnswers.map((item) => (
@@ -901,7 +893,7 @@ export default function Home() {
               </h2>
               <div
                 id="website-assessment"
-                className="mt-8 scroll-mt-52 rounded-lg border border-north-line bg-white p-7 md:scroll-mt-40 md:p-9 lg:scroll-mt-28"
+                className="mt-8 scroll-mt-20 rounded-lg border border-north-line bg-white p-7 md:scroll-mt-40 md:p-9 lg:scroll-mt-28"
               >
                 <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
                   <div>
@@ -1013,10 +1005,10 @@ export default function Home() {
                 </Link>
               </p>
               <h2 className="text-[clamp(2rem,4vw,3.2rem)] font-black leading-tight tracking-normal">
-                Tell us what you need.
+                Contact
               </h2>
               <p className="mt-3 text-lg leading-8 text-north-muted">
-                A person answers.
+                The founder answers calls and email.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-lg font-bold">
                 {/*

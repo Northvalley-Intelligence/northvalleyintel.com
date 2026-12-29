@@ -62,7 +62,7 @@ export const privacySections = [
     points: [
       "Request and notification email: retained in the Northvalley mailbox for up to 24 months, then deleted.",
       "Agent-native rate-limit records: hashed email and IP only, retained 90 days, then deleted. These records contain no readable contact details.",
-      "Workflow chat transcripts: retained up to 12 months for quality review, then deleted.",
+      "Website chat transcripts: retained up to 12 months for quality review, then deleted.",
       "Attachments submitted with a client intake: retained for the duration of the engagement, and deleted within 90 days of a request to remove them.",
       "Records we are required to keep for tax or legal reasons are retained for the period the law requires.",
     ],

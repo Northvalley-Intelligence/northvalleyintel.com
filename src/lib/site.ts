@@ -29,7 +29,7 @@ export const siteConfig = {
   description:
     "Northvalley Intelligence builds custom software for local businesses and for government: software development, agentic applications, and data science and machine learning, made to work with the systems they already run.",
   positioning:
-    "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible. The website speaks in customer language because owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.",
+    "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible.",
   location: "Marietta / Atlanta",
   serviceArea: [
     "Marietta",
@@ -43,13 +43,9 @@ export const siteConfig = {
   // are the exact query terms competitors carry in their own names but this
   // site did not carry anywhere in copy or meta prior to 2026-09-18.
   keywords: [
-    "local business AI consulting",
-    "website growth assessment",
-    "workflow automation",
     "Cobb County business",
     "Paulding County business",
     "Douglas County business",
-    "Marietta business consultant",
     "AI consultant",
     "software consultant",
     "AI consultant Marietta GA",
@@ -73,7 +69,7 @@ export const howWeWork = {
   m40: "At Northvalley, AI agents work around the clock: they write code, prepare reports, draft emails and keep the records. People direct, review and approve. No deliverable goes to a client, and nothing is published, until a person says yes.",
   m100: "Northvalley Intelligence delivers projects with AI agents and people in fixed roles. The agents work around the clock: they write code and tests, prepare reports, draft emails and keep a record of requests and decisions. People stay in charge. The founder directs the work, reviews it and approves what is delivered, and the client gives direction and feedback at each step. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a client, and nothing is published, until a person has approved it, so one named person is accountable for every deliverable.",
   government:
-    "AI agents under human control. Agents draft code, tests, reports and records around the clock. The founder directs the work, reviews it, approves every deliverable, and is the single accountable point of contact. Code is released only after automated tests and a review, through an automated release. No deliverable goes to an agency, and nothing is published, without a person's approval.",
+    "AI agents under human control. Agents draft code, tests, reports and records around the clock. The founder directs the work, reviews it, approves every deliverable, and is the single accountable point of contact. Code is released only after automated tests and a review, through an automated release. No deliverable goes to a buyer, and nothing is published, without a person's approval.",
   promise:
     "No deliverable goes to a client, and nothing is published, until a person says yes.",
   image: {
@@ -123,7 +119,7 @@ export const homePicture = {
 };
 
 /**
- * The four services, worded the same way here, on the service-area pages, and
+ * The services, worded the same way here, on the service-area pages, and
  * on the Google Business Profile. Google matches a query against a listed
  * service, so the two surfaces must not drift apart.
  */
@@ -142,11 +138,6 @@ export const coreServices = [
     name: "AI assistants and agents",
     detail:
       "Make the business answer for itself where customers now ask: what it covers, how pricing works, and a request that reaches the owner. The owner approves every job.",
-  },
-  {
-    name: "Website growth assessment",
-    detail:
-      "A review of how nearby customers and AI answer engines find, understand, and trust the business, and where the path from interest to contact breaks down.",
   },
 ];
 
@@ -213,7 +204,7 @@ export const capabilities = [
         description:
           "Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data.",
         proof:
-          'Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".',
+          'Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2009, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".',
         proofHref: "/about#credentials",
         reading: {
           title:
@@ -272,26 +263,26 @@ export const governmentPage = {
   differentiators: [
     "Entity recognition and natural-language processing on messy real-world data: normalization and matching systems at CareerBuilder, a product ontology and machine learning ranking at The Home Depot, and catalog search and discovery with generative AI at Genuine Parts Company.",
     "Data quality as a repeatable method: profile, normalize, match and measure, with an evaluation set agreed before the work starts.",
-    "Agent-callable delivery: systems built so a customer can reach them from the assistants they already use. See the live demo under Capabilities.",
+    "Agent-callable delivery: systems built so a customer can reach them from the assistants they already use.",
     "Discipline across every phase of software development: behaviour-driven requirements, architecture before code, test-driven coding, code review, continuous integration and deployment across environments, and documented handover. It comes from a Ph.D. in computer science and 22 years of enterprise software with Fortune 500 teams.",
     "Models can be trained and run on local hardware, so data stays in-house where a client needs it.",
   ],
 
+  // Follows the "Agent-callable delivery" line above.
+  demoLink: {
+    label: "See the live demo on the home page.",
+    href: "/#agent-native",
+  },
+
   // How we deliver: the paragraph and the steps under Core competencies.
   delivery: howWeWork.government,
-  process: [
-    "Conversation with the founder.",
-    "Written scope and acceptance criteria.",
-    "Agents build in short increments on a staging environment.",
-    "The founder reviews against the acceptance criteria.",
-    "Release through CI after approval, with documentation and handover.",
-  ],
+  process: howWeWork.steps.map((step) => step.title),
   pastPerformance: [
     {
       name: "Canon Insurance Advisers",
       lines: [
         "Client: Canon Insurance Advisers, LLC (Georgia insurance agency).",
-        "Role: prime contractor, direct engagement.",
+        "Role: direct engagement with the client.",
         "Period: July 2026 to December 2026 (completed).",
         "Situation: a Georgia insurance agency quoted each home and auto prospect by hand, re-keying the same details for several hours per quote.",
         "Task: cut quoting time without replacing the agency's existing tools.",
@@ -322,7 +313,7 @@ export const governmentPage = {
         "Period: November to December 2026 (completed).",
         "Situation: Florida water use permit applications are assembled by hand from district records, maps and site data, and each of the state's five water management districts has its own rules and records.",
         "Task: automate preparing the application while the permit consultant stays in control of every value.",
-        "Action: PermitWorks looks up a permit number in the South Florida Water Management District's public permit records and pre-fills the project intake, showing the source and confidence of each pre-filled value; a pipeline gathers the site data and drafts the application sections; a project chat answers from the records and names its sources; hosted on Cloudflare with automated release checks. South Florida is the first district; the design keeps district rules as configuration so the other four can be added.",
+        "Action: PermitWorks looks up a permit number in the South Florida Water Management District's public permit records and pre-fills the project intake, showing the source and confidence of each pre-filled value; a pipeline gathers the site data and drafts the application sections; a project chat answers from the records and names its sources; hosted in the cloud with automated release checks. South Florida is the first district; the design keeps district rules as configuration so the other four can be added.",
         "Result: a consultant can start a project from a permit number and review a pre-filled, sourced intake instead of typing it. The build was delivered to the client's staging environment; the production release is with the client's team.",
         "Reference: available on request.",
         "Website: https://www.waterutility.ai/permit-works",
@@ -386,7 +377,7 @@ export const governmentPage = {
       {
         label: "Teaching",
         value:
-          "Part-time Assistant Professor of computer science, Kennesaw State University, since May 2017 — information retrieval, big-data analytics, text mining, data warehousing and mining, requirements engineering, software testing, software project management and algorithm analysis.",
+          "Teaches computer science at Kennesaw State University, since May 2017 — information retrieval, big-data analytics, text mining, data warehousing and mining, requirements engineering, software testing, software project management and algorithm analysis.",
       },
       {
         label: "Publication record",
@@ -539,7 +530,7 @@ export const missionVisionValues = {
   vision:
     "A world where useful software improves people's lives and is within everyone's reach.",
   mission:
-    "Northvalley Intelligence brings Fortune 500 engineering experience, from The Home Depot and Genuine Parts Company, to small businesses and nonprofits: software that works, at a price they can afford, so they can grow.",
+    "Northvalley Intelligence brings Fortune 500 engineering experience, from The Home Depot and Genuine Parts Company, to local businesses, nonprofits and government buyers: software that works, at a price they can afford, so they can grow.",
   values: [
     {
       title: "People decide",
@@ -577,7 +568,7 @@ export const owner = {
     "Software engineering and AI leader working across search, relevance, data science, and practical AI systems",
     "Career from software engineer to staff engineer and senior engineering manager, in the retail, healthcare, recruiting and automotive-parts domains",
     "Search relevance and product ranking at The Home Depot (2015–2021); 22 years in software, 12 in search, catalog and data-driven systems",
-    "Part-time Assistant Professor, Kennesaw State University, since 2017",
+    "Teaches computer science at Kennesaw State University, since 2017",
     "Refereed publications since 2009, including a 2016 Springer chapter on data science at CareerBuilder; Ph.D. internship at Pacific Northwest National Laboratory (2012)",
   ],
 };
@@ -591,7 +582,7 @@ export const aeoAnswers = [
   {
     question: "Who is Northvalley Intelligence for?",
     answer:
-      "Local businesses in Cobb, Paulding and Douglas counties, such as cleaners, plumbers, HVAC companies, electricians, landscapers, insurance agencies and field-service operators, and government buyers at the federal, state and local level. Northvalley is registered in SAM.gov and works as a prime contractor or a subcontractor.",
+      "Local businesses in Cobb, Paulding and Douglas counties, such as cleaners, plumbers, HVAC companies, electricians, landscapers, insurance agencies and field-service operators, and government buyers at the federal, state and local level. Northvalley is registered in SAM.gov and ready to work as a prime contractor or a subcontractor.",
   },
   {
     question: "Where does Northvalley Intelligence work?",
@@ -657,7 +648,7 @@ export const primaryPages = [
     url: `${siteConfig.url}/case-studies/medina-clean`,
     label: "Medina Clean case study",
     description:
-      "Native executive case study showing how a service-business website request became a practical operating foundation.",
+      "Executive case study showing how a service-business website request became a practical operating foundation.",
   },
   {
     url: `${siteConfig.url}/case-studies/chatgpt-booking-medina-clean`,
@@ -669,19 +660,19 @@ export const primaryPages = [
     url: `${siteConfig.url}/case-studies/medina-clean/rosas-story`,
     label: "Rosa's story",
     description:
-      "Native case-study article about Medina Clean and the operational context behind the project.",
+      "Case-study article about Medina Clean and the operational context behind the project.",
   },
   {
     url: `${siteConfig.url}/case-studies/medina-clean/website-ai-chat`,
     label: "Website and AI chat",
     description:
-      "Native case-study article about the public website and practical AI chat workflow.",
+      "Case-study article about the public website and practical AI chat workflow.",
   },
   {
     url: `${siteConfig.url}/case-studies/medina-clean/lead-workflow`,
     label: "Lead workflow",
     description:
-      "Native case-study article about lead intake, follow-up, and workflow support.",
+      "Case-study article about lead intake, follow-up, and workflow support.",
   },
   {
     url: `${siteConfig.url}/privacy`,
@@ -728,7 +719,7 @@ export const primaryPages = [
   ...serviceAreas.map((area) => ({
     url: `${siteConfig.url}/service-areas/${area.slug}`,
     label: `${area.city}, GA`,
-    description: `Custom software, workflow automation, AI assistants, and the free one-page teaser of the website growth assessment for ${area.city}, Georgia businesses in ${area.county}.`,
+    description: `Custom software, agentic applications, and data science and machine learning for businesses in ${area.city}, Georgia, in ${area.county}.`,
   })),
 ];
 
@@ -881,7 +872,7 @@ export const clientWork = [
     signals: [
       "Permit automation",
       "Public records with sources",
-      "Cloudflare staging",
+      "Staging delivery",
     ],
   },
   {
@@ -1146,7 +1137,7 @@ export const medinaOutcomes = [
 
 export const medinaPrinciples = [
   "Start from the business owner’s real question, not a generic software package.",
-  "Keep public marketing, lead intake, and private operations connected.",
+  "Keep the public site, intake, and private operations connected.",
   "Use low-cost infrastructure first, with deterministic rules around pricing, service area, and booking facts.",
   "Build in English and Spanish so customer communication matches the way the business actually serves clients.",
 ];

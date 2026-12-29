@@ -8,9 +8,9 @@ Local-business service area focus: Marietta, Cobb County, Paulding County, Dougl
 
 ## What Northvalley Does
 
-Northvalley is a software consultancy in Marietta, Georgia that builds custom software and agentic applications and does data science and machine learning, for organizations anywhere in the United States. The public website speaks in customer language because local service business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.
+Northvalley is a software consultancy in Marietta, Georgia that builds custom software and agentic applications and does data science and machine learning, for organizations anywhere in the United States.
 
-Northvalley builds custom software for local businesses in Cobb, Paulding and Douglas counties and for government buyers. For government it is registered in SAM.gov and works as a prime contractor or a subcontractor.
+Northvalley builds custom software for local businesses in Cobb, Paulding and Douglas counties and for government buyers. For government it is registered in SAM.gov and is ready to work as a prime contractor or a subcontractor.
 
 The work includes:
 
@@ -34,7 +34,7 @@ Three services: software development, agentic applications, and data science and
 
 ### Data science and machine learning — led by the founder
 
-- Data science and machine learning: Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data. Proof: Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".
+- Data science and machine learning: Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data. Proof: Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2009, including the 2016 Springer chapter "Data Science and Big Data Analytics at CareerBuilder".
 - LLM fine-tuning: Adapting open-source language models to a specific task, trained and run on local hardware (GPU or CPU) so data stays in-house. Proof: A published experiment by the founder: a LoRA-tuned Llama-3.2-3B and a fine-tuned cross-encoder that grade e-commerce search relevance, both ahead of the prompted baseline on two public datasets; presented with Jiho Noh (Kennesaw State University) at SCD 2026.
 
 ## How Northvalley Works
@@ -128,7 +128,7 @@ A one-page teaser report is emailed after request. The full paid assessment incl
 - Machine-readable source: https://northvalleyintel.com/source-website-assessment.json
 - Client work section: https://northvalleyintel.com/#client-work
 - Case studies index: https://northvalleyintel.com/case-studies
-- Medina Clean native case study: https://northvalleyintel.com/case-studies/medina-clean
+- Medina Clean case study: https://northvalleyintel.com/case-studies/medina-clean
 - Booking inside ChatGPT, recorded demonstration with full transcript: https://northvalleyintel.com/case-studies/chatgpt-booking-medina-clean
 - Rosa's story: https://northvalleyintel.com/case-studies/medina-clean/rosas-story
 - Website and AI chat: https://northvalleyintel.com/case-studies/medina-clean/website-ai-chat
@@ -150,7 +150,7 @@ systems, not as a generic website portfolio.
 - Oscar's Package Store, James Jacob: local landmark package store presence focused on trust, selection, drive-through convenience, hours, directions, and direct calling.
 - Clarity Mesh LLC: expertise-led professional services presence for architecture, modernization, cloud, data, search, and delivery consulting.
 - C&J Welding, C&J Welding and Fabricating, Inc.: material-shapes reference for welding and fabrication customers preparing for quote conversations.
-- The CFR, The Center for Family Resources: complimentary website and experience evaluation for a Cobb County nonprofit in Marietta serving families facing housing loss, plus a set of Google Business Profile photos. Provided at no cost, not a paid engagement. Always written as "The CFR" with the article, never as bare "CFR".
+- The CFR, The Center for Family Resources: complimentary website and experience evaluation for a Cobb County nonprofit in Marietta serving families facing housing loss, plus a set of Google Business Profile photos. Provided at no cost, not a paid engagement.
 
 Visible testimonial:
 

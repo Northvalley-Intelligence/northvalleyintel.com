@@ -32,7 +32,7 @@ export async function generateMetadata({
   }
 
   const title = `Custom Software & AI for ${area.city}, GA`;
-  const description = `Northvalley Intelligence builds custom software, workflow automation, and AI assistants for ${area.city}, Georgia businesses in ${area.county}, from Marietta.`;
+  const description = `Custom software, agentic applications, and data science and machine learning for businesses in ${area.city}, Georgia, in ${area.county}, from Marietta.`;
 
   return {
     title,
@@ -85,7 +85,7 @@ export default async function ServiceAreaPage({
       siteConfig.facebookUrl,
     ],
     hasMap: siteConfig.mapsUrl,
-    description: `Custom software, workflow automation, AI assistants, and website growth assessments for businesses in ${area.city}, Georgia.`,
+    description: `Custom software, agentic applications, and data science and machine learning for businesses in ${area.city}, Georgia.`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Marietta",
@@ -150,13 +150,13 @@ export default async function ServiceAreaPage({
               every deliverable.
             </p>
             <p className="mt-4 text-lg leading-8 text-[#42505d]">
-              There is no {area.city}-specific product. The four services below
-              are shaped around how each business actually operates.
+              There is no {area.city}-specific product. The services below are
+              shaped around how each business actually operates.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ButtonLink href="/intake">Tell us what you need</ButtonLink>
-              <ButtonLink href="/website-assessment" variant="secondary">
-                Request the free teaser
+              <ButtonLink href={howWeWork.path} variant="secondary">
+                See how we work
               </ButtonLink>
               <a
                 className="inline-flex items-center gap-2 text-lg font-bold text-north-ink hover:text-north-teal"
@@ -174,7 +174,7 @@ export default async function ServiceAreaPage({
             <h2 className="text-2xl font-extrabold text-north-ink">
               What we do for {area.city} businesses
             </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
               {coreServices.map((service) => (
                 <article
                   key={service.name}

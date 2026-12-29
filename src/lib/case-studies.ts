@@ -11,7 +11,7 @@ export type CaseStudyArticle = {
   title: string;
   eyebrow: string;
   published: string;
-  readTime: string;
+  readTime?: string;
   summary: string;
   sourceUrl: string;
   image: string;
@@ -71,7 +71,6 @@ export const medinaCleanArticles: CaseStudyArticle[] = [
     title: "Website and AI Chat",
     eyebrow: "Public Experience",
     published: "June 8, 2026",
-    readTime: "Native preview",
     sourceUrl:
       "https://feroshjacob.github.io/posts/2026/06/08/the-end-of-software-scarcity-part-2-website-ai-chat",
     image: "/case-study-website-chat.svg",
@@ -112,7 +111,6 @@ export const medinaCleanArticles: CaseStudyArticle[] = [
     title: "Lead Workflow",
     eyebrow: "Operating System",
     published: "June 15, 2026",
-    readTime: "Native preview",
     sourceUrl:
       "https://feroshjacob.github.io/posts/2026/06/15/the-end-of-software-scarcity-part-2-lead-workflow",
     image: "/case-study-lead-workflow.svg",
@@ -155,7 +153,7 @@ export const medinaCleanCaseStudy = {
   href: "/case-studies/medina-clean",
   title: "Medina Clean: from website request to operating foundation",
   description:
-    "A native Northvalley case-study series on affordable, workflow-shaped software for a growing cleaning business.",
+    "A case-study series on affordable, workflow-shaped software for a growing cleaning business.",
   visualIcon: PanelsTopLeft,
 };
 

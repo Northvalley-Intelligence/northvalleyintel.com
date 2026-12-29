@@ -103,10 +103,10 @@ export default function ServiceAreasPage() {
                     </div>
                   ) : (
                     <p className="mt-5 text-base leading-7 text-north-muted">
-                      Northvalley works with {`${county} businesses`} on the
-                      same custom software, workflow automation, and AI
-                      consulting path described above, from the Marietta base
-                      &mdash; there is no dedicated {county} city page yet.
+                      Northvalley works with {`${county} businesses on the`}{" "}
+                      same custom software path described above, from the
+                      Marietta base &mdash; there is no dedicated {county} city
+                      page yet.
                     </p>
                   )}
                 </div>
