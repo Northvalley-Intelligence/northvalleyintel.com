@@ -121,7 +121,7 @@ export default async function MedinaCleanArticlePage({
                 <div>
                   <dt className="font-bold text-north-ink">Format</dt>
                   <dd className="mt-1 text-north-muted">
-                    Native Northvalley case-study page
+                    Case-study page
                   </dd>
                 </div>
                 <div>

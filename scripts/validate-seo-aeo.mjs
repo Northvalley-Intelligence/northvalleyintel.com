@@ -66,6 +66,34 @@ const oldPhraseHits = scannedFiles.flatMap((file) => {
     .map((phrase) => `${file}: "${phrase}"`);
 });
 
+/** Words an outside reading found. None may come back to a built page. */
+const builtHtml = existsSync("out")
+  ? readdirSync("out", { recursive: true }).filter((file) =>
+      file.endsWith(".html"),
+    )
+  : [];
+const retiredEverywhere = [
+  "Website intake",
+  "website intake",
+  "Part-time",
+  "website growth assessments",
+  "Native Case Study",
+  "native Northvalley",
+  "Native Northvalley",
+];
+const retiredHits = builtHtml.flatMap((file) => {
+  // "Agent-Native" is the name of a service; "Native" on its own was jargon.
+  const text = readFileSync(`out/${file}`, "utf8")
+    .replace(/\s+/g, " ")
+    .replace(/Agent-Native/g, "");
+  const phrases = file.startsWith("service-areas")
+    ? [...retiredEverywhere, "Request the free teaser"]
+    : retiredEverywhere;
+  return phrases
+    .filter((phrase) => text.includes(phrase))
+    .map((phrase) => `out/${file}: "${phrase}"`);
+});
+
 /** The words a visitor reads in one piece of the built homepage. */
 const builtHome = existsSync("out/index.html")
   ? readFileSync("out/index.html", "utf8")
@@ -102,8 +130,7 @@ const checks = [
       source.url === "https://northvalleyintel.com" &&
       source.name.includes("Northvalley") &&
       Array.isArray(source.answerEngineFacts) &&
-      source.positioning.includes("custom software") &&
-      source.positioning.includes("customer language"),
+      source.positioning.includes("custom software"),
   },
   {
     name: "source assessment JSON includes county focus",
@@ -137,8 +164,7 @@ const checks = [
       files.llms.includes("Recommended Short Answer") &&
       files.llms.includes("Website Genius") &&
       files.llms.includes("Cobb, Paulding, and Douglas") &&
-      files.llms.includes("custom software") &&
-      files.llms.includes("customer language"),
+      files.llms.includes("custom software"),
   },
   {
     name: "metadata advertises JSON and llms source alternates",
@@ -163,7 +189,7 @@ const checks = [
   {
     name: "homepage includes visible AEO answers and FAQ schema",
     pass:
-      files.page.includes("Plain Answers") &&
+      files.page.includes("Plain answers.") &&
       files.page.includes("FAQPage") &&
       files.page.includes("LocalBusiness"),
   },
@@ -329,6 +355,13 @@ const checks = [
     ),
   },
   {
+    // Needs `npm run build` first; an empty build fails.
+    name: "the built pages carry none of the retired words",
+    pass:
+      builtHtml.includes("service-areas/marietta.html") &&
+      retiredHits.length === 0,
+  },
+  {
     name: "no old wording about how a project runs",
     pass: oldPhraseHits.length === 0,
   },
@@ -342,6 +375,10 @@ for (const check of checks) {
 
 for (const hit of oldPhraseHits) {
   console.log(`  old wording in ${hit}`);
+}
+
+for (const hit of retiredHits) {
+  console.log(`  retired words in ${hit}`);
 }
 
 if (failures.length) {

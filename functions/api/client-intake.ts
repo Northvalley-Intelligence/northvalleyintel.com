@@ -22,13 +22,15 @@ type FunctionContext = {
 };
 
 const maxFiles = 5;
+const sentMessage =
+  "Thank you. We received it. The founder replies by email or phone.";
 
 export async function onRequestPost({ request, env }: FunctionContext) {
   const formData = await request.formData().catch(() => null);
 
   if (!formData) {
     return jsonResponse(
-      { error: "Please complete the intake form and try again." },
+      { error: "Please complete the form and try again." },
       400,
     );
   }
@@ -54,7 +56,7 @@ export async function onRequestPost({ request, env }: FunctionContext) {
   if (Object.keys(validation.errors).length > 0) {
     return jsonResponse(
       {
-        error: "Please fix the highlighted fields and send the intake again.",
+        error: "Please fix the highlighted fields and send it again.",
         errors: validation.errors,
       },
       400,
@@ -77,8 +79,7 @@ export async function onRequestPost({ request, env }: FunctionContext) {
   if (envString(env, "CLIENT_INTAKE_TEST_MODE") === "true") {
     return jsonResponse({
       status: "sent",
-      message:
-        "Thanks. We received the details. We will review them before we meet and follow up if anything important is missing.",
+      message: sentMessage,
     });
   }
 
@@ -92,7 +93,7 @@ export async function onRequestPost({ request, env }: FunctionContext) {
 
   const delivery = await sendNotificationEmail({
     env,
-    subject: `Website intake: ${payload.businessName}`,
+    subject: `Project intake: ${payload.businessName}`,
     text: buildClientIntakeNotificationText({
       payload,
       files: intakeFileSummary(files),
@@ -106,7 +107,7 @@ export async function onRequestPost({ request, env }: FunctionContext) {
     return jsonResponse(
       {
         error:
-          "The intake form is not fully configured yet. Please email Northvalley directly.",
+          "This form is not fully configured yet. Please email Northvalley directly.",
       },
       503,
     );
@@ -121,7 +122,7 @@ export async function onRequestPost({ request, env }: FunctionContext) {
     return jsonResponse(
       {
         error:
-          "The intake could not be delivered. Please email Northvalley directly.",
+          "This could not be delivered. Please email Northvalley directly.",
       },
       502,
     );
@@ -129,8 +130,7 @@ export async function onRequestPost({ request, env }: FunctionContext) {
 
   return jsonResponse({
     status: "sent",
-    message:
-      "Thanks. We received the details. We will review them before we meet and follow up if anything important is missing.",
+    message: sentMessage,
   });
 }
 

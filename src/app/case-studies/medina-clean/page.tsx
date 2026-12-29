@@ -48,7 +48,7 @@ const jsonLd = {
 export default function MedinaCleanCaseStudyPage() {
   return (
     <CaseStudyShell
-      eyebrow="Native Case Study"
+      eyebrow="Case study"
       title={medinaCleanCaseStudy.title}
       description={medinaCleanCaseStudy.description}
       image="/case-study-rosa-story.svg"
@@ -123,7 +123,7 @@ export default function MedinaCleanCaseStudyPage() {
               Article series
             </p>
             <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight tracking-normal">
-              Three native pages, one operating story.
+              Three pages, one story.
             </h2>
           </div>
           <ArticleCards />

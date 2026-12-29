@@ -138,7 +138,20 @@ export default function GovernmentPage() {
                     className="mt-1 shrink-0 text-north-green"
                     size={18}
                   />
-                  <span>{item}</span>
+                  <span>
+                    {item}
+                    {item.startsWith("Agent-callable") ? (
+                      <>
+                        {" "}
+                        <Link
+                          className="font-bold text-north-teal hover:underline"
+                          href={governmentPage.demoLink.href}
+                        >
+                          {governmentPage.demoLink.label}
+                        </Link>
+                      </>
+                    ) : null}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot, CalendarDays, Send } from "lucide-react";
-import { scrollTopForQuestion } from "@/lib/chat-scroll";
+import { hasMoreBelow, scrollTopForQuestion } from "@/lib/chat-scroll";
 import { FALLBACK_REPLY } from "@/lib/chat-texts";
 
 type Message = {
@@ -59,6 +59,31 @@ export function EngagementChatMockup() {
   const turnstileWidgetId = useRef("");
   const sessionId = useRef("");
   const messagesRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const [moreBelow, setMoreBelow] = useState(false);
+
+  const updateMoreBelow = useCallback(() => {
+    const box = messagesRef.current;
+    if (!box) {
+      return;
+    }
+    const more = hasMoreBelow(
+      box.scrollTop,
+      box.clientHeight,
+      box.scrollHeight,
+    );
+    // The button goes away at the end: a keyboard user lands on the box.
+    if (!more && moreRef.current && document.activeElement === moreRef.current) {
+      box.focus({ preventScroll: true });
+    }
+    setMoreBelow(more);
+  }, []);
+
+  // The box's height follows the window's.
+  useEffect(() => {
+    window.addEventListener("resize", updateMoreBelow);
+    return () => window.removeEventListener("resize", updateMoreBelow);
+  }, [updateMoreBelow]);
 
   // Only the message box moves: the page and the focus stay where they are.
   useEffect(() => {
@@ -71,7 +96,9 @@ export function EngagementChatMockup() {
         question.getBoundingClientRect().top,
       );
     }
-  }, [messages, submitting]);
+    const frame = requestAnimationFrame(updateMoreBelow);
+    return () => cancelAnimationFrame(frame);
+  }, [messages, submitting, updateMoreBelow]);
 
   useEffect(() => {
     let cancelled = false;
@@ -213,46 +240,65 @@ export function EngagementChatMockup() {
               </p>
             </div>
           </div>
-          <span className="rounded-md bg-[#e6f0ee] px-3 py-1.5 text-xs font-bold text-north-teal">
+          <span className="rounded-md bg-[#e6f0ee] px-3 py-1.5 text-xs font-bold text-[#12655c]">
             Live chat
           </span>
         </div>
       </div>
 
       <div className="grid gap-4 p-5">
-        <div
-          ref={messagesRef}
-          role="log"
-          aria-live="polite"
-          aria-label="Chat messages"
-          tabIndex={0}
-          className="grid max-h-[260px] min-h-[96px] content-start gap-3 overflow-y-auto pr-1"
-        >
-          {messages.map((message, index) => (
-            <div
-              key={`${message.role}-${index}`}
-              data-question={message.role === "user" || undefined}
-              className={`max-w-[88%] rounded-lg ${
-                message.role === "user"
-                  ? "ml-auto rounded-tr-sm bg-north-ink p-4 text-white"
-                  : "rounded-tl-sm bg-transparent px-1 py-0 text-[#384653]"
-              }`}
-            >
-              <p
-                className={`whitespace-pre-line break-words leading-6 ${
+        <div className="relative min-w-0">
+          <div
+            ref={messagesRef}
+            role="log"
+            aria-live="polite"
+            aria-label="Chat messages"
+            tabIndex={0}
+            onScroll={updateMoreBelow}
+            className="grid max-h-[clamp(200px,55vh,480px)] min-h-[96px] content-start gap-3 overflow-y-auto pr-1"
+          >
+            {messages.map((message, index) => (
+              <div
+                key={`${message.role}-${index}`}
+                data-question={message.role === "user" || undefined}
+                className={`max-w-[88%] rounded-lg ${
                   message.role === "user"
-                    ? "text-sm"
-                    : "text-sm font-extrabold text-north-ink"
+                    ? "ml-auto rounded-tr-sm bg-north-ink p-4 text-white"
+                    : "rounded-tl-sm bg-transparent px-1 py-0 text-[#384653]"
                 }`}
               >
-                {message.content}
-              </p>
-            </div>
-          ))}
-          {submitting ? (
-            <div className="max-w-[88%] rounded-lg rounded-tl-sm bg-[#eef2f3] p-4 text-[#384653]">
-              <p className="text-sm leading-6">Thinking through the workflow...</p>
-            </div>
+                <p
+                  className={`whitespace-pre-line break-words leading-6 ${
+                    message.role === "user"
+                      ? "text-sm"
+                      : "text-sm font-extrabold text-north-ink"
+                  }`}
+                >
+                  {message.content}
+                </p>
+              </div>
+            ))}
+            {submitting ? (
+              <div className="max-w-[88%] rounded-lg rounded-tl-sm bg-[#eef2f3] p-4 text-[#384653]">
+                <p className="text-sm leading-6">Thinking through the workflow...</p>
+              </div>
+            ) : null}
+          </div>
+          {moreBelow ? (
+            <button
+              ref={moreRef}
+              type="button"
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full border border-north-line bg-white px-4 py-2 text-xs font-bold text-north-ink shadow-md hover:border-north-teal"
+              onClick={() => {
+                const box = messagesRef.current;
+                box?.scrollBy({
+                  top: box.clientHeight - 40,
+                  behavior: "smooth",
+                });
+              }}
+            >
+              More below
+            </button>
           ) : null}
         </div>
 

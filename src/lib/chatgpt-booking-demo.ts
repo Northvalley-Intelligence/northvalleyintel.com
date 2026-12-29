@@ -31,6 +31,7 @@ export const chatgptBookingDemo = {
   uploadDate: "2026-08-05",
   durationIso: "PT55S",
   durationLabel: "55 seconds",
+  durationAdjective: "55-second",
   demoDataNote:
     "The booking in this recording uses placeholder customer details, not a real customer.",
   terminologyNote:

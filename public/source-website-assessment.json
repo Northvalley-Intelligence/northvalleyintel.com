@@ -7,7 +7,7 @@
   "url": "https://northvalleyintel.com",
   "email": "hello@northvalleyintel.com",
   "description": "Northvalley Intelligence builds custom software for local businesses and for government: software development, agentic applications, and data science and machine learning, made to work with the systems they already run.",
-  "positioning": "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible. The public website speaks in customer language because business owners usually start with lead, follow-up, scheduling, and workflow problems rather than software requirements.",
+  "positioning": "Northvalley Intelligence is a custom software company using AI agents to make practical, workflow-shaped software more accessible.",
   "howWeWork": {
     "message": "Agents work around the clock. People direct, review and approve every deliverable.",
     "short": "At Northvalley, AI agents work around the clock: they write code, prepare reports, draft emails and keep the records. People direct, review and approve. No deliverable goes to a client, and nothing is published, until a person says yes.",
@@ -69,7 +69,7 @@
           {
             "name": "Data science and machine learning",
             "description": "Machine learning models, entity resolution and matching, ontology, ranking and search relevance, and data engineering on messy real-world data.",
-            "proof": "Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2010, including the 2016 Springer chapter \"Data Science and Big Data Analytics at CareerBuilder\"."
+            "proof": "Founder Ferosh Jacob, Ph.D.: at CareerBuilder (2013–2015), a machine learning-based school and company normalization system and candidate-profile matching across data sources; at The Home Depot (2015–2021), machine learning ranking models, a search-evaluation framework and a product ontology; at Genuine Parts Company (2024–2026), catalog, search and discovery with generative AI and classical machine learning; publications since 2009, including the 2016 Springer chapter \"Data Science and Big Data Analytics at CareerBuilder\"."
           },
           {
             "name": "LLM fine-tuning",
@@ -146,7 +146,7 @@
     },
     {
       "question": "Who is Northvalley Intelligence for?",
-      "answer": "Local businesses in Cobb, Paulding and Douglas counties, such as cleaners, plumbers, HVAC companies, electricians, landscapers, insurance agencies and field-service operators, and government buyers at the federal, state and local level. Northvalley is registered in SAM.gov and works as a prime contractor or a subcontractor."
+      "answer": "Local businesses in Cobb, Paulding and Douglas counties, such as cleaners, plumbers, HVAC companies, electricians, landscapers, insurance agencies and field-service operators, and government buyers at the federal, state and local level. Northvalley is registered in SAM.gov and ready to work as a prime contractor or a subcontractor."
     },
     {
       "question": "Where does Northvalley Intelligence work?",
@@ -196,6 +196,24 @@
       "agentNativeEndpoint": "https://medinaclean.com/mcp"
     },
     {
+      "name": "Horizon Pet Waste Solutions",
+      "client": "Horizon Pet Waste Solutions",
+      "url": "https://www.horizonpetwastesolutions.com",
+      "summary": "A one-person pet waste removal business had a single Google Sites page. We rebuilt it as a fast, plain-spoken site: plans with starting prices, a service-area page for the towns he serves, articles answering the questions customers actually search, and a quote request that reaches his inbox. The site also answers AI assistants directly — plans, pricing and service area — and can prepare a quote request for the owner to review. Nothing is booked without him."
+    },
+    {
+      "name": "Naomi Organizing",
+      "client": "Naomi",
+      "url": "https://www.naomiorganizing.com/",
+      "summary": "A professional organizer in Marietta had her site on Squarespace. We rebuilt it from scratch as a fast, mobile-first site: her services, a page for each Cobb County town she serves, her blog posts moved over with the old links redirected, and a contact form that reaches her inbox. Her online course is approved in Google Merchant Center and listed in Google Shopping."
+    },
+    {
+      "name": "50 Acres",
+      "client": "50 Acres",
+      "url": "https://50acres.com/",
+      "summary": "An online Ceylon tea store on WooCommerce had no products approved in Google Merchant Center. We rewrote the product listings Google had rejected, and released each change only after the owner approved a numbered list, with a saved copy to roll back to. Within four days all 19 products in the store's Google feed were approved, and ChatGPT verified its business profile."
+    },
+    {
       "name": "Resplendent Tea Experience",
       "client": "Terri Hitzig",
       "url": "https://resplendenttea.com/",
@@ -231,6 +249,9 @@
   "sourcePages": [
     "https://northvalleyintel.com/",
     "https://northvalleyintel.com/how-we-work",
+    "https://northvalleyintel.com/government",
+    "https://northvalleyintel.com/about",
+    "https://northvalleyintel.com/northvalley-capability-statement.pdf",
     "https://northvalleyintel.com/website-assessment",
     "https://northvalleyintel.com/#client-work",
     "https://northvalleyintel.com/case-studies",
