@@ -28,9 +28,8 @@ export const privacySections = [
     ],
     points: [
       "Contact details you provide: name, email address, and phone number when you supply one.",
-      "Business details you provide: business name, website address, services, customers, market, and what you want help with.",
+      "Project form details you provide: your business or organization, what you need built or what is not working, the tools or systems you use, and when you need it.",
       "Assessment request details: the website address to review and the email address the teaser is sent to.",
-      "Images you attach to a client intake, when you choose to attach them.",
       "Technical request data needed to operate the service: IP address, and for the agent-native surface a one-way hash of your email address and IP address used to rate-limit abuse.",
     ],
   },
@@ -63,7 +62,6 @@ export const privacySections = [
       "Request and notification email: retained in the Northvalley mailbox for up to 24 months, then deleted.",
       "Agent-native rate-limit records: hashed email and IP only, retained 90 days, then deleted. These records contain no readable contact details.",
       "Website chat transcripts: retained up to 12 months for quality review, then deleted.",
-      "Attachments submitted with a client intake: retained for the duration of the engagement, and deleted within 90 days of a request to remove them.",
       "Records we are required to keep for tax or legal reasons are retained for the period the law requires.",
     ],
   },

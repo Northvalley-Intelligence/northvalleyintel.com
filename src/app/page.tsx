@@ -219,7 +219,7 @@ function ClientWorkCard({ client }: { client: (typeof clientWork)[number] }) {
 
       <div className="mt-6 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
         <div>
-          <p className="text-xs font-black uppercase text-north-amber">
+          <p className="text-xs font-black uppercase text-north-amber-dark">
             {client.focus}
           </p>
           <h3 className="mt-2 text-2xl font-extrabold">{client.name}</h3>
