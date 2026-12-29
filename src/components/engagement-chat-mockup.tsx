@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Bot, CalendarDays, Send } from "lucide-react";
+import { scrollTopForQuestion } from "@/lib/chat-scroll";
 import { FALLBACK_REPLY } from "@/lib/chat-texts";
 
 type Message = {
@@ -57,6 +58,20 @@ export function EngagementChatMockup() {
   const turnstileRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetId = useRef("");
   const sessionId = useRef("");
+  const messagesRef = useRef<HTMLDivElement>(null);
+
+  // Only the message box moves: the page and the focus stay where they are.
+  useEffect(() => {
+    const box = messagesRef.current;
+    const question = [...(box?.querySelectorAll("[data-question]") ?? [])].at(-1);
+    if (messages.length > 1 && box && question) {
+      box.scrollTop = scrollTopForQuestion(
+        box.scrollTop,
+        box.getBoundingClientRect().top,
+        question.getBoundingClientRect().top,
+      );
+    }
+  }, [messages, submitting]);
 
   useEffect(() => {
     let cancelled = false;
@@ -205,10 +220,18 @@ export function EngagementChatMockup() {
       </div>
 
       <div className="grid gap-4 p-5">
-        <div className="grid max-h-[260px] min-h-[96px] content-start gap-3 overflow-y-auto pr-1">
+        <div
+          ref={messagesRef}
+          role="log"
+          aria-live="polite"
+          aria-label="Chat messages"
+          tabIndex={0}
+          className="grid max-h-[260px] min-h-[96px] content-start gap-3 overflow-y-auto pr-1"
+        >
           {messages.map((message, index) => (
             <div
               key={`${message.role}-${index}`}
+              data-question={message.role === "user" || undefined}
               className={`max-w-[88%] rounded-lg ${
                 message.role === "user"
                   ? "ml-auto rounded-tr-sm bg-north-ink p-4 text-white"

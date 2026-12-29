@@ -17,7 +17,7 @@ const navigation = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-north-line/80 bg-north-paper/92 px-5 py-4 backdrop-blur md:px-10 lg:px-18">
+    <header className="sticky top-0 z-50 [@media(max-height:499.98px)]:static border-b border-north-line/80 bg-north-paper/92 px-5 py-4 backdrop-blur md:px-10 lg:px-18">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <Link
           className="flex items-center gap-3 text-base font-bold text-north-ink"
