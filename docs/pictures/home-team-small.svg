@@ -28,8 +28,12 @@
 <path d="M268 112C296 114 318 128 334 148" fill="none" stroke="#2F8C7E" stroke-width="5" stroke-linecap="round" marker-end="url(#a)"/>
 <clipPath id="c"><circle cx="488" cy="194" r="150"/></clipPath>
 <circle cx="488" cy="194" r="156" fill="#ffffff" filter="url(#s)"/>
-<image href="../../public/people-ferosh-jacob.webp" x="338" y="44" width="300" height="398.9" clip-path="url(#c)"/>
-<text x="488" y="388" font-size="32" font-weight="700" fill="#0F1720" text-anchor="middle">Ferosh Jacob, founder</text>
+<circle cx="488" cy="194" r="150" fill="#CFE6E2"/>
+<g clip-path="url(#c)" fill="#2F8C7E">
+<circle cx="488" cy="164" r="54"/>
+<path d="M380 344V323C380 263 425 239 488 239S596 263 596 323V344Z"/>
+</g>
+<text x="488" y="388" font-size="32" font-weight="700" fill="#0F1720" text-anchor="middle">Our founder</text>
 <text x="488" y="426" font-size="30" font-weight="700" fill="#42505D" text-anchor="middle">directs, reviews, approves</text>
 <text x="390" y="472" font-size="32" font-weight="700" fill="#0F1720" text-anchor="middle">AI agents, around the clock</text>
 <path d="M94 506Q390.0 468 686 506" fill="none" stroke="#B5C4CC" stroke-width="4" stroke-linecap="round"/>

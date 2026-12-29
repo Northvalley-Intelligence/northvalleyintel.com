@@ -111,11 +111,11 @@ export const howWeWork = {
   ],
 };
 
-/** The homepage picture. Sources: docs/pictures/home-people*.svg. */
+/** The homepage picture. Sources: docs/pictures/home-team*.svg. */
 export const homePicture = {
-  src: "/home-people.webp",
-  smallSrc: "/home-people-small.webp",
-  alt: "Ferosh Jacob, founder of Northvalley Intelligence, between a client's request and four AI agents working on code, reports, emails and records. A green check marks his approval before the work is delivered.",
+  src: "/home-team.webp",
+  smallSrc: "/home-team-small.webp",
+  alt: "A drawn figure, the founder, between a client's request and four AI agents working on code, reports, emails and records. A green check marks a person's approval before the work is delivered.",
 };
 
 /**
