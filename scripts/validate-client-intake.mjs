@@ -16,21 +16,18 @@ const requiredFields = [
   "businessName",
   "contactName",
   "contactEmail",
-  "currentWebsiteStatus",
-  "oneSentenceDescription",
-  "primaryOfferings",
-  "bestFitCustomers",
-  "primaryMarket",
-  "primaryAction",
+  "need",
   "consent",
 ];
 
+// What the form sends and refuses is exercised in
+// src/lib/server/__tests__/client-intake.test.ts (npm run test:unit).
 const checks = [
   {
     name: "intake page renders the real form",
     pass:
       files.page.includes("<ClientIntakeForm />") &&
-      files.page.includes("Share the basics before we meet"),
+      files.page.includes("Tell us what you need."),
   },
   {
     name: "intake page is not indexed as a public marketing page",
@@ -45,40 +42,43 @@ const checks = [
     ),
   },
   {
-    name: "form is visible first and explains meeting-prep purpose",
+    name: "form is visible first and says who reads it",
     pass:
       files.page.includes("lg:grid-cols-[1fr_0.36fr]") &&
-      files.page.includes("This saves time in the first conversation") &&
-      files.page.includes("review the details before the meeting"),
+      files.page.includes("The founder reads them before we talk."),
   },
   {
-    name: "client-side validation runs on blur without native URL blocking",
+    name: "the form asks no website, photo, style or market questions",
+    pass: !/currentWebsite|photos|styleNotes|primaryMarket|inspiration/.test(
+      files.form,
+    ),
+  },
+  {
+    name: "client-side validation runs on blur without native blocking",
     pass:
       files.form.includes("noValidate") &&
-      files.form.includes("validateFieldOnBlur") &&
-      files.form.includes('inputMode="url"') &&
-      !files.form.includes('type="url"') &&
-      files.lib.includes("normalizeWebsiteUrl") &&
-      files.lib.includes("https://${trimmed}"),
+      files.form.includes("validateFieldOnBlur"),
   },
   {
-    name: "optional technical section is collapsed and warns against secrets",
+    name: "the form warns against secrets and the server refuses them",
     pass:
-      files.form.includes("<details") &&
-      files.form.includes("Optional technical details") &&
       files.form.includes("Do not enter passwords") &&
       files.lib.includes("containsBlockedCredentialTerms") &&
       files.secretGuard.includes("api key") &&
       files.secretGuard.includes("cloudflare token"),
   },
   {
-    name: "photo upload accepts up to five images",
+    name: "files posted to the endpoint stay limited to five images",
     pass:
-      files.form.includes('name="photos"') &&
-      files.form.includes("multiple") &&
-      files.form.includes("Choose up to 5 photos") &&
       files.api.includes("const maxFiles = 5") &&
+      files.api.includes("isAllowedIntakeFile") &&
       files.lib.includes('file.type.startsWith("image/")'),
+  },
+  {
+    name: "no text promises a reply time",
+    pass: ![files.page, files.form, files.api].some((text) =>
+      /within \d|business day|24 hours|same day/i.test(text),
+    ),
   },
   {
     name: "submission endpoint sends privately and fails closed",
@@ -88,7 +88,7 @@ const checks = [
       files.notify.includes("not_configured") &&
       files.api.includes("replyTo: payload.contactEmail") &&
       files.api.includes("not fully configured yet") &&
-      files.api.includes("review them before we meet"),
+      files.api.includes("The founder replies by email or phone."),
   },
   {
     name: "intake delivery goes through the one shared helper, not a forked path",

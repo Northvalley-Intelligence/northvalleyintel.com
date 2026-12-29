@@ -20,6 +20,9 @@ export type ClientIntakePayload = {
   styleNotes: string;
   inspirationSites: string;
   optionalTechnicalNotes: string;
+  need: string;
+  toolsUsed: string;
+  timeline: string;
   consent: boolean;
   turnstileToken: string;
 };
@@ -28,24 +31,19 @@ type RequiredTextField =
   | "businessName"
   | "contactName"
   | "contactEmail"
-  | "currentWebsiteStatus"
-  | "oneSentenceDescription"
-  | "primaryOfferings"
-  | "bestFitCustomers"
-  | "primaryMarket"
-  | "primaryAction";
+  | "need";
 
 const requiredTextFields: RequiredTextField[] = [
   "businessName",
   "contactName",
   "contactEmail",
-  "currentWebsiteStatus",
-  "oneSentenceDescription",
-  "primaryOfferings",
-  "bestFitCustomers",
-  "primaryMarket",
-  "primaryAction",
+  "need",
 ];
+
+export const maxNeedLength = 2000;
+
+const credentialMessage =
+  "Do not include passwords, API keys, access tokens, or account logins in this form.";
 
 // The credential term list lives in server/secret-guard so the website form and
 // the agent-native MCP write path reject the same things.
@@ -55,7 +53,7 @@ export function validateClientIntakePayload(payload: ClientIntakePayload) {
 
   for (const field of requiredTextFields) {
     if (!payload[field].trim()) {
-      errors[field] = "Please add this so we can prepare before we meet.";
+      errors[field] = "Please fill in this field.";
     }
   }
 
@@ -63,6 +61,11 @@ export function validateClientIntakePayload(payload: ClientIntakePayload) {
     errors.contactEmail = "Enter a valid email address.";
   }
 
+  if (payload.need.length > maxNeedLength) {
+    errors.need = "Please keep this to 2,000 characters.";
+  }
+
+  // Only an older copy of the form still sends a website address.
   if (
     payload.currentWebsiteUrl &&
     !isLikelyWebsite(payload.currentWebsiteUrl)
@@ -76,6 +79,12 @@ export function validateClientIntakePayload(payload: ClientIntakePayload) {
       "Confirm that Northvalley can use this intake to prepare for the conversation.";
   }
 
+  for (const field of ["need", "toolsUsed", "timeline"] as const) {
+    if (containsBlockedCredentialTerms(payload[field])) {
+      errors[field] = credentialMessage;
+    }
+  }
+
   if (
     containsBlockedCredentialTerms(
       payload.optionalTechnicalNotes,
@@ -84,8 +93,7 @@ export function validateClientIntakePayload(payload: ClientIntakePayload) {
       payload.styleNotes,
     )
   ) {
-    errors.optionalTechnicalNotes =
-      "Do not include passwords, API keys, access tokens, or account logins in this form.";
+    errors.optionalTechnicalNotes = credentialMessage;
   }
 
   return {
@@ -115,6 +123,13 @@ export function normalizeClientIntakeFormData(formData: FormData) {
     styleNotes: formValue(formData, "styleNotes"),
     inspirationSites: formValue(formData, "inspirationSites"),
     optionalTechnicalNotes: formValue(formData, "optionalTechnicalNotes"),
+    // A tab opened before the form changed has no "need" field: its one-line
+    // description of the business stands in, so that it can still be sent.
+    need:
+      formValue(formData, "need") ||
+      formValue(formData, "oneSentenceDescription"),
+    toolsUsed: formValue(formData, "toolsUsed"),
+    timeline: formValue(formData, "timeline"),
     consent:
       formData.get("consent") === "on" || formData.get("consent") === "true",
     turnstileToken: formValue(formData, "turnstileToken"),
@@ -130,41 +145,53 @@ export function buildClientIntakeNotificationText(input: {
 }) {
   const { payload, files, submittedAt } = input;
 
+  // A field that was not filled in, or is no longer asked, is left out.
+  const line = (label: string, value: string) =>
+    value ? [`${label}: ${value}`] : [];
+
   return [
-    "A client submitted the Northvalley pre-meeting website intake.",
+    "A client sent the Northvalley project form.",
     "",
     `Submitted: ${submittedAt}`,
     "",
-    "Required meeting-prep facts",
-    `Business: ${payload.businessName}`,
-    `Primary contact: ${payload.contactName}`,
+    `Business or organization: ${payload.businessName}`,
+    `Name: ${payload.contactName}`,
     `Email: ${payload.contactEmail}`,
-    `Phone: ${payload.phone || "Not provided"}`,
-    `Website status: ${payload.currentWebsiteStatus}`,
-    `Current website: ${payload.currentWebsiteUrl || "Not provided"}`,
-    `What they do: ${payload.oneSentenceDescription}`,
-    `Primary offerings: ${payload.primaryOfferings}`,
-    `Best-fit customers: ${payload.bestFitCustomers}`,
-    `Primary market: ${payload.primaryMarket}`,
-    `Primary website action: ${payload.primaryAction}`,
+    ...line("Phone", payload.phone),
     "",
-    "Optional context",
-    `Goals: ${payload.goals || "Not provided"}`,
-    `Trust proof: ${payload.trustProof || "Not provided"}`,
-    `Style notes: ${payload.styleNotes || "Not provided"}`,
-    `Inspiration sites: ${payload.inspirationSites || "Not provided"}`,
-    `Photo permission: ${payload.photosPermission || "Not provided"}`,
-    `Technical notes: ${payload.optionalTechnicalNotes || "Not provided"}`,
+    "What they need built, or what is not working:",
+    payload.need,
     "",
-    "Uploaded files",
-    files.length
-      ? files
-          .map(
+    ...line("Tools or systems in use", payload.toolsUsed),
+    ...line("When they need it", payload.timeline),
+    ...line("Website status", payload.currentWebsiteStatus),
+    ...line("Current website", payload.currentWebsiteUrl),
+    ...line(
+      "What they do",
+      payload.oneSentenceDescription === payload.need
+        ? ""
+        : payload.oneSentenceDescription,
+    ),
+    ...line("Primary offerings", payload.primaryOfferings),
+    ...line("Best-fit customers", payload.bestFitCustomers),
+    ...line("Primary market", payload.primaryMarket),
+    ...line("Primary website action", payload.primaryAction),
+    ...line("Goals", payload.goals),
+    ...line("Trust proof", payload.trustProof),
+    ...line("Style notes", payload.styleNotes),
+    ...line("Inspiration sites", payload.inspirationSites),
+    ...line("Photo permission", payload.photosPermission),
+    ...line("Technical notes", payload.optionalTechnicalNotes),
+    ...(files.length
+      ? [
+          "",
+          "Uploaded files",
+          ...files.map(
             (file, index) =>
               `${index + 1}. ${file.name} (${file.type || "unknown"}, ${file.size} bytes)`,
-          )
-          .join("\n")
-      : "No files uploaded.",
+          ),
+        ]
+      : []),
   ].join("\n");
 }
 
