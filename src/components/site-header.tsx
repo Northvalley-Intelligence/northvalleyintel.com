@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { HeaderNav } from "@/components/header-nav";
 import { LatestPostPill } from "@/components/latest-post-pill";
 import { siteConfig } from "@/lib/site";
 
@@ -17,8 +18,8 @@ const navigation = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 [@media(max-height:499.98px)]:static border-b border-north-line/80 bg-north-paper/92 px-5 py-4 backdrop-blur md:px-10 lg:px-18">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <header className="sticky top-0 z-50 [@media(max-height:499.98px)]:relative border-b border-north-line/80 bg-north-paper/92 px-5 py-2 md:py-4 backdrop-blur md:px-10 lg:px-18">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
         <Link
           className="flex items-center gap-3 text-base font-bold text-north-ink"
           href="/"
@@ -34,24 +35,16 @@ export function SiteHeader() {
           />
           <span className="flex flex-col leading-tight">
             <span>Northvalley Intelligence</span>
-            <span className="text-xs font-semibold text-north-muted">
+            <span className="hidden text-xs font-semibold text-north-muted md:inline">
               {siteConfig.tagline}
             </span>
           </span>
         </Link>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-north-muted">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="hover:text-north-ink"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <LatestPostPill />
+        <div className="contents md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-2">
+          <HeaderNav items={navigation} />
+          <div className="hidden md:contents">
+            <LatestPostPill />
+          </div>
         </div>
       </div>
     </header>
