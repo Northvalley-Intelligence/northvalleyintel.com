@@ -38,28 +38,16 @@ The homepage workflow assistant is served by a Cloudflare Pages Function at
 function is deployed from the repository `functions/` directory by Cloudflare
 Pages.
 
-Configure AI provider secrets in Cloudflare Pages:
+The assistant answers from one prompt built from `src/lib/site.ts`, with one
+OpenAI model. Model, prices, limits and the key are described in
+[chat.md](chat.md).
 
-- `AI_CHAT_PROVIDER_CHAIN=gemini,openrouter`
-- `OPENROUTER_API_KEY`
-- `OPENROUTER_MODEL` such as `google/gemini-2.5-flash`
-- `GEMINI_API_KEY`
-- `GEMINI_MODEL` such as `gemini-2.5-flash`
-- Optional local testing with an OpenAI-compatible local model:
-  - `AI_CHAT_PROVIDER_CHAIN=local,openrouter,gemini`
-  - `LOCAL_LLM_BASE_URL=http://127.0.0.1:11434/v1/chat/completions`
-  - `LOCAL_LLM_MODEL` such as `llama3.1`
-- `AI_CHAT_APP_URL=https://northvalleyintel.com`
-- `AI_CHAT_APP_TITLE=Northvalley Intelligence`
+- `OPENAI_API_KEY`: written to the Pages project by the production deploy from
+  the repository secret of the same name
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
 - `TURNSTILE_SECRET_KEY`
 - `CHAT_RATE_LIMIT_PER_MINUTE`, default `6`
 - `CHAT_RATE_LIMIT_PER_HOUR`, default `30`
-
-The assistant must answer only from the website context in
-`src/lib/workflow-chat.ts`. If a visitor asks for details the site does not
-support, the assistant should invite them to set up time to discuss and
-understand more.
 
 ### Chat Notifications
 
@@ -94,18 +82,6 @@ Create a Cloudflare Turnstile widget for `northvalleyintel.com` and configure:
 
 When `TURNSTILE_SECRET_KEY` is set, `/api/workflow-chat` rejects chat messages
 without a valid Turnstile token. Local development can omit the secret.
-
-Optional Google Calendar invite creation requires:
-
-- `GOOGLE_CALENDAR_ENABLED=true`
-- `GOOGLE_CALENDAR_ID`
-- `GOOGLE_CALENDAR_CLIENT_ID`
-- `GOOGLE_CALENDAR_CLIENT_SECRET`
-- `GOOGLE_CALENDAR_REFRESH_TOKEN`
-- `ASSESSMENT_HOST_EMAIL`, defaulting to `ferosh@northvalleyintel.com`
-
-The function only attempts an invite when the chat message includes scheduling
-intent, an email address, and a recognizable Eastern business-hours time.
 
 ## GitHub Branch Protection
 

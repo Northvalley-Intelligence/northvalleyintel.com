@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Bot, CalendarDays, Send } from "lucide-react";
+import { FALLBACK_REPLY } from "@/lib/chat-texts";
 
 type Message = {
   role: "assistant" | "user";
@@ -18,8 +20,8 @@ const initialMessages: Message[] = [
 
 const examples = [
   "We type the same data into two systems",
-  "Visitors are not turning into customers",
-  "Follow-up and scheduling are messy",
+  "I need an app for my customers or staff",
+  "I buy software for a government agency",
 ];
 
 declare global {
@@ -39,22 +41,11 @@ declare global {
   }
 }
 
-function getChatSessionId() {
-  if (typeof window === "undefined") {
-    return "anonymous";
-  }
-
-  const existing = window.localStorage.getItem("northvalley-chat-session");
-  if (existing) {
-    return existing;
-  }
-
-  const next =
-    typeof crypto !== "undefined" && "randomUUID" in crypto
-      ? crypto.randomUUID()
-      : `chat-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  window.localStorage.setItem("northvalley-chat-session", next);
-  return next;
+// One id for one conversation: the server counts its messages.
+function newChatSessionId() {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `chat-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 export function EngagementChatMockup() {
@@ -65,6 +56,7 @@ export function EngagementChatMockup() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetId = useRef("");
+  const sessionId = useRef("");
 
   useEffect(() => {
     let cancelled = false;
@@ -140,10 +132,10 @@ export function EngagementChatMockup() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          sessionId: getChatSessionId(),
+          sessionId: (sessionId.current ||= newChatSessionId()),
           message: content,
           turnstileToken,
-          history: messages.slice(-8),
+          history: messages.slice(-12),
           turnIndex,
         }),
       });
@@ -153,16 +145,19 @@ export function EngagementChatMockup() {
         mode?: string;
       };
 
-      if (!response.ok || !result.reply) {
+      if (response.status === 429) {
+        result.reply = "Please wait a moment, then send your message again.";
+      } else if (!response.ok || !result.reply) {
         throw new Error(result.error || "The assistant could not respond.");
       }
+      const { reply = FALLBACK_REPLY, mode } = result;
 
       setMessages((current) => [
         ...current,
         {
           role: "assistant",
-          content: result.reply || "Let us set up some time to discuss and understand more.",
-          mode: result.mode,
+          content: reply,
+          mode,
         },
       ]);
     } catch {
@@ -170,7 +165,7 @@ export function EngagementChatMockup() {
         ...current,
         {
           role: "assistant",
-          content: "Let us set up some time to discuss and understand more.",
+          content: FALLBACK_REPLY,
           mode: "fallback",
         },
       ]);
@@ -196,10 +191,10 @@ export function EngagementChatMockup() {
             </div>
             <div>
               <p className="text-sm font-extrabold text-north-ink">
-                Workflow assistant
+                Northvalley assistant
               </p>
               <p className="text-xs font-semibold text-north-muted">
-                A person reads every chat
+                AI assistant. The founder follows up.
               </p>
             </div>
           </div>
@@ -221,7 +216,7 @@ export function EngagementChatMockup() {
               }`}
             >
               <p
-                className={`leading-6 ${
+                className={`whitespace-pre-line break-words leading-6 ${
                   message.role === "user"
                     ? "text-sm"
                     : "text-sm font-extrabold text-north-ink"
@@ -254,7 +249,8 @@ export function EngagementChatMockup() {
                 sendMessage();
               }
             }}
-            placeholder="Type where you want help first..."
+            placeholder="Describe it the way you would to a person..."
+            maxLength={1200}
             rows={3}
             value={input}
             />
@@ -277,6 +273,14 @@ export function EngagementChatMockup() {
             <div ref={turnstileRef} />
           </div>
         ) : null}
+        <p className="text-xs font-semibold text-north-muted">
+          If you leave an email address or phone number, we use it only to
+          reply to you.{" "}
+          <Link className="underline hover:text-north-teal" href="/privacy">
+            Privacy
+          </Link>
+        </p>
+
         {messages.length === 1 ? (
           <div className="flex flex-wrap gap-2">
             {examples.map((example) => (
@@ -299,7 +303,7 @@ export function EngagementChatMockup() {
               className="text-north-teal"
               size={17}
             />
-            Next step: a first conversation, Eastern time
+            Nothing is booked automatically. The founder confirms a time.
           </span>
         </div>
       </div>
