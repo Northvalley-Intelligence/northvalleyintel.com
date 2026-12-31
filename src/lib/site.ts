@@ -620,12 +620,26 @@ export const assessmentAnswers = [
   },
 ];
 
+export const articlesPage = {
+  path: "/articles",
+  title: "Articles",
+  intro:
+    "Ferosh Jacob’s articles from 2026 about building software with AI, search and small business. Each title opens the article on his blog.",
+  description:
+    "Ferosh Jacob’s 2026 articles about building software with AI, search and small business, grouped by series, newest first.",
+};
+
 export const primaryPages = [
   {
     url: siteConfig.url,
     label: "Home",
     description:
       "Custom software for local businesses and for government: software development, agentic applications, and data science and machine learning.",
+  },
+  {
+    url: `${siteConfig.url}${articlesPage.path}`,
+    label: articlesPage.title,
+    description: articlesPage.description,
   },
   {
     url: `${siteConfig.url}${howWeWork.path}`,

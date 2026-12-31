@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const FEED_URL = "https://feroshjacob.github.io/feed.xml";
@@ -47,32 +48,38 @@ export function LatestPostPill() {
     return () => controller.abort();
   }, []);
 
-  if (!post) {
-    return (
-      <a
-        href="https://feroshjacob.github.io/posts/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={pillClass}
-      >
-        Founder&apos;s blog
-      </a>
-    );
-  }
-
   return (
-    <a
-      href={post.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={post.title}
-      className={`${pillClass} inline-flex items-center gap-2`}
-    >
-      <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-north-green opacity-75 motion-safe:animate-ping" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-north-green" />
-      </span>
-      {`New: ${truncate(post.title)}`}
-    </a>
+    <span className="inline-flex items-center gap-3">
+      {post ? (
+        <a
+          href={post.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={post.title}
+          className={`${pillClass} inline-flex items-center gap-2`}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-north-green opacity-75 motion-safe:animate-ping" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-north-green" />
+          </span>
+          {`New: ${truncate(post.title)}`}
+        </a>
+      ) : (
+        <a
+          href="https://feroshjacob.github.io/posts/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={pillClass}
+        >
+          Founder&apos;s blog
+        </a>
+      )}
+      <Link
+        href="/articles"
+        className="text-xs font-bold text-north-muted hover:text-north-ink"
+      >
+        All articles
+      </Link>
+    </span>
   );
 }
