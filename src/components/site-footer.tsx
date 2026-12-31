@@ -79,6 +79,9 @@ export function SiteFooter({ width = "max-w-7xl" }: { width?: string }) {
             <Link className="hover:text-white" href="/about">
               About
             </Link>
+            <Link className="hover:text-white" href="/articles">
+              Articles
+            </Link>
             <Link className="hover:text-white" href="/service-areas">
               Service areas
             </Link>
