@@ -1,6 +1,6 @@
 // The articles listed on /articles. Titles, dates, addresses and lines are copied
-// from https://feroshjacob.github.io/ (each line is the article's own meta
-// description, cut at a sentence end when long). Newest first in every group.
+// from https://feroshjacob.github.io/ (each line follows the article's own meta
+// description, shortened). Newest first in every group.
 
 export type Article = {
   title: string;
@@ -33,7 +33,7 @@ export const articleGroups: ArticleGroup[] = [
           "A Software Company in a Computer: What a One-Person Company Can Now Own",
         date: "2026-12-07",
         href: "https://feroshjacob.github.io/posts/2026/12/07/software-company-in-a-computer",
-        line: "What a one-person software company needs (code, builds, deploys, client mail, decisions, jobs, monitoring) and which to rent in the cloud or own on one computer run by AI agents.",
+        line: "What a software company needs (code, builds, deploys, client mail, decisions, jobs, monitoring) and which to rent in the cloud or own on one computer run by AI agents.",
       },
       {
         title: "The Developer’s Job in Five Years: Conductor, Not Coder",
@@ -85,13 +85,13 @@ export const articleGroups: ArticleGroup[] = [
           "Part 7: We Drew the Whole App Before Building It. What Penpot Taught Us",
         date: "2026-12-26",
         href: "https://feroshjacob.github.io/posts/2026/12/26/modern-software-for-small-businesses-and-nonprofits-part-7-what-penpot-taught-us",
-        line: "We used Penpot, a free and open-source design tool, to draw every screen of a business app before building it. What worked, what did not, and whether I would recommend it to a one-person software company.",
+        line: "We used Penpot, a free and open-source design tool, to draw every screen of a business app before building it. What worked, what did not, and whether I would recommend it.",
       },
       {
         title: "Part 6: The Artist and the Algorithm: An Unlikely Friendship",
         date: "2026-10-15",
         href: "https://feroshjacob.github.io/posts/2026/10/15/modern-software-for-small-businesses-and-nonprofits-part-6-the-artist-and-the-algorithm-an-unlikely-friendship",
-        line: "How a 64-year-old Georgia entrepreneur found an unexpected creative partner in artificial intelligence",
+        line: "How a Georgia entrepreneur found an unexpected creative partner in artificial intelligence",
       },
       {
         title: "Part 5: Scope Creep During the AI Age",
@@ -107,17 +107,10 @@ export const articleGroups: ArticleGroup[] = [
         line: "The SEO tools that manage several sites at once price out a small business before it starts.",
       },
       {
-        title:
-          "MS-SBN, Part 3: My Ten-Year-Old Built a Video Game From Four-Word Prompts",
-        date: "2026-07-28",
-        href: "https://feroshjacob.github.io/posts/2026/07/28/modern-software-for-small-businesses-and-nonprofits-part-3-my-ten-year-old-built-a-game-from-four-word-prompts",
-        line: "I typed two sentences into a coding agent, asked it to write a plan, and handed the laptop to my ten-year-old son. Over four weeks Mathai built a real, playable 2D game without writing a line of code.",
-      },
-      {
         title: "MS-SBN, Part 2: Amy Turned a High-School Dream Into a Website",
         date: "2026-07-06",
         href: "https://feroshjacob.github.io/posts/2026/07/06/modern-software-for-small-businesses-and-nonprofits-part-2-amy-built-the-website-she-had-imagined-since-high-school",
-        line: "Amy Givens owned the MyAmy Designs domain since high school, but the website stayed a dream for years. With ChatGPT and Codex, she finally turned that domain into a real business website for MyAmy Designs & Remodeling.",
+        line: "She owned the domain since high school, but the website stayed a dream for years. With ChatGPT and Codex, she turned it into a real business website.",
       },
       {
         title:
@@ -143,7 +136,7 @@ export const articleGroups: ArticleGroup[] = [
         title: "Part 8: E-commerce 102: How to Add Products to ChatGPT",
         date: "2026-12-12",
         href: "https://feroshjacob.github.io/posts/2026/12/12/ai-search-vs-seo-part-8-e-commerce-102-how-to-add-products-to-chatgpt",
-        line: "How do you add a product to ChatGPT? Naomi, the seller from Part 7, did it herself for her $27 online course and shared her steps: Business Hub, a product feed, countries and currency, upload, review.",
+        line: "How do you add a product to ChatGPT? The steps of a seller who did it herself: Business Hub, a product feed, countries and currency, upload, review.",
       },
       {
         title: "Part 7: E-commerce 101: How to Add Products in Google Shopping",
